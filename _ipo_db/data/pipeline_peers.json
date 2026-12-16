@@ -76,5 +76,26 @@
   "name": "CTG Hongkong and Macao Culture and Tourism Holding Limited",
   "reviewed_at": "2026-11-03",
   "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000207.pdf"
+ },
+ "6800": {
+  "codes": [
+   "2681",
+   "9976"
+  ],
+  "basis": "Memory modules, flash storage and embedded storage suppliers.",
+  "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121000033.pdf",
+  "reviewed_at": "2026-12-15",
+  "name": "Rayson HI-TECH(SZ) Co., Ltd."
+ },
+ "7682": {
+  "codes": [
+   "3613",
+   "1666",
+   "0570"
+  ],
+  "basis": "Listed traditional Chinese medicine manufacturers.",
+  "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800017.pdf",
+  "reviewed_at": "2026-12-15",
+  "name": "JPJ (TCM) Limited"
  }
 }

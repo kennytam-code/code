@@ -90,6 +90,20 @@ def join(core,monitors,dest):
 
 def transform(source,dest,root,module,function):
  import importlib
+ if module=='full_market_workbook':
+  # Read only the parts touched by the final market pass.
+  with zipfile.ZipFile(source) as z:
+   parts={p:z.read(p) for p in ['xl/workbook.xml','xl/_rels/workbook.xml.rels']}
+   _,_,sheets=maps(parts)
+   for name in ['Market Data','AH','AH Delta','AH Recent','IPO Live','AH Reference','AH History','AH Compare','AH Compare Live','Chart Data','Live History','Database']:
+    parts[sheets[name]]=z.read(sheets[name])
+   for path in z.namelist():
+    if path.startswith('xl/tables/'):parts[path]=z.read(path)
+   getattr(importlib.import_module(module),function)(parts,sheets,Path(root))
+   with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as out:
+    for path in z.namelist():out.writestr(path,parts.pop(path) if path in parts else z.read(path))
+  print('Applied',module,flush=True)
+  return
  with zipfile.ZipFile(source) as z:parts={p:z.read(p) for p in z.namelist()}
  _,_,sheets=maps(parts);getattr(importlib.import_module(module),function)(parts,sheets,Path(root))
  with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
@@ -117,5 +131,7 @@ def build(root,dest):
    __import__('shutil').copyfile(dest,root/'out'/baseline)
   run(f'from staged_native_build import transform;transform({str(dest)!r},{str(staged)!r},{str(root)!r},{mod!r},{fn!r})');staged.replace(dest)
  for p in [core,mon]:p.unlink(missing_ok=True)
+ run(f'from staged_native_build import transform;transform({str(dest)!r},{str(staged)!r},{str(root)!r},"sort_safe_monitors","apply")');staged.replace(dest)
+ run(f'from staged_native_build import transform;transform({str(dest)!r},{str(staged)!r},{str(root)!r},"full_market_workbook","extend")');staged.replace(dest)
  print('Wrote staged native desk workbook',dest,flush=True);return dest
 if __name__=='__main__':build(Path(__file__).resolve().parent.parent,Path(sys.argv[1]))

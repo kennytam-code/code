@@ -34,7 +34,7 @@ def col(i):
  result=''
  while i:i,k=divmod(i-1,26);result=chr(65+k)+result
  return result
-with zipfile.ZipFile(ROOT/'out/HK_IPO_Database_v1.xlsx') as z:
+with zipfile.ZipFile(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'out/HK_IPO_Database_v1.xlsx') as z:
  assert z.testzip() is None
  wb,rels,sheets=maps({k:z.read(k) for k in ['xl/workbook.xml','xl/_rels/workbook.xml.rels']})
  assert [s.get('name') for s in wb.find(q('sheets'))][:5]==['IPO Live','AH','Peer Trades','Screener','Database']

@@ -292,6 +292,8 @@ def _stage(p):
         return "Postponed", 4
     if st.startswith("INTRODUCTION"):
         return "Introduction", 1
+    if st.startswith("OFFER CLOSED"):
+        return "Awaiting listing", 1
     if "OFFERING" in st or p.get("range_hi") or p.get("offer_period"):
         return "Offering", 1
     if "PHIP" in st or str(p.get("expected_timing") or "").startswith("PHIP"):

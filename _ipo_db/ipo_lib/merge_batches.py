@@ -1045,6 +1045,9 @@ def main():
     # readings. Apply before derived size/valuation/return computations.
     latest = load("latest_listed_review_20261015.json")
     new_review = load("latest_listed_review_20261028.json")
+    supplemental = load("latest_listed_review_20261215.json")
+    if supplemental:
+        new_review = dict(new_review or {},deals=(new_review or {}).get("deals",[])+supplemental["deals"],field_evidence={**(new_review or {}).get("field_evidence",{}),**supplemental["field_evidence"]},quote_snapshot_asof={**(new_review or {}).get("quote_snapshot_asof",{}),**supplemental["quote_snapshot_asof"]})
     if new_review:
         latest = dict(latest or {}, deals=(latest or {}).get("deals", []) + new_review["deals"], field_evidence={**(latest or {}).get("field_evidence", {}), **new_review.get("field_evidence", {})}, quote_snapshot_asof={**(latest or {}).get("quote_snapshot_asof", {}), **new_review.get("quote_snapshot_asof", {})})
     if latest:

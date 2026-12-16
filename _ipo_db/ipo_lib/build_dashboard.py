@@ -1060,18 +1060,25 @@ const ahDeals = (DATA.market_deals || deals).filter(d => d.a_share_code).map(d =
   const s = AHST[d.code] || {};
   return {...d, a_premium_now: s.latest_premium_pct == null ? null : s.latest_premium_pct / 100,
     a_premium_ipo_pct: s.offer_reference_premium_pct,
-    delta7: s.delta7, delta1m: s.delta1m,
+    delta1: s.delta1, delta7: s.delta7, delta1m: s.delta1m,
     classReview: /share-scale/.test(s.exclusion || "") && !s.entitlement_review};
 });
 let selectedAhCode = "3986";
+function ahMatches(d){
+  const q=($("#ah-find")?.value||"").trim().toLowerCase();
+  return !q||[d.code,d.a_share_code,d.name].some(t=>String(t).toLowerCase().includes(q));
+}
+$("#ah-find").addEventListener("input",()=>{redrawAHTab();comparisonPages.ah=0;renderAHComparison();});
 function renderSelectedAH() {
   const d = ahDeals.find(d => d.code === selectedAhCode);
-  if (!d) {$("#ah-history").innerHTML=""; return;}
+  if (!d) {for(const id of ["#ah-history","#ah-history-title","#ah-selected-metrics","#ah-history-note"])$(id).textContent="";return;}
   $("#ah-stock").value=d.code;
   document.querySelectorAll("#ah-tbl tr[data-code]").forEach(r=>r.classList.toggle("selected",r.dataset.code===d.code));
   $("#ah-history-title").textContent=`${d.name} · ${d.code} HK / ${d.a_share_code.split(".")[0]} CH`;
   const stat=(label,v,unit,change=false)=>`<div><span>${label}</span><strong class="${change&&v>0?'up':change&&v<0?'down':''}">${Number.isFinite(v)?(change&&v>0?'+':'')+v.toFixed(1)+unit:'—'}</strong></div>`;
-  $('#ah-selected-metrics').innerHTML=stat('Premium',d.a_premium_now==null?null:100*d.a_premium_now,'%')+stat('7 days',d.delta7,' pp',true)+stat('1 month',d.delta1m,' pp',true)+`<div><span>H listing</span><strong>${d.ipo_date}</strong></div>`;
+  $('#ah-selected-metrics').innerHTML=stat('Premium',d.a_premium_now==null?null:100*d.a_premium_now,'%')+stat('1 day',d.delta1,' pp',true)+stat('7 days',d.delta7,' pp',true)+stat('1 month',d.delta1m,' pp',true)+`<div><span>${d.history_start?'History from':'H listing'}</span><strong>${d.history_start||d.ipo_date}</strong></div>`;
+  const restrict=(id,opt,reset)=>{const node=$(id),item=node.querySelector('option[value="'+opt+'"]');if(item)item.disabled=!!d.history_start;if(d.history_start&&node.value===opt)node.value=reset;};
+  restrict('#ah-horizon','First3M','Max');restrict('#ah-detail-mode','around','performance');
   $("#ah-horizon").disabled=$("#ah-detail-mode").value==="around";
   renderAHDetail(d,$("#ah-horizon").value,$("#ah-detail-mode").value);
 }
@@ -1081,7 +1088,7 @@ function redrawAHTab() {
   const pick = d => atIPO
     ? (d.a_premium_ipo_pct == null ? null : d.a_premium_ipo_pct / 100)
     : d.a_premium_now;
-  const rows = ahDeals.filter(d => (!sec || d.sector === sec) && (!sub || d.subsector === sub));
+  const rows = ahDeals.filter(d => ahMatches(d) && (!sec || d.sector === sec) && (!sub || d.subsector === sub));
   const ahAll = rows.filter(d => !d.classReview && Number.isFinite(pick(d))).map(d => ({ name: d.name, h: d.code, a: d.a_share_code,
                                  v: pick(d) })).sort((a, b) => b.v - a.v);
   const ah = ahAll;
@@ -1092,11 +1099,11 @@ function redrawAHTab() {
   $("#ah-stock").innerHTML = rows.map(d => `<option value="${d.code}">${d.name} (${d.code})</option>`).join("");
   if (!rows.some(d => d.code === selectedAhCode)) selectedAhCode = rows.length ? rows[0].code : "";
   $("#ah-tbl").innerHTML = `<table class="tbl"><thead><tr><th>Compare</th><th>Name</th><th>H</th><th>A</th>
-    <th>Sector</th><th>Subsector</th><th class="num">Premium at IPO</th><th class="num">Premium at snapshot</th><th class="num">7-day Δ (pp)</th><th class="num">1-month Δ (pp)</th><th>As of</th></tr></thead><tbody>` +
+    <th>Sector</th><th>Subsector</th><th class="num">Premium at IPO</th><th class="num">Premium at snapshot</th><th class="num">1D Δ (pp)</th><th class="num">7D Δ (pp)</th><th class="num">1M Δ (pp)</th><th>As of</th></tr></thead><tbody>` +
     rows.sort((a, b) => (pick(b) || 0) - (pick(a) || 0)).map(d =>
       `<tr data-code="${d.code}"><td><input type="checkbox" class="ah-compare-pick" data-code="${d.code}" aria-label="Compare ${d.code}"></td><td><button type="button" class="ah-select" data-code="${d.code}">${d.name}</button></td><td>${d.code}</td><td>${d.a_share_code}</td><td>${d.sector}</td><td>${d.subsector || "—"}</td>
        <td class="num">${d.classReview ? "Class ratio review" : d.a_premium_ipo_pct == null ? "—" : fmt.pct(d.a_premium_ipo_pct)}</td>
-       <td class="num">${d.classReview ? "Class ratio review" : d.a_premium_now == null ? "—" : fmt.pct(100 * d.a_premium_now)}</td><td class="num ${d.delta7>0?'up':d.delta7<0?'down':''}">${Number.isFinite(d.delta7)?d.delta7.toFixed(1):'—'}</td><td class="num ${d.delta1m>0?'up':d.delta1m<0?'down':''}">${Number.isFinite(d.delta1m)?d.delta1m.toFixed(1):'—'}</td><td>${AHST[d.code]?.latest_date||'—'}</td></tr>`).join("") +
+       <td class="num">${d.classReview ? "Class ratio review" : d.a_premium_now == null ? "—" : fmt.pct(100 * d.a_premium_now)}</td><td class="num ${d.delta1>0?'up':d.delta1<0?'down':''}">${Number.isFinite(d.delta1)?d.delta1.toFixed(1):'—'}</td><td class="num ${d.delta7>0?'up':d.delta7<0?'down':''}">${Number.isFinite(d.delta7)?d.delta7.toFixed(1):'—'}</td><td class="num ${d.delta1m>0?'up':d.delta1m<0?'down':''}">${Number.isFinite(d.delta1m)?d.delta1m.toFixed(1):'—'}</td><td>${AHST[d.code]?.latest_date||'—'}</td></tr>`).join("") +
     `</tbody></table>`;
   renderSelectedAH();
 }
@@ -1375,7 +1382,7 @@ function groupBy(arr, f) { const o = {}; arr.forEach(x => { const k = f(x); (o[k
 // it first. Withdrawn is checked first, everywhere.
 const isPulled = p => p.withdrawn === true || p.postponed === true ||
                       /^\s*(WITHDRAWN|POSTPONED)/i.test(p.status || "");
-const isOffering = p => !isPulled(p) && /OFFERING/i.test(p.status || "");
+const isOffering = p => !isPulled(p) && /OFFERING|^Offer closed/i.test(p.status || "");
 const pipeOrder = [...DATA.pipe].sort((a, b) => {
   const rank = p => isPulled(p) ? 9
     : isOffering(p) ? 0
@@ -1383,7 +1390,7 @@ const pipeOrder = [...DATA.pipe].sort((a, b) => {
     : /PHIP/i.test(p.status || "") ? 2 : 3;
   return rank(a) - rank(b) || String(a.name).localeCompare(String(b.name));
 });
-const pipelineStage = p => isPulled(p) ? "Withdrawn / postponed" : /^INTRODUCTION/i.test(p.status || "") ? "Introduction" : isOffering(p) ? "Offering" : /PHIP/i.test(p.status || "") ? "Hearing cleared" : p.watchlist ? "Watchlist" : "Filed / reported";
+const pipelineStage = p => isPulled(p) ? "Withdrawn / postponed" : /^INTRODUCTION/i.test(p.status || "") ? "Introduction" : /^Offer closed/i.test(p.status || "") ? "Awaiting listing" : isOffering(p) ? "Offering" : /PHIP/i.test(p.status || "") ? "Hearing cleared" : p.watchlist ? "Watchlist" : "Filed / reported";
 function drawPipeline() {
 const q = $("#pipe-q").value.trim().toLowerCase(), stage = $("#pipe-stage").value;
 const shown = pipeOrder.filter(p => (stage === "Active" ? !isPulled(p) && !p.watchlist : !stage || pipelineStage(p) === stage) && (!q || [p.name, p.name_cn, p.sector, p.subsector].some(v => String(v || "").toLowerCase().includes(q)) || normalCode(p.expected_code || p.code) === normalCode(q) && normalCode(q)));
@@ -3156,7 +3163,7 @@ HTML = """<!doctype html>
 #ah-compare-chart .comparison-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;padding:12px 0;border-top:1px solid var(--line)}
 #ah-compare-chart .comparison-legend>span{display:flex;gap:8px;align-items:center;line-height:1.4;font-size:12px}
 #ah-compare-chart .comparison-legend .sw{flex-shrink:0}
-#ah-comparison{margin-top:20px}
+#ah-comparison{margin-top:20px} #chart-ah{max-height:520px;overflow:auto} #ah-tbl .num{white-space:nowrap} #ah-stock{max-width:280px}
 @media(max-width:700px){.ah-desk-metrics>div{min-width:45%;padding:8px 12px!important;border:0}.ah-desk-metrics strong{font-size:17px}#ah-compare-chart .comparison-legend{grid-template-columns:1fr}}
 
 
@@ -3215,7 +3222,7 @@ HTML = """<!doctype html>
       <option value="ipo">A premium — at IPO (vs H offer)</option></select></label>
     <label>sector <select id="ah-sec"></select></label>
     <label>subsector <select id="ah-sub"></select></label></div>
-  <div class="filters"><label>Company <select id="ah-stock"></select></label><label>History <select id="ah-horizon"><option value="Max">Listing to snapshot</option><option value="1M">Last month</option><option value="3M">Last 3 months</option><option value="6M">Last 6 months</option><option value="1Y">Last year</option><option value="3Y">Last 3 years</option><option value="First3M">First 3 months</option></select></label><label>Price view <select id="ah-detail-mode"><option value="hkd">A / H prices in HKD</option><option value="performance">A / H price action + CSI 300</option><option value="around">Around H listing + CSI 300</option></select></label></div>
+  <div class="filters"><label>Find pair <input id="ah-find" type="search" autocomplete="off" placeholder="H code, A code or name"></label><label>Company <select id="ah-stock"></select></label><label>History <select id="ah-horizon"><option value="Max">All available history</option><option value="1M">Last month</option><option value="3M">Last 3 months</option><option value="6M">Last 6 months</option><option value="1Y">Last year</option><option value="3Y">Last 3 years</option><option value="First3M">First 3 months</option></select></label><label>Price view <select id="ah-detail-mode"><option value="hkd">A / H prices in HKD</option><option value="performance">A / H price action + CSI 300</option><option value="around">Around H listing + CSI 300</option></select></label></div>
   <h3 id="ah-history-title"></h3>
   <div id="ah-selected-metrics" class="ah-desk-metrics"></div>
   <div id="ah-history"></div><p class="note" id="ah-history-note"></p>
@@ -3223,7 +3230,7 @@ HTML = """<!doctype html>
   <div class="scroll" id="ah-tbl"></div>
   <h3>Compare selected pairs</h3>
   <div class="comparison-toolbar"><label>Sector <select id="ah-compare-sector"></select></label><button id="ah-select-sector" type="button">Select sector</button><button id="ah-select-all" type="button">Select all</button><button id="ah-clear-compare" type="button">Clear</button><label>View <select id="ah-compare-mode"><option value="stocks">Stocks</option><option value="average">Selected average</option><option value="sector">Sector averages</option></select></label></div>
-  <div class="comparison-toolbar"><label>Time frame <select id="ah-compare-horizon"><option value="Max">Since listing</option><option value="1M">1 month</option><option value="3M">3 months</option><option value="6M">6 months</option><option value="1Y">1 year</option><option value="3Y">3 years</option><option value="Custom">Custom dates</option></select></label><label>From <input id="ah-compare-from" type="date"></label><label>To <input id="ah-compare-to" type="date"></label></div><span class="note" id="ah-compare-count"></span><div class="chart"><div id="ah-compare-chart"></div></div>
+  <div class="comparison-toolbar"><label>Time frame <select id="ah-compare-horizon"><option value="Max">All available history</option><option value="1M">1 month</option><option value="3M">3 months</option><option value="6M">6 months</option><option value="1Y">1 year</option><option value="3Y">3 years</option><option value="Custom">Custom dates</option></select></label><label>From <input id="ah-compare-from" type="date"></label><label>To <input id="ah-compare-to" type="date"></label></div><span class="note" id="ah-compare-count"></span><div class="chart"><div id="ah-compare-chart"></div></div>
   <div class="comparison-pager" id="ah-compare-pager" hidden><button id="ah-compare-prev" type="button" aria-label="Previous A/H lines">Previous</button><span id="ah-compare-page" aria-live="polite"></span><button id="ah-compare-next" type="button" aria-label="Next A/H lines">Next</button></div>
   <details id="ah-comparison"><summary>Premium ranking · filtered pairs</summary><div class="chart"><div id="chart-ah"></div></div></details>
   <div id="ah-drivers" hidden></div>
@@ -3307,8 +3314,8 @@ HTML = """<!doctype html>
 
 <section id="pipeline">
   <h2>Active pipeline</h2>
-  <p class="sub">Key terms at a glance; expand a company for its investors, banks, business and source filing. Sizes are indicative.</p>
-  <div class="filters"><label>Search <input id="pipe-q" type="search" placeholder="H code or company name"></label><label>Stage <select id="pipe-stage"><option>Active</option><option value="">All stages</option><option>Offering</option><option>Introduction</option><option>Hearing cleared</option><option>Filed / reported</option><option>Watchlist</option><option>Withdrawn / postponed</option></select></label><span class="note" id="pipe-count"></span></div>
+
+  <div class="filters"><label>Search <input id="pipe-q" type="search" placeholder="H code or company name"></label><label>Stage <select id="pipe-stage"><option>Active</option><option value="">All stages</option><option>Offering</option><option>Awaiting listing</option><option>Introduction</option><option>Hearing cleared</option><option>Filed / reported</option><option>Watchlist</option><option>Withdrawn / postponed</option></select></label><span class="note" id="pipe-count"></span></div>
   <div class="pipeline-head"><span>Company</span><span>Stage</span><span>Listing / timing</span><span>Subsector</span><span class="num">Expected size</span><span class="num">Price range</span></div>
   <div class="cards" id="cards"></div>
 </section>
@@ -3494,8 +3501,24 @@ def main():
     as_of = json.loads((ROOT / 'data/deals.json').read_text())['as_of']
     from market_universe import histories as market_histories, load as market_deals
     study = market_histories(ROOT)
+    latest_by_h={r['code']:r.get('latest_premium_pct') for r in study['pairs']}
+    for deal in deals:
+        if deal['code'] in latest_by_h:
+            pct=latest_by_h[deal['code']]
+            deal['a_premium_now']=pct/100 if pct is not None else None
+    from ah_universe_full import broader,marks,trend
+    extra=broader(ROOT)
+    csi=dict(json.loads((ROOT/'data/csi300_prices.json').read_text())['closes'])
+    for r in extra:
+        r['ipo_date']=r['history_start']  # plotting origin only, never a listing date
+    study['pairs'].extend(extra)
     ahstudy = {r['code']: {k: r.get(k) for k in ('history', 'h_history', 'exclusion', 'latest_premium_pct', 'offer_reference_premium_pct', 'latest_date', 'latest_h_date', 'latest_a_date', 'latest_fx_date')} for r in study['pairs']}
     chartmeta = {r['code']:r for r in json.loads((ROOT/'data/desk_chart_data.json').read_text())['pairs']}
+    for pair in study['pairs']:
+        code=pair['code']
+        current,prev,week,month=marks(pair,ROOT)
+        chartmeta[code]={'stored_7':week,'stored_1m':month}
+        ahstudy[code]['delta1']=100*(current-prev) if current is not None and prev is not None else None
     for code, record in ahstudy.items():
         meta=chartmeta[code];latest=record.get('latest_premium_pct')
         record['delta7']=latest-100*meta['stored_7'] if latest is not None and meta['stored_7'] is not None else None
@@ -3535,6 +3558,8 @@ def main():
     from corp_actions import load_actions, price_factor
     from ah_basis import review_for, comparable, adjusted_premium, share_multiplier
     reference = json.loads((ROOT/'data/ah_reference.json').read_text())
+    for r in extra:
+        reference['pairs'][r['code']]=dict(rows=[],trend_rows=trend(r,csi),pre_a_return_pct=None)
     actions=load_actions(ROOT)
     for r in study['pairs']:
         code=r['code'];old=paths.get(code,{});ipo=r['ipo_date'];hs=r.get('h_history',[]);by={x[0]:x for x in r.get('history',[])};review=review_for(code,ROOT)
@@ -3596,23 +3621,27 @@ def main():
                 f"{_nm} is empty but data/deals.json has {_src} — the field is "
                 f"missing from KEEP, so it never reached the embed")
     from pipeline_dedupe import status_asof
-    blob = json.dumps({"as_of": as_of, "pipeline_asof": status_asof(ROOT), "deals": deals, "pipe": pipe, "cfg": cfg,
-                       "market_deals":[{k:d.get(k) for k in ["code","name","sector","subsector","a_share_code","ipo_date"]} for d in market_deals(ROOT)], "peer_pairs":json.loads((ROOT/"data/peer_pairs.json").read_text()), "hk_stocks":json.loads((ROOT/"data/hk_stock_universe.json").read_text())["stocks"], "ah_asof":study["asof"], "ahpaths": paths, "ahstudy": ahstudy, "ah_reference":reference, "hpaths": hpaths, "cs_league": league,
-                       "stab_league": smleague, "lockups": lockups},
-                      ensure_ascii=False, separators=(",", ":"))
+    raw = {"as_of": as_of, "pipeline_asof": status_asof(ROOT), "deals": deals, "pipe": pipe, "cfg": cfg,
+                       "market_deals":[{k:d.get(k) for k in ["code","name","sector","subsector","a_share_code","ipo_date"]} for d in market_deals(ROOT)]+[{k:r[k] for k in ("code","name","a_share_code","sector","subsector","history_start")} for r in extra], "peer_pairs":json.loads((ROOT/"data/peer_pairs.json").read_text()), "hk_stocks":json.loads((ROOT/"data/hk_stock_universe.json").read_text())["stocks"], "ah_asof":study["asof"], "ahpaths": paths, "ahstudy": ahstudy, "ah_reference":reference, "hpaths": hpaths, "cs_league": league,
+                       "stab_league": smleague, "lockups": lockups}
     import base64, gzip
     # Compact charts only: eight decimals exceed the displayed precision;
     # canonical deal values retain their source precision and audit parity.
-    raw=json.loads(blob)
     def rounded(value):
         if isinstance(value,float): return round(value,8)
-        if isinstance(value,list):return [rounded(x) for x in value]
-        if isinstance(value,dict):return {k:rounded(v) for k,v in value.items()}
+        if isinstance(value,list):
+            for i,x in enumerate(value):value[i]=rounded(x)
+        if isinstance(value,dict):
+            for k,v in value.items():value[k]=rounded(v)
         return value
     for key in ['ahstudy','lockups','peer_pairs']:raw[key]=rounded(raw[key])
     for pair in raw['peer_pairs']['pairs']:pair.pop('history',None)
-    blob=json.dumps(raw,ensure_ascii=False,separators=(',',':'))
-    payload = base64.b64encode(gzip.compress(blob.encode('utf-8'), compresslevel=9, mtime=0)).decode('ascii')
+    import io
+    packed=io.BytesIO()
+    with gzip.GzipFile(fileobj=packed,mode='wb',compresslevel=9,mtime=0) as output:
+        with io.TextIOWrapper(output,encoding='utf-8') as stream:
+            json.dump(raw,stream,ensure_ascii=False,separators=(',',':'))
+    payload=base64.b64encode(packed.getvalue()).decode('ascii')
     js = JS + BODY_JS + (ROOT / "assets/desk_monitors.js").read_text()
     html = (HTML.replace("%%CSS%%", CSS).replace("%%JS%%", js)
                 .replace("%%ASOF%%", as_of).replace("%%AHSNAPSHOT%%", study['asof']).replace("%%LOCKUPSNAPSHOT%%", lockup_batch['price_asof'])

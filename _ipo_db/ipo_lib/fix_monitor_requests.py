@@ -9,12 +9,13 @@ from market_universe import histories
 from ah_basis import review_for
 
 def apply(parts,sheets,root):
- meta=json.loads((root/'data/desk_chart_data.json').read_text())['pairs'];records={r['code']:r for r in histories(root)['pairs']};deals=json.loads((root/'data/deals.json').read_text())['deals'];md=E.fromstring(parts[sheets['Market Data']]);ah=E.fromstring(parts[sheets['AH']]);delta=E.fromstring(parts[sheets['AH Delta']]);history=E.fromstring(parts[sheets['AH History']]);recent=E.fromstring(parts[sheets['AH Recent']]);mdb=nodes(md);existing={value(n):int(re.search(r'\d+',a)[0]) for a,n in mdb.items() if re.fullmatch(r'P\d+',a) and int(a[1:])>=3};known=len(existing);end=len(meta)+2
+ meta=json.loads((root/'data/desk_chart_data.json').read_text())['pairs'];records={r['code']:r for r in histories(root)['pairs']};deals=json.loads((root/'data/deals.json').read_text())['deals'];md=E.fromstring(parts[sheets['Market Data']]);ah=E.fromstring(parts[sheets['AH']]);delta=E.fromstring(parts[sheets['AH Delta']]);history=None;recent=E.fromstring(parts[sheets['AH Recent']]);mdb=nodes(md);existing={value(n):int(re.search(r'\d+',a)[0]) for a,n in mdb.items() if re.fullmatch(r'P\d+',a) and int(a[1:])>=3};known=len(existing);end=len(meta)+2
  live=nodes(E.fromstring(parts[sheets['IPO Live']]));hr={value(n):int(a[1:]) for a,n in live.items() if re.fullmatch(r'A\d+',a) and int(a[1:])>=8}
  for i,m in enumerate(meta,3):
   if m['code']=='9976':
    put(md,'C'+str(hr[m['h_ticker']]),v='Technology');put(md,'D'+str(hr[m['h_ticker']]),v='Semiconductors')
   if m['code'] in existing:continue
+  if history is None:history=E.fromstring(parts[sheets["AH History"]])
   # Append instead of moving the existing cache offsets / native formula rows.
   assert i==known+3,(i,known)
   for doc,oldrow,newrow in [(md,known+2,i),(delta,known+2,i),(ah,known+7,i+5)]:
@@ -63,12 +64,17 @@ def apply(parts,sheets,root):
   for col,v in [('A',m['a_ticker']),('B',m['h_ticker']),('C',m['name'] and r['sector']),('D',r['subsector']),('E',r.get('offer_reference_premium_pct',0)/100 if r.get('offer_reference_premium_pct') is not None else ''),('F',r.get('latest_premium_pct',0)/100 if r.get('latest_premium_pct') is not None else '')]:
    n=cn[col+str(i+5)];f=n.find(q('f'));put(ah,col+str(i+5),v=v,f=f.text if f is not None else None,style=n.get('s'))
  for doc in [ah,history,delta,recent]:
+  if doc is None:continue
   dim=doc.find(q('dimension'))
   if dim is not None:
    ns=nodes(doc);dim.set('ref','A1:'+ec(max(ci(re.match('[A-Z]+',a)[0]) for a in ns))+str(max(int(re.search(r'\d+',a)[0]) for a in ns)))
- for name,doc in [('Market Data',md),('AH',ah),('AH Delta',delta),('AH History',history),('AH Recent',recent)]:sort(doc);parts[sheets[name]]=E.tostring(doc)
+ for name,doc in [('Market Data',md),('AH',ah),('AH Delta',delta),('AH History',history),('AH Recent',recent)]:
+  if doc is not None:sort(doc);parts[sheets[name]]=E.tostring(doc)
  # All lookup boundaries follow the current roster, including Artifact-authored comparison helpers.
- history_end=max(int(re.search(r'\d+',a)[0]) for a in nodes(history))
+ history_end=max(int(m['cache_start'])+int(m['cache_rows'])-1 for m in meta)
+ del md,ah,delta,history,recent,mdb,live,records,cn,dn,ns,doc
+ import gc
+ gc.collect()
  for name in ['AH','AH Compare','AH Compare Live','AH Reference','Chart Data','AH Recent']:
   doc=E.fromstring(parts[sheets[name]])
   for f in doc.iter(q('f')):

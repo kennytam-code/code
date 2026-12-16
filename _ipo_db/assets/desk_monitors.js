@@ -72,7 +72,7 @@ function sectorOptions(rows){return '<option value="">All sectors</option>'+[...
 const comparisonPages={ah:0,lockup:0},comparisonPageSize=6;
 function ahScopeRows(){
  const sector=$('#ah-compare-sector').value,sub=$('#ah-sub').value;
- return ahDeals.filter(d=>(!sector||d.sector===sector)&&(!sub||d.subsector===sub));
+ return ahDeals.filter(d=>ahMatches(d)&&(!sector||d.sector===sector)&&(!sub||d.subsector===sub));
 }
 function lockScopeRows(){
  const sector=$('#lockup-compare-sector').value,q=$('#lockup-q').value.trim();
@@ -109,7 +109,7 @@ function renderAHComparison(){
  const rows=ahScopeRows().filter(d=>ahComparisons.has(d.code)).sort((a,b)=>a.code.localeCompare(b.code)),stocks=rows.map(d=>ahSeries(d,from,to));
  const series=comparisonLines(stocks,mode),{svg}=renderComparisonPage('ah',series,{label:mode==='stocks'?'Selected A/H premiums':mode==='average'?'Equal-weight premium of selected stocks':'Sector averages of selected stocks'});
  const observed=stocks.filter(s=>s.points.some(p=>Number.isFinite(p[1]))).length;
- $('#ah-compare-count').textContent=`${sector||'All sectors'} · ${rows.length} pairs selected · ${observed} with prices · ${from==='1900-01-01'?'since listing':from} to ${to}`;
+ $('#ah-compare-count').textContent=`${sector||'All sectors'} · ${rows.length} pairs selected · ${observed} with prices · ${from==='1900-01-01'?'all available dates':from} to ${to}`;
  if(!rows.length)$('#ah-compare-chart').innerHTML='<p class="note">Select pairs in the table or use Select all.</p>';
  if(svg){svg.dataset.from=from;svg.dataset.to=to;svg.dataset.selected=rows.length;svg.dataset.averages=mode==='stocks'?0:series.length;svg.dataset.averageScope='selected';svg.dataset.sector=sector;svg.dataset.mode=mode;}
 }

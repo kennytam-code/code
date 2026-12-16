@@ -180,6 +180,16 @@ def refresh(root=ROOT, cutoff=None, get=fetch):
     audit.update(pair_count=len(records),fx_asof=fx[-1][0],csi_asof=csi['asof'])
     write(audit_dir/'latest.json',audit)
     if audit['errors']: raise RuntimeError(f"{len(audit['errors'])} pairs not refreshed; see data/ah_refresh_review/latest.json")
+    book=json.loads((root/'data/deals.json').read_text())
+    for d in book['deals']:
+        pair=records.get(d['code'])
+        if pair and pair.get('latest_premium_pct') is not None:
+            d['a_premium_now']=pair['latest_premium_pct']/100
+            d['ah_premium_snapshot']=1/(1+d['a_premium_now'])-1
+            d['ah_asof']=pair['latest_date']
+    write(root/'data/deals.json',book)
+    from ah_universe_full import refresh as refresh_extended
+    refresh_extended(root,get,cutoff)
     return audit
 
 

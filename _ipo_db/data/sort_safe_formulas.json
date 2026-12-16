@@ -1,0 +1,9 @@
+{
+  "previous": "IF($A{r}=\"\",\"\",IF('IPO Live'!$B$4=\"Bloomberg\",IF(TODAY()<={ipo},\"No prior close\",IFERROR(BDP($A{r},\"PX_CLOSE_1D\"),\"Unavailable\")),IF(ISNUMBER(BS{r}),BS{r},\"Unavailable\")))",
+  "last": "IF($A{r}=\"\",\"\",IF('IPO Live'!$B$4=\"Bloomberg\",IFERROR(BDP($A{r},\"LAST_PRICE\"),\"Unavailable\"),IF(ISNUMBER(BT{r}),BT{r},\"Unavailable\")))",
+  "change": "IF(AND(ISNUMBER(BV{r}),BV{r}>0,ISNUMBER(B{r}),B{r}>0),BV{r}/B{r}-1,\"Unavailable\")",
+  "classification": "IF($A{r}=\"\",\"\",IF($B$5=\"Subsector\",INDEX('Market Data'!$D$8:$D${end},MATCH($A{r},'Market Data'!$A$8:$A${end},0)),INDEX('Market Data'!$C$8:$C${end},MATCH($A{r},'Market Data'!$A$8:$A${end},0))))",
+  "display_last": "IF($A{r}=\"\",\"\",INDEX('Market Data'!$BV$8:$BV${end},MATCH($A{r},'Market Data'!$A$8:$A${end},0)))",
+  "display_change": "IF($A{r}=\"\",\"\",INDEX('Market Data'!$BW$8:$BW${end},MATCH($A{r},'Market Data'!$A$8:$A${end},0)))",
+  "h_quote": "IF(AH!$E$4=\"Bloomberg\",IF('IPO Live'!$B$4=\"Bloomberg\",INDEX($BV$8:$BV${end},MATCH(Q{r},$A$8:$A${end},0)),BDP(Q{r},\"LAST_PRICE\")),IF(AH!$E$4=\"Stored\",AG{r},\"No source\"))"
+}

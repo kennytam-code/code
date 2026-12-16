@@ -4,6 +4,78 @@ Read this file, then `data/release_state.json`. The latest instruction wins over
 older dated entries in `MAINTENANCE.md`. This file is intended for the next AI or
 analyst, including a session with no conversation history.
 
+## 16 December 2026
+
+Use this section and data/release_state.json for the current desk release.
+The Database contains 541 priced listings. The Live scope is separate at
+731 securities. CTG's 1821 introduction replaced ESR on the supplemental
+roster. Never convert a listing by introduction into a priced IPO.
+
+A/H now contains 210 matched pairs. Keep the 75 original windows and the
+135 market-only histories in data/ah_extended.json separate until the last
+native pass. ipo_lib/full_market_workbook.py extends the keyed table, group
+averages, chart selectors, recent quote requests, history and CSI ranges.
+The source of truth for added names is the current HKEX equity list matched
+to the AAStocks A+H list. Reconcile both legs before accepting roster changes.
+The extended histories start in December 2025. Do not treat the left edge
+as an H IPO date, an IPO price or a genuine pre-listing benchmark window.
+An actual H offering reference is required before displaying IPO premium.
+
+The current premium is A × HKD per CNY ÷ H − 1. Only the change in the
+premium is scaled by 100, once, to percentage points. Rebuild the three
+baselines independently with the FX observed on each date. The current
+AAStocks discount field uses the inverse convention. Do not plot it.
+Use only an exact H quote date to reuse the stored references in live mode.
+Keep E4 independent of H4. Market Data owns fixed ticker rows. Refresh the
+Database current field and the offline Screener with the same dated premium.
+Avoid stale days in the Live average and exclude first-day offer references.
+
+Do not expand Peer Data into a rectangular range. Its sparse H:N metadata
+and the last reachable row of every price lookup must match the actual
+history lengths. Keep the staged native build within 512 MiB per Python
+process. Use a 384 MiB Node heap. Run one heavy operation at a time.
+
+Review data/desk_review_20261216.json for the source and date boundaries.
+Preserve dated manual reviews on a refresh. The A/H history refresh updates
+existing core and extended pairs. A changed identity, conflict, missing feed
+or new corporate action requires review. Never publish the intermediate
+workbook left by a failed stage. Use the delivery hashes in release_state.
+
+Run the staged builder, HTML builder and make_bundle sequentially. The
+release checks are tools/test_native_desk.py, tools/test_presentation_package.py,
+tools/test_release_20261216.py, tools/test_market_sort_20261216.py (workbook
+and JSON output), tools/test_ah_detail_20261216.mjs, the browser smoke test
+and tools/test_bundle_parity.py (standalone script and JSON output).
+Adjust dated fixture counts and cutoff dates for a new release. Current
+checks do not establish the behaviour of the Bloomberg add-in on a terminal.
+Publish checked files to both the GitHub root and _ipo_db/TO_NOMURA only
+with the user's authorization for that release. Preserve all other studies.
+
+## 26 November: Live daily changes and sorting
+
+Read data/live_sort_review_20261126/REVIEW.md and validation.json. IPO Live
+and AH now match stable stock codes when sorted. Live prices and previous
+closes are owned by Market Data, using scalar LAST_PRICE and PX_CLOSE_1D.
+BW calculates current price / previous close - 1. Sector and subsector means
+use that same immutable roster. Never pair a sorted return column with
+unsorted classification rows. Missing/nonpositive prices stay Unavailable.
+
+AH C contains the stable H-code key; all other roster fields, cap ticker
+arguments, IPO/current premium and 1D/7D/1M references match that code.
+223 numeric change caches and 150 quote caches now have numeric types.
+Current premium remains A(CNY) * HKD per CNY / H(HKD) - 1; changes remain pp.
+Database continues its bounded code lookup. The independent live checker,
+history calls and charts are unchanged. No Bloomberg requests were added.
+
+Final native stage: sort_safe_monitors.apply, after remove_cell_notes.
+Config data/sort_safe_formulas.json is Artifact-authored and included with
+the new module in the standalone updater. Run tools/test_sort_safe_monitors.py
+with explicit before/after/report paths; also run native/package checks.
+Do not assert live Bloomberg testing from mocked formula fixtures.
+This is a formula repair, not a data refresh: Live snapshot is 9 November;
+AH/FX 13 November. Other financial data and Word studies remain unchanged.
+This release is local; GitHub retains the prior 15 November publication.
+
 ## 15 November: A/H refresh, two HTML chart panels and cap review
 
 Read data/ah_review_20261115/REVIEW.md and validation.json first. All 75 existing

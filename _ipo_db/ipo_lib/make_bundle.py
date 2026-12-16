@@ -75,11 +75,12 @@ DATA_FILES += ['data/batches/pipeline_review.json']
 DATA_FILES += ['data/pipeline_peers.json']
 DATA_FILES += ['data/ah_link_formulas.json']
 DATA_FILES += ['data/ah_cap_labels.json']
+DATA_FILES += ['data/sort_safe_formulas.json','data/ah_extended.json','data/batches/latest_listed_review_20261215.json']
 DATA_FILES += ['data/database_desk_style.json','data/batches/allocation_source_review.json']
 DATA_FILES += ['data/batches/capital_source_review.json','data/batches/retail_float_review.json','data/batches/ah_offer_reference_review.json','data/batches/day1_source_recovery.json']
 DATA_FILES += ['data/presentation_template.json','data/ah_reference.json','data/csi300_prices.json','data/live_snapshot.json']
 # every pipeline module, so the ONE file can also refresh — not just rebuild
-LIB_MODULES = ["metric_source_review", "retail_float_review", "remove_cell_notes", "capital_review", "database_desk", "demand_review", "staged_native_build", "review_quote_guard", "sector_monitor_release", "final_polish", "desk_theme", "remove_notes", "historical_lockups", "ah_chart_style", "screener_code_selector", "request_efficiency", "screener_desk", "ah_desk_update", "excel_chart_refresh", "ah_live_requests", "bloomberg_mode_repair", "pipeline_peer_inputs", "ah_identity_caps", "ah_database_links",
+LIB_MODULES = ["ah_universe_full","full_market_workbook","sort_safe_monitors", "metric_source_review", "retail_float_review", "remove_cell_notes", "capital_review", "database_desk", "demand_review", "staged_native_build", "review_quote_guard", "sector_monitor_release", "final_polish", "desk_theme", "remove_notes", "historical_lockups", "ah_chart_style", "screener_code_selector", "request_efficiency", "ah_desk_update", "screener_desk", "excel_chart_refresh", "ah_live_requests", "bloomberg_mode_repair", "pipeline_peer_inputs", "ah_identity_caps", "ah_database_links",
     "accept_option_capacity", "filing_review", "review_offer_numbers", "review_financial_numbers", "review_cornerstones", "review_lockups", "audit_numbers", "refresh_filing_reviews", "refresh_lockup_windows",
     "incremental", "extract_allocation", "fetch_day1_tape", "analyse_clawback", "make_clawback_note",
     "fill_cornerstones", "fill_banks", "fetch_etnet_ipo", "test_screener_formulas",
@@ -433,15 +434,20 @@ def module_blob(name):
 
 
 def main():
-    blob = {}
-    for rel in DATA_FILES:
-        p = ROOT / rel
-        if p.exists():
-            blob[rel] = p.read_text(encoding="utf-8")
-    payload = base64.b64encode(
-        zlib.compress(json.dumps(blob, ensure_ascii=False).encode("utf-8"), 9)).decode()
-
-    deals = json.loads(blob["data/deals.json"])["deals"]
+    # Encode one file at a time to avoid holding the raw archive, a second
+    # Unicode copy, and its UTF-8 representation simultaneously.
+    encoder=zlib.compressobj(9)
+    compressed=bytearray(encoder.compress(b'{'))
+    files=[rel for rel in dict.fromkeys(DATA_FILES) if (ROOT/rel).exists()]
+    for i,rel in enumerate(files):
+        if i:compressed.extend(encoder.compress(b', '))
+        compressed.extend(encoder.compress(json.dumps(rel,ensure_ascii=False).encode()+b': '))
+        compressed.extend(encoder.compress(json.dumps((ROOT/rel).read_text(encoding='utf-8'),ensure_ascii=False).encode()))
+    compressed.extend(encoder.compress(b'}'))
+    compressed.extend(encoder.flush())
+    payload=base64.b64encode(compressed).decode()
+    del compressed
+    deals=json.loads((ROOT/'data/deals.json').read_text())['deals']
     years = sorted({d["ipo_date"][:4] for d in deals if d.get("ipo_date")})
 
     modules = {"build_xlsx": module_blob("build_xlsx"),
@@ -463,7 +469,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     dest = OUT / "hk_ipo.py"
     dest.write_text(text, encoding="utf-8")
-    print(f"wrote {dest}  ({dest.stat().st_size/1e6:.1f} MB, {len(blob)} data files embedded)")
+    print(f"wrote {dest}  ({dest.stat().st_size/1e6:.1f} MB, {len(files)} data files embedded)")
 
 
 if __name__ == "__main__":

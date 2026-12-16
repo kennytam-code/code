@@ -331,8 +331,9 @@ def compact_controls(parts,sheets):
   n=deepcopy(ln[a]);n.set('r',b);place(lock,n);put(lock,a,v='')
  for path,raw in list(parts.items()):
   if not path.endswith('.xml') or not (path.startswith('xl/worksheets/') or path.startswith('xl/charts/') or path=='xl/workbook.xml'):continue
-  local=path==sheets['Lock-up'];doc=lock if local else E.fromstring(raw)
+  local=path==sheets['Lock-up']
   if not local and b'Lock-up' not in raw:continue
+  doc=lock if local else E.fromstring(raw)
   for n in doc.iter():
    if n.tag.split('}')[-1] in ['f','formula','formula1','formula2','definedName'] and n.text:
     tokens=Tokenizer('='+n.text).items
@@ -506,6 +507,9 @@ def apply(parts,sheets,root):
  for k,raw,helper in [(2,'P','Y'),(3,'Z','AI'),(4,'AJ','AS')]:
   rr=arow+8*k;put(val,'C'+str(rr),v='');valuation_request(val,rr,f'$A${arow}',QUERIES[k],raw,'L',helper,'px_to_sales_ratio' if k==4 else 'pe_ratio')
  for name,doc in [('Database',db),('Screener',screen),('Valuation Data',val)]:sort(doc);parts[sheets[name]]=E.tostring(doc)
+ # These completed XML trees are large. Release them before monitor passes.
+ del db,screen,val,sn,doc
+ __import__('gc').collect()
  # Code-pair labels fit one editable cell; both company names remain directly below.
  roster=json.loads((root/'data/peer_pairs.json').read_text())['pairs'];peer=E.fromstring(parts[sheets['Peer Trades']]);data=E.fromstring(parts[sheets['Peer Data']])
  for i,p in enumerate(roster,3):put(data,'S'+str(i),v=p['code_a']+' / '+p['code_b'])

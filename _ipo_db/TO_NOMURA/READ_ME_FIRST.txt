@@ -1,56 +1,51 @@
-HK IPO desk files — 15 November 2026; A/H refresh and chart update
+HK IPO   |   16 December 2026
 
-Open HK_IPO_Database_v1.xlsx for Excel and hk_ipo_dashboard.html for the
-offline dashboard. The ZIP contains exactly the same HTML.
+Open HK_IPO_Database_v1.xlsx in Excel or hk_ipo_dashboard.html in a browser.
+The ZIP contains the same offline HTML. Extract it before opening.
 
-527 IPOs; 717 IPO Live stocks; 75 A/H pairs; 35 peer comparisons; 23 pipeline
-rows. This release refreshes the existing A/H universe through 13 November.
-It does not update every dataset: IPO Live remains 9 November, peer and
-historical lock-up prices 2 October, and pipeline status review 3 November
-with other AP/PHIP membership from 28 October. Individual dates are retained.
+IPO Live
+The list covers 731 securities. The saved close is available for 715.
+714 have a valid daily return. JPJ TCM (7682) debuted on 16 December.
+Its offer price is not a previous trading close.
 
-HTML A/H: choose the company and history. A/H prices appear in the upper
-panel; premium appears separately below, on the same date interval. Choose
-the indexed price view to add CSI 300. The around-listing view includes
-pre-listing mainland performance. Genuine missing-data gaps remain.
-Comparisons respect sector/subsector filters. Stocks, Selected average and
-Sector averages are separate views, with up to six lines per page.
+Select Bloomberg in B4 for LAST_PRICE and PX_CLOSE_1D. Daily change is
+last price divided by the previous close, less one. Sort using the table
+header. The sector and subsector summaries use the same keyed data.
+B5 switches the classification. Stored shows the dated snapshot.
 
-Excel AH E4 controls Quotes; H4 controls Charts. Both default Stored.
-Use E4 Bloomberg and leave H4 Stored for live table values without requesting
-long chart histories. Company names and A/H codes are shown in the roster.
-A-class cap is in CNY millions; H-class cap is in HKD millions. These are
-share-class market caps, not issuer-wide caps. Both use scalar Bloomberg
-CURRENT_MARKET_CAP_SHARE_CLASS. Stored mode shows a dash for caps.
-Actual Bloomberg field responses, units, coverage and latency still need
-checking on an entitled terminal. No additional Bloomberg requests were added.
+A/H
+210 pairs are searchable by H or A code. Choose the chart stock in B4.
+E4 controls quotes and H4 controls chart history. Both open in Stored.
+For live premiums with saved charts, set only E4 to Bloomberg.
+The right-hand checker accepts a bare H code at M60. O60 and Q60 override
+the A code and H offer price if needed for a new deal.
 
-H:I show IPO/current premium; J:L show 1D/7D/1M premium changes in percentage
-points. Definitions remain previous H session, seven calendar days and one
-calendar month, using the last eligible observed close. Database A premium
-now links to AH by H code, so it follows E4 without an extra Bloomberg call.
-AH reuses IPO Live H quotes when both quote modes are Bloomberg.
+A premium = A price in CNY × HKD per CNY ÷ H price in HKD − 1.
+The change columns are percentage points. A premium moving from 20% to
+25% adds 5 pp. The 1D comparison uses the previous H trading session.
+7D and 1M use the last eligible close on or before the calendar cutoff.
+The saved 16 December comparisons use 15 December, 9 December and
+16 November. Each date uses its own A close, H close and FX observation.
+A and H class caps use Bloomberg and are shown in CNY m and HKD m.
 
-Live price check: M60 accepts the H code alone. The A code resolves from the
-AH list, Database or Pipeline; O60 is an optional A-code override and Q60
-an H IPO price override. It uses scalar live quotes, independently of E4,
-and requests no chart history.
+Previously tracked pairs retain their earlier history. The 135 additional
+pairs have chart data from December 2025 where traded. The first chart
+date for those names is a coverage boundary. No IPO price is inferred.
+The HTML A/H search accepts an A code, H code or company name.
 
-Database B2 defaults All for PE/PS and forward valuations. Screener reuses
-those results. Selected and Off remain optional. BBG Verify defaults Off.
-BDH output areas remain writable without preallocated multi-cell array locks.
-The final workbook opened in native Excel without a repair prompt. This Mac
-is view-only and does not have a Bloomberg terminal; live execution is untested.
+Database and pipeline
+541 priced IPOs. The current A premium follows the AH quote setting.
+Database B2 controls Bloomberg valuations. All is the default. Selected
+and Off are available to reduce terminal traffic. BBG Verify starts Off.
+The 21 pipeline entries include Rayson (6800), expected on 18 December,
+12 hearing-stage issuers and eight watchlist or inactive records.
+The calendar can change. See the linked HKEX announcements for terms.
+The HTML historical lock-up study retains its 2 October 2026 cutoff.
 
-Standalone updater: python hk_ipo.py build rebuilds saved data; update
-refreshes providers before building. Retain its persistent data directory.
-The new A/H refresh uses the last completed Hong Kong close independently of
-the older IPO-return snapshot. Check reported failures and actual observation
-dates before distributing an update. Corporate-action conflicts need review.
+Bloomberg requires an entitled terminal and Excel add-in. Live replies,
+permissions, latency and returned share-class cap units were not tested.
 
-Methods, source evidence, checks and handover are in START_HERE.md,
-data/release_state.json and data/ah_review_20261115/REVIEW.md in the project.
-15 November release downloads on GitHub main:
-Excel: https://github.com/kennytam-code/code/raw/refs/heads/main/HK_IPO_Database_v1.xlsx
-HTML: https://github.com/kennytam-code/code/raw/refs/heads/main/hk_ipo_dashboard.html
-Publication verification is recorded in data/release_state.json.
+Rebuild the saved files with python hk_ipo.py build in a clean folder.
+Use python hk_ipo.py update for a source refresh. Keep the update folder.
+Review actual price dates, issuer changes, re-used codes and source warnings
+before distributing. See START_HERE.md in the repository for release checks.

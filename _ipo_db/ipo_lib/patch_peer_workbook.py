@@ -27,9 +27,15 @@ def patch(source,dest,root):
  authored=json.loads((root/'data/peer_views_template.json').read_text())
  peer=load_workbook(io.BytesIO(base64.b64decode(authored['xlsx_base64'])))
  pd=peer['Peer Data'];cursor=2
- for stock in meta['stocks']:
+ for i,stock in enumerate(meta['stocks'],3):
+  for col,content in enumerate([stock['code'],stock['name'],stock['ticker'],cursor,len(stock['history']),date.fromisoformat(stock['history'][-1][0]),stock['currency']],8):
+   pd.cell(i,col).value=content
   for dt,price in stock['history']:
    pd.cell(cursor,1,date.fromisoformat(dt));pd.cell(cursor,2,price);cursor+=1
+ for sh in peer:
+  for cell in sh._cells.values():
+   if cell.data_type=='f' and isinstance(cell.value,str):
+    cell.value=re.sub(r"('Peer Data'!\$([AB])\$1:\$\2\$)\d+",lambda m:m[1]+str(cursor-1),cell.value)
  pc=peer['Peer Chart']
  for col in range(1,8):
   cell=pc.cell(5,col)
@@ -39,7 +45,7 @@ def patch(source,dest,root):
   sh.sheet_state='visible' if sh.title=='Peer Trades' else 'hidden';sh.sheet_view.showGridLines=False
   if sh.title=='Peer Trades':sh.sheet_properties.tabColor='706080'
  for v in peer['Peer Trades'].data_validations.dataValidation:v.showErrorMessage=False
- buffer=io.BytesIO();peer.save(buffer);peer.close();del peer,pd,pc;gc.collect()
+ buffer=io.BytesIO();peer.save(buffer);peer.close();del peer,pd,pc,sh,cell,v,meta,authored,stock;gc.collect()
  with zipfile.ZipFile(buffer) as z:new={x:z.read(x) for x in z.namelist()}
  buffer.close()
  with zipfile.ZipFile(source) as z:parts={x:z.read(x) for x in z.namelist()}
@@ -76,7 +82,14 @@ def patch(source,dest,root):
    pathout='xl/worksheets/sheetDeskStocks.xml';sheets[name]=pathout;sid=max(int(s.get('sheetId')) for s in wb.find(q('sheets')))+1
    E.SubElement(wb.find(q('sheets')),q('sheet'),{'name':name,'sheetId':str(sid),'state':'hidden','{'+R+'}id':'deskStocks'})
    E.SubElement(rel,'{'+P+'}Relationship',{'Id':'deskStocks','Type':R+'/worksheet','Target':'/'+pathout});override(pathout,'application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml')
-  pathout=sheets[name];doc=E.fromstring(new[path])
+  pathout=sheets[name]
+  if name=='Peer Data':
+   raw=new.pop(path)
+   assert b'dxfId=' not in raw
+   parts[pathout]=re.sub(rb'(<c [^>]*?\bs=")(\d+)"',lambda m:m[1]+str(int(m[2])+offset['cellXfs']).encode()+b'"',raw)
+   del raw
+   continue
+  doc=E.fromstring(new.pop(path))
   for cell in doc.iter(q('c')):
    if 's' in cell.attrib:cell.set('s',str(int(cell.get('s'))+offset['cellXfs']))
   for rule in doc.iter(q('cfRule')):
@@ -97,6 +110,8 @@ def patch(source,dest,root):
   parts[out]=raw
   if '/charts/' in out and out.endswith('.xml'):override(out,'application/vnd.openxmlformats-officedocument.drawingml.chart+xml')
   elif out.endswith('.xml') and '/drawings/' in out:override(out,'application/vnd.openxmlformats-officedocument.drawing+xml')
+ del new,doc,styles,incoming
+ gc.collect()
  # Excel rejects inline validation lists longer than 255 characters.
  for name in ['AH','Lock-up','AH Compare','AH Compare Live','Chart Data','Live History']:
   doc=E.fromstring(parts[sheets[name]])
@@ -116,6 +131,7 @@ def patch(source,dest,root):
    for n in list(cell):cell.remove(n)
    cell.attrib.pop('t',None);cutoff=json.loads((root/'data/desk_chart_data.json').read_text())['peer']['asof'];E.SubElement(cell,q('f')).text=f'IF($E$4="Stored","Stored snapshot through {cutoff}","Bloomberg mode | prices / histories requested through today")'
   parts[sheets[name]]=E.tostring(doc,encoding='utf-8')
+  rows=None;doc=None;gc.collect()
  names=wb.find(q('definedNames'));incoming_names=pwb.find(q('definedNames'))
  for n in list(names):
   if n.get('name','').startswith('PeerChart'):names.remove(n)

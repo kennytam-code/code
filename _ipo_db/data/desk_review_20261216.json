@@ -1,0 +1,180 @@
+{
+  "as_of": "2026-12-16",
+  "scope": "Trading snapshot and newly priced listings. Numerical agreement with the source files does not re-verify all prior filings.",
+  "live": {
+    "source": "https://qt.gtimg.cn/",
+    "requested": 731,
+    "quoted": 715,
+    "missing": [
+      "0589",
+      "1859",
+      "1922",
+      "2103",
+      "2115",
+      "2117",
+      "2148",
+      "2296",
+      "2479",
+      "2599",
+      "2606",
+      "6611",
+      "6900",
+      "9666",
+      "9977",
+      "9997"
+    ],
+    "debut_without_previous_session": [
+      "7682"
+    ],
+    "returns_checked": 714,
+    "provider_percent_tolerance_pp": 0.025,
+    "largest": [
+      {
+        "code": "1956",
+        "last": 48.94,
+        "previous_close": 35.48,
+        "quote_time": "2026-12-16 16:08:30",
+        "source": "Tencent HK quote",
+        "change_pct": 37.93686583990981
+      },
+      {
+        "code": "2065",
+        "last": 20.58,
+        "previous_close": 15.95,
+        "quote_time": "2026-12-16 16:08:30",
+        "source": "Tencent HK quote",
+        "change_pct": 29.02821316614419
+      },
+      {
+        "code": "0301",
+        "last": 1.785,
+        "previous_close": 1.4,
+        "quote_time": "2026-12-16 16:08:31",
+        "source": "Tencent HK quote",
+        "change_pct": 27.500000000000014
+      },
+      {
+        "code": "2272",
+        "last": 325.2,
+        "previous_close": 273.8,
+        "quote_time": "2026-12-16 16:08:31",
+        "source": "Tencent HK quote",
+        "change_pct": 18.77282688093498
+      },
+      {
+        "code": "2692",
+        "last": 37.64,
+        "previous_close": 33.36,
+        "quote_time": "2026-12-16 16:08:31",
+        "source": "Tencent HK quote",
+        "change_pct": 12.829736211031184
+      }
+    ]
+  },
+  "ah": {
+    "roster": "https://www.aastocks.com/en/stocks/market/ah.aspx",
+    "securities": "https://www.hkex.com.hk/eng/services/trading/securities/securitieslists/ListOfSecurities.xlsx",
+    "priced_pairs": 210,
+    "second_source": "https://qt.gtimg.cn/",
+    "matched_legs": 420,
+    "data_capture": "2026-12-16T13:19:26+00:00",
+    "convention": "A CNY times HKD per CNY divided by H HKD minus one. Differences in percentage points. Use the latest valid session on or before each dated cutoff. Use each observation’s own FX. The provider H discount has the inverse sign and denominator.",
+    "baselines": {
+      "1D": "2026-12-15",
+      "7D": "2026-12-09",
+      "1M": "2026-11-16"
+    },
+    "fx_cny_per_hkd": "0.8563",
+    "fx_hkt": "20261216211754",
+    "fx_method": "Reciprocal of Tencent HKDCNY at capture. Equity closes and FX observations can differ in time. Historical FX retained, including ECB daily cross rates and Yahoo.",
+    "history": "75 earlier records and 135 added pairs with coverage from December 2025 where traded. Initial price is not an IPO offer. Missing dates are not interpolated. Independently review new rights issues and changed share bases.",
+    "benchmark": "https://qt.gtimg.cn/q=sh000300"
+  },
+  "pipeline": {
+    "as_of": "2026-12-16",
+    "offering": "6800",
+    "expected": "2026-12-18",
+    "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121000033.pdf",
+    "prospectus_sha256": "f92605bc85f6e51e7b84d674fed3a3306e2ece89eadb6230f6f27b7742adc996",
+    "final_7682_sha256": "e47e12a8ebde7483129842239d398c2f51a18c9921a35b683e287c449672dc6a",
+    "status": "Terms and PHIP membership reviewed. An expected date can change."
+  },
+  "filings": {
+    "9621": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1106/2026110601520.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000021.pdf",
+      "listed": "2026-11-09"
+    },
+    "7672": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110901273.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000027.pdf",
+      "listed": "2026-11-10"
+    },
+    "9917": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110901211.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000023.pdf",
+      "listed": "2026-11-10"
+    },
+    "2206": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1110/2026111000975.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000019.pdf",
+      "listed": "2026-11-11"
+    },
+    "2065": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1111/2026111101359.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103002447.pdf",
+      "listed": "2026-11-12"
+    },
+    "2681": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1111/2026111101283.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000025.pdf",
+      "listed": "2026-11-12"
+    },
+    "6935": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201542.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500055.pdf",
+      "listed": "2026-11-13"
+    },
+    "9941": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112301691.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111600011.pdf",
+      "listed": "2026-11-24"
+    },
+    "3275": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302227.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300007.pdf",
+      "listed": "2026-12-04"
+    },
+    "3364": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120402502.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700025.pdf",
+      "listed": "2026-12-07"
+    },
+    "3707": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120402556.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700021.pdf",
+      "listed": "2026-12-07"
+    },
+    "0977": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1207/2026120701495.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000009.pdf",
+      "listed": "2026-12-08"
+    },
+    "2437": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121401233.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1207/2026120700033.pdf",
+      "listed": "2026-12-15"
+    },
+    "7682": {
+      "pricing": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121501403.pdf",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800017.pdf",
+      "listed": "2026-12-16"
+    }
+  },
+  "other_indices": [
+    "https://stock360.hkej.com/indices/hk",
+    "https://qt.gtimg.cn/"
+  ],
+  "historical_lockup_cutoff": "2026-10-02",
+  "bloomberg_terminal_tested": false
+}

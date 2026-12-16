@@ -26,4 +26,10 @@ def validate_ah_coverage(root=None):
  records={r['code'] for r in histories(root)['pairs']}
  absent=[r['code'] for r in universe if r.get('a_share_code') and r['code'] not in records]
  if absent:raise ValueError('A/H monitor history records missing: '+','.join(absent)+'. Refresh the dated records before building.')
+ broad=root/'data/ah_extended.json'
+ if broad.exists():
+  added={r['code']:r['a_code'] for r in json.loads(broad.read_text())['pairs']}
+  check=set(known)-(records|set(added))
+  drift=sorted(k for k,a in added.items() if k in records or known.get(k)!=a)
+  if check or drift:raise ValueError(f'Reconcile new or retired market-wide A/H tickers before release: {sorted(check)} {drift}')
  return len([r for r in universe if r.get('a_share_code')])
