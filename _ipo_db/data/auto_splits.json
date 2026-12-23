@@ -1,0 +1,229 @@
+{
+ "_note": "AUTO-DETECTED corporate actions that raw prints carry unadjusted: Yahoo split row + a verified scale change in the raw Tencent series. Regenerate with ipo_lib/detect_splits.py. Hand-curated data/manual_splits.json wins per code.",
+ "_generated": "2026-09-30",
+ "_unverified": [
+  {
+   "code": "2477",
+   "reported": "2026-04-21",
+   "ratio": 4.0
+  }
+ ],
+ "1413": [
+  {
+   "date": "2025-12-16",
+   "ratio": 0.2,
+   "src": "yahoo split row 2025-12-16 x0.2 VERIFIED against raw kline (prints change scale 0.208x on 2025-12-16)"
+  }
+ ],
+ "1855": [
+  {
+   "date": "2024-08-01",
+   "ratio": 3.0,
+   "src": "yahoo split row 2024-08-01 x3.0 VERIFIED against raw kline (prints change scale 2.997x on 2024-08-01)"
+  }
+ ],
+ "2147": [
+  {
+   "date": "2025-12-30",
+   "ratio": 0.05,
+   "src": "yahoo split row 2025-12-29 x0.05 VERIFIED against raw kline (prints change scale 0.049x on 2025-12-30)"
+  }
+ ],
+ "2160": [
+  {
+   "date": "2026-02-24",
+   "ratio": 0.2,
+   "src": "yahoo split row 2026-02-24 x0.2 VERIFIED against raw kline (prints change scale 0.211x on 2026-02-24)"
+  }
+ ],
+ "2195": [
+  {
+   "date": "2025-10-30",
+   "ratio": 0.1,
+   "src": "yahoo split row 2025-10-28 x0.1 VERIFIED against raw kline (prints change scale 0.102x on 2025-10-30)"
+  }
+ ],
+ "2246": [
+  {
+   "date": "2025-04-25",
+   "ratio": 0.1,
+   "src": "yahoo split row 2025-04-25 x0.1 VERIFIED against raw kline (prints change scale 0.103x on 2025-04-25)"
+  }
+ ],
+ "2402": [
+  {
+   "date": "2023-06-21",
+   "ratio": 1.4,
+   "src": "yahoo split row 2023-06-21 x1.4 VERIFIED against raw kline (prints change scale 1.265x on 2023-06-21)"
+  },
+  {
+   "date": "2024-07-04",
+   "ratio": 1.4,
+   "src": "yahoo split row 2024-07-04 x1.4 VERIFIED against raw kline (prints change scale 1.389x on 2024-07-04)"
+  }
+ ],
+ "2459": [
+  {
+   "date": "2026-05-14",
+   "ratio": 0.1,
+   "src": "yahoo split row 2026-05-14 x0.1 VERIFIED against raw kline (prints change scale 0.121x on 2026-05-14)"
+  }
+ ],
+ "2473": [
+  {
+   "date": "2024-12-06",
+   "ratio": 3.0,
+   "src": "yahoo split row 2024-12-05 x3.0 VERIFIED against raw kline (prints change scale 2.910x on 2024-12-06)"
+  }
+ ],
+ "2477": [
+  {
+   "date": "2025-03-31",
+   "ratio": 2.0,
+   "src": "yahoo split row 2025-03-31 x2.0 VERIFIED against raw kline (prints change scale 1.991x on 2025-03-31)"
+  }
+ ],
+ "2490": [
+  {
+   "date": "2025-07-28",
+   "ratio": 2.0,
+   "src": "yahoo split row 2025-07-28 x2.0 VERIFIED against raw kline (prints change scale 2.019x on 2025-07-28)"
+  }
+ ],
+ "2525": [
+  {
+   "date": "2026-07-10",
+   "ratio": 8.0,
+   "src": "yahoo split row 2026-07-10 x8.0 VERIFIED against raw kline (prints change scale 7.773x on 2026-07-10)"
+  }
+ ],
+ "2635": [
+  {
+   "date": "2026-03-11",
+   "ratio": 10.0,
+   "src": "yahoo split row 2026-03-11 x10.0 VERIFIED against raw kline (prints change scale 8.940x on 2026-03-11)"
+  }
+ ],
+ "2650": [
+  {
+   "date": "2026-03-03",
+   "ratio": 5.0,
+   "src": "yahoo split row 2026-03-03 x5.0 VERIFIED against raw kline (prints change scale 4.967x on 2026-03-03)"
+  }
+ ],
+ "2651": [
+  {
+   "date": "2026-09-18",
+   "ratio": 1.2,
+   "src": "yahoo split row 2026-09-23 x1.2 VERIFIED against raw kline (prints change scale 1.080x on 2026-09-18)"
+  }
+ ],
+ "2670": [
+  {
+   "date": "2026-09-23",
+   "ratio": 10.0,
+   "src": "yahoo split row 2026-09-23 x10.0 VERIFIED against raw kline (prints change scale 11.975x on 2026-09-23)"
+  }
+ ],
+ "2691": [
+  {
+   "date": "2026-06-17",
+   "ratio": 1.45,
+   "src": "yahoo split row 2026-06-17 x1.45 VERIFIED against raw kline (prints change scale 1.438x on 2026-06-17)"
+  }
+ ],
+ "2768": [
+  {
+   "date": "2026-06-17",
+   "ratio": 1.48,
+   "src": "yahoo split row 2026-06-17 x1.48 VERIFIED against raw kline (prints change scale 1.507x on 2026-06-17)"
+  }
+ ],
+ "3296": [
+  {
+   "date": "2026-05-22",
+   "ratio": 1.4,
+   "src": "yahoo split row 2026-05-22 x1.4 VERIFIED against raw kline (prints change scale 1.263x on 2026-05-22)"
+  }
+ ],
+ "3881": [
+  {
+   "date": "2026-03-02",
+   "ratio": 10.0,
+   "src": "yahoo split row 2026-03-02 x10.0 VERIFIED against raw kline (prints change scale 9.868x on 2026-03-02)"
+  }
+ ],
+ "6127": [
+  {
+   "date": "2021-06-23",
+   "ratio": 1.4,
+   "src": "yahoo split row 2021-06-23 x1.4 VERIFIED against raw kline (prints change scale 1.340x on 2021-06-23)"
+  },
+  {
+   "date": "2022-07-28",
+   "ratio": 1.4,
+   "src": "yahoo split row 2022-07-28 x1.4 VERIFIED against raw kline (prints change scale 1.415x on 2022-07-28)"
+  },
+  {
+   "date": "2023-06-20",
+   "ratio": 1.4,
+   "src": "yahoo split row 2023-06-20 x1.4 VERIFIED against raw kline (prints change scale 1.493x on 2023-06-20)"
+  }
+ ],
+ "6610": [
+  {
+   "date": "2025-12-05",
+   "ratio": 0.05,
+   "src": "yahoo split row 2025-12-05 x0.05 VERIFIED against raw kline (prints change scale 0.055x on 2025-12-05)"
+  }
+ ],
+ "6680": [
+  {
+   "date": "2023-06-26",
+   "ratio": 1.6,
+   "src": "yahoo split row 2023-06-26 x1.6 VERIFIED against raw kline (prints change scale 1.470x on 2023-06-26)"
+  }
+ ],
+ "6686": [
+  {
+   "date": "2023-10-30",
+   "ratio": 10.0,
+   "src": "yahoo split row 2023-10-30 x10.0 VERIFIED against raw kline (prints change scale 10.000x on 2023-10-30)"
+  }
+ ],
+ "6696": [
+  {
+   "date": "2025-02-12",
+   "ratio": 0.05,
+   "src": "yahoo split row 2025-02-12 x0.05 VERIFIED against raw kline (prints change scale 0.047x on 2025-02-12)"
+  }
+ ],
+ "6821": [
+  {
+   "date": "2022-07-11",
+   "ratio": 1.4,
+   "src": "yahoo split row 2022-07-11 x1.4 VERIFIED against raw kline (prints change scale 1.463x on 2022-07-11)"
+  }
+ ],
+ "6911": [
+  {
+   "date": "2024-06-11",
+   "ratio": 1.5,
+   "src": "yahoo split row 2024-06-11 x1.5 VERIFIED against raw kline (prints change scale 1.519x on 2024-06-11)"
+  }
+ ],
+ "9903": [
+  {
+   "date": "2026-09-15",
+   "ratio": 3.0,
+   "src": "yahoo split row 2026-09-15 x3.0 VERIFIED against raw kline (prints change scale 2.880x on 2026-09-15)"
+  }
+ ],
+ "9980": [
+  {
+   "date": "2026-05-05",
+   "ratio": 1.3,
+   "src": "yahoo split row 2026-05-05 x1.3 VERIFIED against raw kline (prints change scale 1.286x on 2026-05-05)"
+  }
+ ]
+}

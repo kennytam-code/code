@@ -1,31 +1,34 @@
-HK IPO   |   16 December 2026
+HK IPO   |   24 December 2026
 
 Open HK_IPO_Database_v1.xlsx in Excel or hk_ipo_dashboard.html in a browser.
 The ZIP contains the same offline HTML. Extract it before opening.
 
 IPO Live
-The list covers 731 securities. The saved close is available for 715.
-714 have a valid daily return. JPJ TCM (7682) debuted on 16 December.
-Its offer price is not a previous trading close.
+The 23 December close covers 716 of 732 securities with daily changes.
+Two older quotes and 14 missing quotes are excluded from the averages.
 
 Select Bloomberg in B4 for LAST_PRICE and PX_CLOSE_1D. Daily change is
 last price divided by the previous close, less one. Sort using the table
-header. The sector and subsector summaries use the same keyed data.
+header. For a numeric ranking, untick Unavailable in the 1D change filter.
+The sector and subsector summaries use the same keyed data.
 B5 switches the classification. Stored shows the dated snapshot.
 
 A/H
-210 pairs are searchable by H or A code. Choose the chart stock in B4.
+Choose the chart stock in B4. Use an H code or a six-digit A code.
+Keep leading zeros on mainland codes. 002600 CH and 2600 HK are different
+companies. N28 to N30 accept the three comparison stocks.
 E4 controls quotes and H4 controls chart history. Both open in Stored.
 For live premiums with saved charts, set only E4 to Bloomberg.
 The right-hand checker accepts a bare H code at M60. O60 and Q60 override
-the A code and H offer price if needed for a new deal.
+the A code and H offer price if needed for a new deal. The checker leaves
+unconfirmed IPO prices empty. The pipeline cap is indicative.
 
 A premium = A price in CNY × HKD per CNY ÷ H price in HKD − 1.
 The change columns are percentage points. A premium moving from 20% to
 25% adds 5 pp. The 1D comparison uses the previous H trading session.
 7D and 1M use the last eligible close on or before the calendar cutoff.
-The saved 16 December comparisons use 15 December, 9 December and
-16 November. Each date uses its own A close, H close and FX observation.
+The saved 23 December comparisons use 22 December, 16 December and
+23 November. Each date uses its own A close, H close and FX observation.
 A and H class caps use Bloomberg and are shown in CNY m and HKD m.
 
 Previously tracked pairs retain their earlier history. The 135 additional
@@ -34,12 +37,22 @@ date for those names is a coverage boundary. No IPO price is inferred.
 The HTML A/H search accepts an A code, H code or company name.
 
 Database and pipeline
-541 priced IPOs. The current A premium follows the AH quote setting.
+542 priced IPOs. The current A premium follows the AH quote setting.
 Database B2 controls Bloomberg valuations. All is the default. Selected
 and Off are available to reduce terminal traffic. BBG Verify starts Off.
-The 21 pipeline entries include Rayson (6800), expected on 18 December,
-12 hearing-stage issuers and eight watchlist or inactive records.
-The calendar can change. See the linked HKEX announcements for terms.
+Rayson (6800) moved into Database on 18 December. The pipeline covers
+six dated offers, six hearing-stage issuers and eight other records.
+3917 and 9875 expect to list on 29 December. 3671, 6155, 3257 and 6678
+expect to list on 30 December. Check filings for changes.
+
+HTML Peer trades
+Choose an industry, then a pair and a period. Each share must have 20
+traded sessions in the latest HKEX window. The initial minimum is HK$20m
+per day. Choose HK$5m to include AXERA. XTX has no trading history yet.
+The charts start at the first shared close and exclude cash dividends.
+The spread equals the first stock's return less the second's, in percentage
+points. Excel retains its existing 35 pairs to limit live requests.
+
 The HTML historical lock-up study retains its 2 October 2026 cutoff.
 
 Bloomberg requires an entitled terminal and Excel add-in. Live replies,

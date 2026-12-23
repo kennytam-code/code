@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-24",
+  "last_completed_close": "2026-12-23",
+  "scope": "Incremental refresh and current-price checks. Historical fields carry prior reviews. No Bloomberg terminal or native Excel test.",
+  "new_listing": {
+    "code": "6800",
+    "listing_date": "2026-12-18",
+    "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121000033.pdf",
+    "allotment": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121701553.pdf",
+    "evidence": "HKEX allotment results pp 2–5, 14–20 and prospectus pp 73, 278. Issue size and market capitalisation use offer shares and total listing shares respectively. HKEX quotations confirm first close and volume.",
+    "offer": 218,
+    "first_close": 313,
+    "market_cap_hkdm": 23282.4,
+    "public_subscription": 713.91,
+    "institutional_subscription": 2.71,
+    "mechanism": "B"
+  },
+  "pipeline": [
+    {
+      "code": "3671",
+      "expected": "2026-12-30",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100043.pdf"
+    },
+    {
+      "code": "6155",
+      "expected": "2026-12-30",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100011.pdf"
+    },
+    {
+      "code": "3257",
+      "expected": "2026-12-30",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100013.pdf"
+    },
+    {
+      "code": "6678",
+      "expected": "2026-12-30",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100109.pdf"
+    },
+    {
+      "code": "9875",
+      "expected": "2026-12-29",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800109.pdf"
+    },
+    {
+      "code": "3917",
+      "expected": "2026-12-29",
+      "prospectus": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800021.pdf"
+    }
+  ],
+  "pipeline_review": "data/batches/pipeline_review.json",
+  "turnover": {
+    "first": "2026-11-26",
+    "last": "2026-12-23",
+    "window": 20,
+    "profiles": "data/peer_desk_sources.json",
+    "quotes": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261223e.htm",
+    "method": "Sum daily traded HKD value divided by 20 sessions. Require both legs to qualify. 79 stocks with 20 closes checked against HKEX across the expanded and legacy universe. Use common dates and price returns. No dividends reinvested. Li Ning special distribution flagged in the comparison.",
+    "default_minimum_hkdm": 20
+  },
+  "quotes": {
+    "checked": 716,
+    "asof": "2026-12-23",
+    "method": "Dated Tencent quotes compared with HKEX close and previous reference. Exclude stale or absent prices before computing returns and averages.",
+    "missing": 14,
+    "stale": [
+      "2479",
+      "6611"
+    ],
+    "current_database": 540
+  },
+  "ah": {
+    "count": 210,
+    "fx": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "method": "HKD per EUR divided by CNY per EUR. Premium is converted A close divided by H close less one. Latest legs checked against AAStocks and Tencent. 1D, 7D and 1M differences are percentage points.",
+    "comparison_dates": [
+      "2026-12-22",
+      "2026-12-16",
+      "2026-11-23"
+    ]
+  },
+  "capitalisation_6656": {
+    "actions": [
+      {
+        "date": "2026-11-19",
+        "ratio": 3.0,
+        "src": "HKEX capitalisation of 20 new H shares per 10 existing H shares. https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/SMD2026189_c.pdf"
+      },
+      {
+        "date": "2026-12-17",
+        "ratio": 3.0,
+        "src": "HKEX capitalisation of 20 new H shares per 10 existing H shares. https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/SMD2026207_c.pdf"
+      }
+    ],
+    "calculation": "18.96 × 9 ÷ 324.20 − 1. Each issue separately triples the shares. Raw close remains 18.96."
+  },
+  "boundaries": [
+    "Sector benchmark snapshots may have fewer observations than the HSI. Preserve actual dates.",
+    "The historical lock-up sample retains the 2 October price cutoff.",
+    "Review new listings and changes of identity before extending the monitor roster. Do not assign turnover before listing."
+  ]
+}

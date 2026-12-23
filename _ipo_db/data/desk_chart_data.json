@@ -1,5 +1,5 @@
 {
- "listed_count": 731,
+ "listed_count": 732,
  "pairs": [
   {
    "code": "0668",
@@ -9,10 +9,10 @@
    "ipo_date": "2026-07-02",
    "raw_debut": 114.9,
    "cache_start": 2,
-   "cache_rows": 118,
-   "stored_7": 0.28735929032118435,
-   "stored_1m": 0.3389586081913738,
-   "latest_date": "2026-12-16",
+   "cache_rows": 123,
+   "stored_7": 0.3534361420308918,
+   "stored_1m": 0.4797315223586116,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -22,11 +22,11 @@
    "h_ticker": "6951 HK Equity",
    "ipo_date": "2026-07-09",
    "raw_debut": 105.0,
-   "cache_start": 120,
-   "cache_rows": 113,
-   "stored_7": 0.349193483526961,
-   "stored_1m": 0.25379808737837006,
-   "latest_date": "2026-12-16",
+   "cache_start": 125,
+   "cache_rows": 118,
+   "stored_7": 0.35876583861680844,
+   "stored_1m": 0.33827012023527625,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -36,11 +36,11 @@
    "h_ticker": "9630 HK Equity",
    "ipo_date": "2026-06-26",
    "raw_debut": 515.0,
-   "cache_start": 233,
-   "cache_rows": 121,
-   "stored_7": 0.6648469582517784,
-   "stored_1m": 0.6058371782883947,
-   "latest_date": "2026-12-16",
+   "cache_start": 243,
+   "cache_rows": 126,
+   "stored_7": 0.5814023859376105,
+   "stored_1m": 0.7375790707555316,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -50,11 +50,11 @@
    "h_ticker": "6166 HK Equity",
    "ipo_date": "2025-10-28",
    "raw_debut": 92.2,
-   "cache_start": 354,
-   "cache_rows": 281,
-   "stored_7": 1.07777219518512,
-   "stored_1m": 1.162984913962442,
-   "latest_date": "2026-12-16",
+   "cache_start": 369,
+   "cache_rows": 286,
+   "stored_7": 1.0603939655460652,
+   "stored_1m": 1.0162638434929607,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -64,11 +64,11 @@
    "h_ticker": "1989 HK Equity",
    "ipo_date": "2026-03-20",
    "raw_debut": 96.0,
-   "cache_start": 635,
-   "cache_rows": 185,
-   "stored_7": 1.2135312667832605,
-   "stored_1m": 0.828778295423404,
-   "latest_date": "2026-12-16",
+   "cache_start": 655,
+   "cache_rows": 190,
+   "stored_7": 1.2327695081178613,
+   "stored_1m": 1.0815598390866281,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -78,11 +78,11 @@
    "h_ticker": "1377 HK Equity",
    "ipo_date": "2026-07-09",
    "raw_debut": 373.2,
-   "cache_start": 820,
-   "cache_rows": 113,
-   "stored_7": 1.0626111145251467,
-   "stored_1m": 0.6641622604097819,
-   "latest_date": "2026-12-16",
+   "cache_start": 845,
+   "cache_rows": 118,
+   "stored_7": 1.0604328830630565,
+   "stored_1m": 1.3424696656897028,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -92,11 +92,11 @@
    "h_ticker": "2715 HK Equity",
    "ipo_date": "2026-03-09",
    "raw_debut": 12.9,
-   "cache_start": 933,
-   "cache_rows": 194,
-   "stored_7": 1.5315625559442005,
-   "stored_1m": 1.4863522904062232,
-   "latest_date": "2026-12-16",
+   "cache_start": 963,
+   "cache_rows": 199,
+   "stored_7": 1.579109285616831,
+   "stored_1m": 1.2911497764564124,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -106,11 +106,11 @@
    "h_ticker": "638 HK Equity",
    "ipo_date": "2025-10-22",
    "raw_debut": 18.98,
-   "cache_start": 1127,
-   "cache_rows": 285,
-   "stored_7": 2.857659798027983,
-   "stored_1m": 2.805086906672782,
-   "latest_date": "2026-12-16",
+   "cache_start": 1162,
+   "cache_rows": 290,
+   "stored_7": 2.79486311386625,
+   "stored_1m": 2.743184759510134,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -120,11 +120,11 @@
    "h_ticker": "1304 HK Equity",
    "ipo_date": "2025-07-09",
    "raw_debut": 139.8,
-   "cache_start": 1412,
-   "cache_rows": 358,
-   "stored_7": 1.107670933989605,
-   "stored_1m": 0.9799289704874452,
-   "latest_date": "2026-12-16",
+   "cache_start": 1452,
+   "cache_rows": 363,
+   "stored_7": 1.1264648195002547,
+   "stored_1m": 1.0372472163542734,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -134,11 +134,11 @@
    "h_ticker": "3986 HK Equity",
    "ipo_date": "2026-01-13",
    "raw_debut": 222.8,
-   "cache_start": 1770,
-   "cache_rows": 230,
-   "stored_7": 0.032476386620500675,
-   "stored_1m": -0.0032340795553359447,
-   "latest_date": "2026-12-16",
+   "cache_start": 1815,
+   "cache_rows": 235,
+   "stored_7": 0.04910441009673483,
+   "stored_1m": 0.05642890687973301,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -148,11 +148,11 @@
    "h_ticker": "2768 HK Equity",
    "ipo_date": "2026-02-04",
    "raw_debut": 40.16,
-   "cache_start": 2000,
-   "cache_rows": 214,
-   "stored_7": 0.7007704786737248,
-   "stored_1m": 0.6084549620237276,
-   "latest_date": "2026-12-16",
+   "cache_start": 2050,
+   "cache_rows": 219,
+   "stored_7": 0.7934513455886631,
+   "stored_1m": 0.644427199393065,
+   "latest_date": "2026-12-23",
    "review": {
     "a_code": "002768.SZ",
     "ratio": 1.48,
@@ -181,11 +181,11 @@
    "h_ticker": "3296 HK Equity",
    "ipo_date": "2026-04-23",
    "raw_debut": 88.0,
-   "cache_start": 2214,
-   "cache_rows": 164,
-   "stored_7": 0.5859445923342805,
-   "stored_1m": 0.5287294827567561,
-   "latest_date": "2026-12-16",
+   "cache_start": 2269,
+   "cache_rows": 169,
+   "stored_7": 0.5274424495831107,
+   "stored_1m": 0.49725986321267657,
+   "latest_date": "2026-12-23",
    "review": {
     "a_code": "603296.SS",
     "ratio": 1.4,
@@ -223,11 +223,11 @@
    "h_ticker": "3223 HK Equity",
    "ipo_date": "2026-08-25",
    "raw_debut": 100.0,
-   "cache_start": 2378,
-   "cache_rows": 80,
-   "stored_7": 0.333405102303717,
-   "stored_1m": 0.5221379402229427,
-   "latest_date": "2026-12-16",
+   "cache_start": 2438,
+   "cache_rows": 85,
+   "stored_7": 0.29989696042872005,
+   "stored_1m": 0.5172027837030237,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -237,11 +237,11 @@
    "h_ticker": "2603 HK Equity",
    "ipo_date": "2025-05-27",
    "raw_debut": 10.68,
-   "cache_start": 2458,
-   "cache_rows": 388,
-   "stored_7": 0.7656865032827536,
-   "stored_1m": 0.623901709265684,
-   "latest_date": "2026-12-16",
+   "cache_start": 2523,
+   "cache_rows": 393,
+   "stored_7": 0.7323356149209828,
+   "stored_1m": 0.5466216231836258,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -251,11 +251,11 @@
    "h_ticker": "6613 HK Equity",
    "ipo_date": "2025-07-09",
    "raw_debut": 19.84,
-   "cache_start": 2846,
-   "cache_rows": 358,
-   "stored_7": 1.145846770025082,
-   "stored_1m": 1.2956579125490726,
-   "latest_date": "2026-12-16",
+   "cache_start": 2916,
+   "cache_rows": 363,
+   "stored_7": 1.2242297353648093,
+   "stored_1m": 1.26417019301938,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -265,11 +265,11 @@
    "h_ticker": "1688 HK Equity",
    "ipo_date": "2026-06-26",
    "raw_debut": 9.71,
-   "cache_start": 3204,
-   "cache_rows": 121,
-   "stored_7": 1.7826124768515985,
-   "stored_1m": 1.1834511245428883,
-   "latest_date": "2026-12-16",
+   "cache_start": 3279,
+   "cache_rows": 126,
+   "stored_7": 1.8763791641490948,
+   "stored_1m": 1.7076094400469466,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -279,11 +279,11 @@
    "h_ticker": "9611 HK Equity",
    "ipo_date": "2026-01-22",
    "raw_debut": 32.1,
-   "cache_start": 3325,
-   "cache_rows": 222,
-   "stored_7": 0.9498763596701807,
-   "stored_1m": 1.2272485538629274,
-   "latest_date": "2026-12-16",
+   "cache_start": 3405,
+   "cache_rows": 227,
+   "stored_7": 0.9678047238481668,
+   "stored_1m": 0.9785568123804851,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -293,11 +293,11 @@
    "h_ticker": "2475 HK Equity",
    "ipo_date": "2026-07-09",
    "raw_debut": 62.3,
-   "cache_start": 3547,
-   "cache_rows": 113,
-   "stored_7": 0.2867187057649321,
-   "stored_1m": 0.24355561871254494,
-   "latest_date": "2026-12-16",
+   "cache_start": 3632,
+   "cache_rows": 118,
+   "stored_7": 0.25289113480442804,
+   "stored_1m": 0.17041774647077168,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -307,11 +307,11 @@
    "h_ticker": "3268 HK Equity",
    "ipo_date": "2026-03-10",
    "raw_debut": 29.3,
-   "cache_start": 3660,
-   "cache_rows": 193,
-   "stored_7": 2.204567339863214,
-   "stored_1m": 2.1177513334858022,
-   "latest_date": "2026-12-16",
+   "cache_start": 3750,
+   "cache_rows": 198,
+   "stored_7": 2.4315525381740493,
+   "stored_1m": 2.117180857022586,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -321,11 +321,11 @@
    "h_ticker": "300 HK Equity",
    "ipo_date": "2024-09-17",
    "raw_debut": 59.1,
-   "cache_start": 3853,
-   "cache_rows": 554,
-   "stored_7": 0.07524482511459474,
-   "stored_1m": 0.0632714370195151,
-   "latest_date": "2026-12-16",
+   "cache_start": 3948,
+   "cache_rows": 559,
+   "stored_7": 0.06986179007445048,
+   "stored_1m": 0.07621962337797439,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -335,11 +335,11 @@
    "h_ticker": "6809 HK Equity",
    "ipo_date": "2026-02-09",
    "raw_debut": 175.0,
-   "cache_start": 4407,
-   "cache_rows": 211,
-   "stored_7": -0.0040216901461240795,
-   "stored_1m": 0.004541054451166593,
-   "latest_date": "2026-12-16",
+   "cache_start": 4507,
+   "cache_rows": 216,
+   "stored_7": -0.007966882825342858,
+   "stored_1m": 0.10072166839384589,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -349,11 +349,11 @@
    "h_ticker": "2249 HK Equity",
    "ipo_date": "2026-07-10",
    "raw_debut": 32.3,
-   "cache_start": 4618,
-   "cache_rows": 112,
-   "stored_7": 0.34019083119951166,
-   "stored_1m": 0.28770634451296795,
-   "latest_date": "2026-12-16",
+   "cache_start": 4723,
+   "cache_rows": 117,
+   "stored_7": 0.3264801808979958,
+   "stored_1m": 0.3050018395123173,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -363,11 +363,11 @@
    "h_ticker": "2676 HK Equity",
    "ipo_date": "2025-12-08",
    "raw_debut": 111.0,
-   "cache_start": 4730,
-   "cache_rows": 252,
-   "stored_7": 0.8506111377934518,
-   "stored_1m": 0.776244382022472,
-   "latest_date": "2026-12-16",
+   "cache_start": 4840,
+   "cache_rows": 257,
+   "stored_7": 0.9178231314768055,
+   "stored_1m": 0.801693350762962,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -377,11 +377,11 @@
    "h_ticker": "2701 HK Equity",
    "ipo_date": "2026-03-23",
    "raw_debut": 11.25,
-   "cache_start": 4982,
-   "cache_rows": 184,
-   "stored_7": 2.817058589445221,
-   "stored_1m": 2.2905693162357466,
-   "latest_date": "2026-12-16",
+   "cache_start": 5097,
+   "cache_rows": 189,
+   "stored_7": 2.4487332036976914,
+   "stored_1m": 2.580621595107391,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -391,11 +391,11 @@
    "h_ticker": "501 HK Equity",
    "ipo_date": "2026-01-12",
    "raw_debut": 121.8,
-   "cache_start": 5166,
-   "cache_rows": 231,
-   "stored_7": 0.461978698579425,
-   "stored_1m": 0.33778623632417437,
-   "latest_date": "2026-12-16",
+   "cache_start": 5286,
+   "cache_rows": 236,
+   "stored_7": 0.5453792720736796,
+   "stored_1m": 0.4435666948091006,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -405,11 +405,11 @@
    "h_ticker": "3661 HK Equity",
    "ipo_date": "2026-06-26",
    "raw_debut": 125.3,
-   "cache_start": 5397,
-   "cache_rows": 121,
-   "stored_7": 0.39057122607140005,
-   "stored_1m": 0.273085214278612,
-   "latest_date": "2026-12-16",
+   "cache_start": 5522,
+   "cache_rows": 126,
+   "stored_7": 0.46195452266029524,
+   "stored_1m": 0.351189156788122,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -419,11 +419,11 @@
    "h_ticker": "2631 HK Equity",
    "ipo_date": "2025-08-20",
    "raw_debut": 45.54,
-   "cache_start": 5518,
-   "cache_rows": 328,
-   "stored_7": 1.593337570626674,
-   "stored_1m": 1.224400601610192,
-   "latest_date": "2026-12-16",
+   "cache_start": 5648,
+   "cache_rows": 333,
+   "stored_7": 1.585785639320458,
+   "stored_1m": 1.489604545022134,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -433,11 +433,11 @@
    "h_ticker": "2476 HK Equity",
    "ipo_date": "2026-04-21",
    "raw_debut": 315.0,
-   "cache_start": 5846,
-   "cache_rows": 166,
-   "stored_7": 0.43065770438187934,
-   "stored_1m": 0.4009291987635544,
-   "latest_date": "2026-12-16",
+   "cache_start": 5981,
+   "cache_rows": 171,
+   "stored_7": 0.4536430826854623,
+   "stored_1m": 0.4506051800027233,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -447,11 +447,11 @@
    "h_ticker": "3308 HK Equity",
    "ipo_date": "2026-07-30",
    "raw_debut": 960.0,
-   "cache_start": 6012,
-   "cache_rows": 98,
-   "stored_7": -0.016961721421875464,
-   "stored_1m": -0.10688338371099193,
-   "latest_date": "2026-12-16",
+   "cache_start": 6152,
+   "cache_rows": 103,
+   "stored_7": -0.011079575537575437,
+   "stored_1m": -0.0441448719428994,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -461,11 +461,11 @@
    "h_ticker": "6821 HK Equity",
    "ipo_date": "2021-12-10",
    "raw_debut": 370.0,
-   "cache_start": 6110,
-   "cache_rows": 1233,
-   "stored_7": 0.46956083942382354,
-   "stored_1m": 0.475772648699615,
-   "latest_date": "2026-12-16",
+   "cache_start": 6255,
+   "cache_rows": 1238,
+   "stored_7": 0.4714876842391238,
+   "stored_1m": 0.5574382676135929,
+   "latest_date": "2026-12-23",
    "review": {
     "a_code": "002821.SZ",
     "ratio": 1.4,
@@ -494,11 +494,11 @@
    "h_ticker": "2315 HK Equity",
    "ipo_date": "2022-09-01",
    "raw_debut": 26.0,
-   "cache_start": 7343,
-   "cache_rows": 1055,
-   "stored_7": 1.2200872917409606,
-   "stored_1m": 1.0023291420991396,
-   "latest_date": "2026-12-16",
+   "cache_start": 7493,
+   "cache_rows": 1060,
+   "stored_7": 1.1356190822784522,
+   "stored_1m": 1.0457561927693986,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -508,11 +508,11 @@
    "h_ticker": "1187 HK Equity",
    "ipo_date": "2026-05-06",
    "raw_debut": 38.9,
-   "cache_start": 8398,
-   "cache_rows": 156,
-   "stored_7": 1.0321295246624462,
-   "stored_1m": 0.9011235955056178,
-   "latest_date": "2026-12-16",
+   "cache_start": 8553,
+   "cache_rows": 161,
+   "stored_7": 0.9114708079296843,
+   "stored_1m": 0.9982503590184821,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -522,11 +522,11 @@
    "h_ticker": "1276 HK Equity",
    "ipo_date": "2025-05-23",
    "raw_debut": 55.15,
-   "cache_start": 8554,
-   "cache_rows": 390,
-   "stored_7": 0.23164977570226641,
-   "stored_1m": 0.15447951090548595,
-   "latest_date": "2026-12-16",
+   "cache_start": 8714,
+   "cache_rows": 395,
+   "stored_7": 0.23022125209514877,
+   "stored_1m": 0.2803452473146484,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -536,11 +536,11 @@
    "h_ticker": "9989 HK Equity",
    "ipo_date": "2020-07-08",
    "raw_debut": 17.66,
-   "cache_start": 8944,
-   "cache_rows": 1586,
-   "stored_7": 1.6265293391751277,
-   "stored_1m": 1.670387388898206,
-   "latest_date": "2026-12-16",
+   "cache_start": 9109,
+   "cache_rows": 1591,
+   "stored_7": 1.6315184774462188,
+   "stored_1m": 1.7650659582996986,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -550,11 +550,11 @@
    "h_ticker": "9969 HK Equity",
    "ipo_date": "2020-03-23",
    "raw_debut": 9.81,
-   "cache_start": 10530,
-   "cache_rows": 1658,
-   "stored_7": 1.6246423618565191,
-   "stored_1m": 1.5202225257469868,
-   "latest_date": "2026-12-16",
+   "cache_start": 10700,
+   "cache_rows": 1663,
+   "stored_7": 1.5850014032705722,
+   "stored_1m": 1.65169805740347,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -564,11 +564,11 @@
    "h_ticker": "6127 HK Equity",
    "ipo_date": "2021-02-26",
    "raw_debut": 138.0,
-   "cache_start": 12188,
-   "cache_rows": 1428,
-   "stored_7": 1.1286127792029483,
-   "stored_1m": 1.2103393076057993,
-   "latest_date": "2026-12-16",
+   "cache_start": 12363,
+   "cache_rows": 1433,
+   "stored_7": 1.2261288814386013,
+   "stored_1m": 1.204907663824081,
+   "latest_date": "2026-12-23",
    "review": {
     "a_code": "603127.SS",
     "ratio": 1.4,
@@ -615,11 +615,11 @@
    "h_ticker": "2493 HK Equity",
    "ipo_date": "2026-04-28",
    "raw_debut": 27.8,
-   "cache_start": 13616,
-   "cache_rows": 161,
-   "stored_7": 0.5878242768775728,
-   "stored_1m": 0.2928026764297438,
-   "latest_date": "2026-12-16",
+   "cache_start": 13796,
+   "cache_rows": 166,
+   "stored_7": 0.7069274692568375,
+   "stored_1m": 0.23438401010342913,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -629,11 +629,11 @@
    "h_ticker": "3759 HK Equity",
    "ipo_date": "2019-11-28",
    "raw_debut": 42.25,
-   "cache_start": 13777,
-   "cache_rows": 1735,
-   "stored_7": 0.6183828023795537,
-   "stored_1m": 0.7401020579286552,
-   "latest_date": "2026-12-16",
+   "cache_start": 13962,
+   "cache_rows": 1740,
+   "stored_7": 0.6178957156684572,
+   "stored_1m": 0.8222325582834391,
+   "latest_date": "2026-12-23",
    "review": {
     "a_code": "300759.SZ",
     "ratio": 1.5,
@@ -675,11 +675,11 @@
    "h_ticker": "9995 HK Equity",
    "ipo_date": "2020-11-09",
    "raw_debut": 69.8,
-   "cache_start": 15512,
-   "cache_rows": 1503,
-   "stored_7": 0.8421645699810412,
-   "stored_1m": 0.6480954790763513,
-   "latest_date": "2026-12-16",
+   "cache_start": 15702,
+   "cache_rows": 1508,
+   "stored_7": 0.7756305511443209,
+   "stored_1m": 0.7614251107360224,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -689,11 +689,11 @@
    "h_ticker": "3347 HK Equity",
    "ipo_date": "2020-08-07",
    "raw_debut": 113.3,
-   "cache_start": 17015,
-   "cache_rows": 1565,
-   "stored_7": 0.671418310426978,
-   "stored_1m": 0.5667690896583353,
-   "latest_date": "2026-12-16",
+   "cache_start": 17210,
+   "cache_rows": 1570,
+   "stored_7": 0.6274369930967596,
+   "stored_1m": 0.6510194867826702,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -703,11 +703,11 @@
    "h_ticker": "2648 HK Equity",
    "ipo_date": "2025-07-04",
    "raw_debut": 57.0,
-   "cache_start": 18580,
-   "cache_rows": 361,
-   "stored_7": 0.5206079875275227,
-   "stored_1m": 0.44682584269662917,
-   "latest_date": "2026-12-16",
+   "cache_start": 18780,
+   "cache_rows": 366,
+   "stored_7": 0.44425507512293616,
+   "stored_1m": 0.5164777618970098,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -717,11 +717,11 @@
    "h_ticker": "1880 HK Equity",
    "ipo_date": "2022-08-25",
    "raw_debut": 158.0,
-   "cache_start": 18941,
-   "cache_rows": 1060,
-   "stored_7": 0.5189337938240695,
-   "stored_1m": 0.39424885559717016,
-   "latest_date": "2026-12-16",
+   "cache_start": 19146,
+   "cache_rows": 1065,
+   "stored_7": 0.5143735895575787,
+   "stored_1m": 0.4581309573257559,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -731,11 +731,11 @@
    "h_ticker": "9980 HK Equity",
    "ipo_date": "2026-02-03",
    "raw_debut": 251.8,
-   "cache_start": 20001,
-   "cache_rows": 215,
-   "stored_7": 0.38022216403012354,
-   "stored_1m": 0.3315630192915078,
-   "latest_date": "2026-12-16",
+   "cache_start": 20211,
+   "cache_rows": 220,
+   "stored_7": 0.37315013434425603,
+   "stored_1m": 0.40928477310169,
+   "latest_date": "2026-12-23",
    "review": {
     "a_code": "605499.SS",
     "ratio": 1.3,
@@ -764,11 +764,11 @@
    "h_ticker": "6690 HK Equity",
    "ipo_date": "2020-12-23",
    "raw_debut": 25.35,
-   "cache_start": 20216,
-   "cache_rows": 1471,
-   "stored_7": 0.2413510081012067,
-   "stored_1m": 0.20937314638631688,
-   "latest_date": "2026-12-16",
+   "cache_start": 20431,
+   "cache_rows": 1476,
+   "stored_7": 0.23514849662227943,
+   "stored_1m": 0.2105911107267846,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -778,11 +778,11 @@
    "h_ticker": "3288 HK Equity",
    "ipo_date": "2025-06-19",
    "raw_debut": 36.5,
-   "cache_start": 21687,
-   "cache_rows": 371,
-   "stored_7": 0.540227187818854,
-   "stored_1m": 0.5836092018160146,
-   "latest_date": "2026-12-16",
+   "cache_start": 21907,
+   "cache_rows": 376,
+   "stored_7": 0.47942344333779574,
+   "stored_1m": 0.5252836238071452,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -792,11 +792,11 @@
    "h_ticker": "699 HK Equity",
    "ipo_date": "2025-11-06",
    "raw_debut": 20.24,
-   "cache_start": 22058,
-   "cache_rows": 275,
-   "stored_7": 1.4601113313755656,
-   "stored_1m": 1.286034155597723,
-   "latest_date": "2026-12-16",
+   "cache_start": 22283,
+   "cache_rows": 280,
+   "stored_7": 1.4861973813033553,
+   "stored_1m": 1.3940202525427319,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -806,11 +806,11 @@
    "h_ticker": "2714 HK Equity",
    "ipo_date": "2026-02-06",
    "raw_debut": 40.52,
-   "cache_start": 22333,
-   "cache_rows": 212,
-   "stored_7": 0.2950962313274168,
-   "stored_1m": 0.3423335362816182,
-   "latest_date": "2026-12-16",
+   "cache_start": 22563,
+   "cache_rows": 217,
+   "stored_7": 0.29481639545348237,
+   "stored_1m": 0.3347278513133529,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -820,11 +820,11 @@
    "h_ticker": "2050 HK Equity",
    "ipo_date": "2025-06-23",
    "raw_debut": 22.5,
-   "cache_start": 22545,
-   "cache_rows": 369,
-   "stored_7": 0.9348619244715659,
-   "stored_1m": 0.7879473828446151,
-   "latest_date": "2026-12-16",
+   "cache_start": 22780,
+   "cache_rows": 374,
+   "stored_7": 0.8793210205863105,
+   "stored_1m": 0.8660805054651441,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -834,11 +834,11 @@
    "h_ticker": "9927 HK Equity",
    "ipo_date": "2025-11-05",
    "raw_debut": 131.5,
-   "cache_start": 22914,
-   "cache_rows": 276,
-   "stored_7": 0.8579892588878393,
-   "stored_1m": 0.659309019632053,
-   "latest_date": "2026-12-16",
+   "cache_start": 23154,
+   "cache_rows": 281,
+   "stored_7": 0.8347819167748238,
+   "stored_1m": 0.8080934113157627,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -848,11 +848,11 @@
    "h_ticker": "2691 HK Equity",
    "ipo_date": "2025-12-22",
    "raw_debut": 9.1,
-   "cache_start": 23190,
-   "cache_rows": 243,
-   "stored_7": 1.741066463662956,
-   "stored_1m": 1.5631811356880134,
-   "latest_date": "2026-12-16",
+   "cache_start": 23435,
+   "cache_rows": 248,
+   "stored_7": 2.0786669553945325,
+   "stored_1m": 1.5250960280629022,
+   "latest_date": "2026-12-23",
    "review": {
     "a_code": "603093.SS",
     "ratio": 1.45,
@@ -889,11 +889,11 @@
    "h_ticker": "3750 HK Equity",
    "ipo_date": "2025-05-20",
    "raw_debut": 306.2,
-   "cache_start": 23433,
-   "cache_rows": 393,
-   "stored_7": -0.2000544170963885,
-   "stored_1m": -0.227381507286198,
-   "latest_date": "2026-12-16",
+   "cache_start": 23683,
+   "cache_rows": 398,
+   "stored_7": -0.19100556407348956,
+   "stored_1m": -0.19275180947651516,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -903,11 +903,11 @@
    "h_ticker": "2579 HK Equity",
    "ipo_date": "2025-11-17",
    "raw_debut": 33.96,
-   "cache_start": 23826,
-   "cache_rows": 268,
-   "stored_7": 1.2743701515007189,
-   "stored_1m": 1.2215287228991931,
-   "latest_date": "2026-12-16",
+   "cache_start": 24081,
+   "cache_rows": 273,
+   "stored_7": 1.2982294245114452,
+   "stored_1m": 1.307994223432753,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -917,11 +917,11 @@
    "h_ticker": "1081 HK Equity",
    "ipo_date": "2026-06-05",
    "raw_debut": 66.4,
-   "cache_start": 24094,
-   "cache_rows": 135,
-   "stored_7": 1.091504409178866,
-   "stored_1m": 0.8227127731656876,
-   "latest_date": "2026-12-16",
+   "cache_start": 24354,
+   "cache_rows": 140,
+   "stored_7": 0.8626363309541967,
+   "stored_1m": 0.7613773663668768,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -931,11 +931,11 @@
    "h_ticker": "2865 HK Equity",
    "ipo_date": "2025-05-08",
    "raw_debut": 26.6,
-   "cache_start": 24229,
-   "cache_rows": 401,
-   "stored_7": 2.463936260482301,
-   "stored_1m": 2.815978902271441,
-   "latest_date": "2026-12-16",
+   "cache_start": 24494,
+   "cache_rows": 406,
+   "stored_7": 2.61815206757561,
+   "stored_1m": 2.677861618962965,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -945,11 +945,11 @@
    "h_ticker": "3200 HK Equity",
    "ipo_date": "2026-02-06",
    "raw_debut": 110.0,
-   "cache_start": 24630,
-   "cache_rows": 212,
-   "stored_7": 2.688505575366528,
-   "stored_1m": 2.31240633299285,
-   "latest_date": "2026-12-16",
+   "cache_start": 24900,
+   "cache_rows": 217,
+   "stored_7": 2.7320478094626233,
+   "stored_1m": 2.662835978949917,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -959,11 +959,11 @@
    "h_ticker": "6680 HK Equity",
    "ipo_date": "2022-01-14",
    "raw_debut": 28.2,
-   "cache_start": 24842,
-   "cache_rows": 1209,
-   "stored_7": 1.0243749062680614,
-   "stored_1m": 0.9577228019871307,
-   "latest_date": "2026-12-16",
+   "cache_start": 25117,
+   "cache_rows": 1214,
+   "stored_7": 1.0381677202708453,
+   "stored_1m": 0.9631736926357286,
+   "latest_date": "2026-12-23",
    "review": {
     "a_code": "300748.SZ",
     "ratio": 1.6,
@@ -992,11 +992,11 @@
    "h_ticker": "2465 HK Equity",
    "ipo_date": "2024-10-30",
    "raw_debut": 4.75,
-   "cache_start": 26051,
-   "cache_rows": 526,
-   "stored_7": 1.6193836662350019,
-   "stored_1m": 1.6894012231546012,
-   "latest_date": "2026-12-16",
+   "cache_start": 26331,
+   "cache_rows": 531,
+   "stored_7": 1.7331003540732497,
+   "stored_1m": 1.6312670256720332,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1006,11 +1006,11 @@
    "h_ticker": "537 HK Equity",
    "ipo_date": "2026-07-09",
    "raw_debut": 28.8,
-   "cache_start": 26577,
-   "cache_rows": 113,
-   "stored_7": 1.580677947023514,
-   "stored_1m": 1.3593821293452937,
-   "latest_date": "2026-12-16",
+   "cache_start": 26862,
+   "cache_rows": 118,
+   "stored_7": 1.5548538707690662,
+   "stored_1m": 1.4961332282695698,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1020,11 +1020,11 @@
    "h_ticker": "6031 HK Equity",
    "ipo_date": "2025-10-28",
    "raw_debut": 21.9,
-   "cache_start": 26690,
-   "cache_rows": 281,
-   "stored_7": 0.4295234772740042,
-   "stored_1m": 0.3503687891662606,
-   "latest_date": "2026-12-16",
+   "cache_start": 26980,
+   "cache_rows": 286,
+   "stored_7": 0.3982534330441658,
+   "stored_1m": 0.3989259951780615,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1034,11 +1034,11 @@
    "h_ticker": "6067 HK Equity",
    "ipo_date": "2026-06-23",
    "raw_debut": 11.0,
-   "cache_start": 26971,
-   "cache_rows": 124,
-   "stored_7": 1.3648556630570052,
-   "stored_1m": 1.7254754900223301,
-   "latest_date": "2026-12-16",
+   "cache_start": 27266,
+   "cache_rows": 129,
+   "stored_7": 1.6857570714243932,
+   "stored_1m": 1.6880237831841916,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1048,11 +1048,11 @@
    "h_ticker": "6936 HK Equity",
    "ipo_date": "2024-11-27",
    "raw_debut": 34.3,
-   "cache_start": 27095,
-   "cache_rows": 506,
-   "stored_7": 0.3114569256175217,
-   "stored_1m": 0.2623308539040303,
-   "latest_date": "2026-12-16",
+   "cache_start": 27395,
+   "cache_rows": 511,
+   "stored_7": 0.3049981075768684,
+   "stored_1m": 0.29956527192555527,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1062,11 +1062,11 @@
    "h_ticker": "2402 HK Equity",
    "ipo_date": "2023-01-12",
    "raw_debut": 60.0,
-   "cache_start": 27601,
-   "cache_rows": 939,
-   "stored_7": 1.1569782066480414,
-   "stored_1m": 1.4856744711568637,
-   "latest_date": "2026-12-16",
+   "cache_start": 27906,
+   "cache_rows": 944,
+   "stored_7": 1.166284283397938,
+   "stored_1m": 1.4643970918859974,
+   "latest_date": "2026-12-23",
    "review": {
     "a_code": "688339.SS",
     "ratio": 1.4,
@@ -1104,11 +1104,11 @@
    "h_ticker": "470 HK Equity",
    "ipo_date": "2026-02-11",
    "raw_debut": 45.8,
-   "cache_start": 28540,
-   "cache_rows": 209,
-   "stored_7": 0.7649871005678879,
-   "stored_1m": 0.7814437432661228,
-   "latest_date": "2026-12-16",
+   "cache_start": 28850,
+   "cache_rows": 214,
+   "stored_7": 0.8462009304728781,
+   "stored_1m": 0.8170884067345112,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1118,11 +1118,11 @@
    "h_ticker": "2692 HK Equity",
    "ipo_date": "2026-03-09",
    "raw_debut": 73.0,
-   "cache_start": 28749,
-   "cache_rows": 194,
-   "stored_7": 2.683029712617087,
-   "stored_1m": 2.7384624883752835,
-   "latest_date": "2026-12-16",
+   "cache_start": 29064,
+   "cache_rows": 199,
+   "stored_7": 2.408816047788828,
+   "stored_1m": 2.571306246437854,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1132,11 +1132,11 @@
    "h_ticker": "6745 HK Equity",
    "ipo_date": "2026-07-10",
    "raw_debut": 2.83,
-   "cache_start": 28943,
-   "cache_rows": 112,
-   "stored_7": 1.4197571319337765,
-   "stored_1m": 1.224808000987776,
-   "latest_date": "2026-12-16",
+   "cache_start": 29263,
+   "cache_rows": 117,
+   "stored_7": 1.4138568795200452,
+   "stored_1m": 1.4170461899080657,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1146,11 +1146,11 @@
    "h_ticker": "6693 HK Equity",
    "ipo_date": "2025-03-10",
    "raw_debut": 13.72,
-   "cache_start": 29055,
-   "cache_rows": 437,
-   "stored_7": 0.36892816346025104,
-   "stored_1m": 0.3677322361133091,
-   "latest_date": "2026-12-16",
+   "cache_start": 29380,
+   "cache_rows": 442,
+   "stored_7": 0.3856643028233624,
+   "stored_1m": 0.4125882765149127,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1160,11 +1160,11 @@
    "h_ticker": "9696 HK Equity",
    "ipo_date": "2022-07-13",
    "raw_debut": 82.0,
-   "cache_start": 29492,
-   "cache_rows": 1090,
-   "stored_7": 0.8853752467644531,
-   "stored_1m": 0.7714294071369496,
-   "latest_date": "2026-12-16",
+   "cache_start": 29822,
+   "cache_rows": 1095,
+   "stored_7": 0.8651190578948531,
+   "stored_1m": 0.8592436155760717,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1174,11 +1174,11 @@
    "h_ticker": "9981 HK Equity",
    "ipo_date": "2026-02-13",
    "raw_debut": 20.68,
-   "cache_start": 30582,
-   "cache_rows": 207,
-   "stored_7": 1.2677671540291602,
-   "stored_1m": 1.1514603694534378,
-   "latest_date": "2026-12-16",
+   "cache_start": 30917,
+   "cache_rows": 212,
+   "stored_7": 1.2686175579067496,
+   "stored_1m": 1.1614011656717445,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1188,11 +1188,11 @@
    "h_ticker": "9976 HK Equity",
    "ipo_date": "2026-09-08",
    "raw_debut": 233.6,
-   "cache_start": 30789,
-   "cache_rows": 70,
-   "stored_7": 1.0739581713782376,
-   "stored_1m": 0.8382501175855763,
-   "latest_date": "2026-12-16",
+   "cache_start": 31129,
+   "cache_rows": 75,
+   "stored_7": 1.0389391131732215,
+   "stored_1m": 1.0133713353139409,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1202,11 +1202,11 @@
    "h_ticker": "9607 HK Equity",
    "ipo_date": "2026-09-29",
    "raw_debut": 39.98,
-   "cache_start": 30859,
-   "cache_rows": 55,
-   "stored_7": 0.6000160409057713,
-   "stored_1m": 0.496420617725601,
-   "latest_date": "2026-12-16",
+   "cache_start": 31204,
+   "cache_rows": 60,
+   "stored_7": 0.6015276211409588,
+   "stored_1m": 0.6468803734781106,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1216,11 +1216,11 @@
    "h_ticker": "2636 HK Equity",
    "ipo_date": "2026-10-15",
    "raw_debut": 33.28,
-   "cache_start": 30914,
-   "cache_rows": 44,
-   "stored_7": 0.6463093134574562,
-   "stored_1m": 0.732150415309573,
-   "latest_date": "2026-12-16",
+   "cache_start": 31264,
+   "cache_rows": 49,
+   "stored_7": 0.62699898834109,
+   "stored_1m": 0.6251240720129616,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1230,11 +1230,11 @@
    "h_ticker": "2384 HK Equity",
    "ipo_date": "2026-10-28",
    "raw_debut": 86.15,
-   "cache_start": 30958,
-   "cache_rows": 36,
-   "stored_7": 0.14820019285483266,
-   "stored_1m": 0.10408378038878219,
-   "latest_date": "2026-12-16",
+   "cache_start": 31313,
+   "cache_rows": 41,
+   "stored_7": 0.21705262426972127,
+   "stored_1m": 0.006388233607502958,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1244,11 +1244,11 @@
    "h_ticker": "3228 HK Equity",
    "ipo_date": "2026-09-29",
    "raw_debut": 77.05,
-   "cache_start": 30994,
-   "cache_rows": 55,
-   "stored_7": 0.42638507688564875,
-   "stored_1m": 0.4805058006335554,
-   "latest_date": "2026-12-16",
+   "cache_start": 31354,
+   "cache_rows": 60,
+   "stored_7": 0.4470312654095461,
+   "stored_1m": 0.31859602972084256,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1258,11 +1258,11 @@
    "h_ticker": "6727 HK Equity",
    "ipo_date": "2026-09-21",
    "raw_debut": 44.5,
-   "cache_start": 31049,
-   "cache_rows": 61,
-   "stored_7": 2.7390347146118366,
-   "stored_1m": 2.53870035626199,
-   "latest_date": "2026-12-16",
+   "cache_start": 31414,
+   "cache_rows": 66,
+   "stored_7": 2.631797219259831,
+   "stored_1m": 2.5636364155642593,
+   "latest_date": "2026-12-23",
    "review": null
   },
   {
@@ -1272,17 +1272,17 @@
    "h_ticker": "3757 HK Equity",
    "ipo_date": "2026-09-29",
    "raw_debut": 414.4,
-   "cache_start": 31110,
-   "cache_rows": 55,
-   "stored_7": 0.825627697036728,
-   "stored_1m": 0.6405447664104083,
-   "latest_date": "2026-12-16",
+   "cache_start": 31480,
+   "cache_rows": 60,
+   "stored_7": 0.9004572737567624,
+   "stored_1m": 0.7765245620398473,
+   "latest_date": "2026-12-23",
    "review": null
   }
  ],
- "ah_cache_end": 31164,
+ "ah_cache_end": 31539,
  "peer": {
-  "asof": "2026-12-16",
+  "asof": "2026-12-23",
   "pairs": [
    {
     "id": "9856/3308",
@@ -1775,14 +1775,54 @@
       -0.3810904872389791,
       -0.5689089417555373,
       0.1878184545165582
+     ],
+     [
+      "2026-12-17",
+      21.66,
+      550.0,
+      -0.3718097447795823,
+      -0.5488105004101722,
+      0.17700075563058998
+     ],
+     [
+      "2026-12-18",
+      21.64,
+      534.0,
+      -0.3723897911832946,
+      -0.5619360131255127,
+      0.1895462219422181
+     ],
+     [
+      "2026-12-21",
+      21.28,
+      533.0,
+      -0.3828306264501159,
+      -0.5627563576702215,
+      0.17992573122010558
+     ],
+     [
+      "2026-12-22",
+      19.31,
+      464.0,
+      -0.4399651972157772,
+      -0.6193601312551271,
+      0.17939493403934997
+     ],
+     [
+      "2026-12-23",
+      18.46,
+      441.0,
+      -0.4646171693735498,
+      -0.638228055783429,
+      0.17361088640987926
      ]
     ],
     "start": "2026-09-22",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "9856 HK Equity",
     "ticker_b": "3308 HK Equity",
-    "daily_a": 0.0028195488721804995,
-    "daily_b": 0.0590487706569931,
+    "daily_a": -0.04401864319005688,
+    "daily_b": -0.049568965517241326,
     "label": "LIGENT (9856) / ZJ INNOLIGHT (3308)",
     "peer_reason": "Both compete in optical transceivers.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -4126,14 +4166,54 @@
       -0.5087179487179487,
       -0.6816470588235295,
       0.1729291101055807
+     ],
+     [
+      "2026-12-17",
+      14.46,
+      13.61,
+      -0.5056410256410255,
+      -0.6797647058823529,
+      0.17412368024132735
+     ],
+     [
+      "2026-12-18",
+      15.78,
+      13.95,
+      -0.4605128205128205,
+      -0.6717647058823529,
+      0.21125188536953243
+     ],
+     [
+      "2026-12-21",
+      16.75,
+      14.48,
+      -0.4273504273504274,
+      -0.6592941176470588,
+      0.23194369029663142
+     ],
+     [
+      "2026-12-22",
+      16.99,
+      14.1,
+      -0.4191452991452992,
+      -0.668235294117647,
+      0.2490899949723479
+     ],
+     [
+      "2026-12-23",
+      17.18,
+      13.98,
+      -0.4126495726495727,
+      -0.6710588235294117,
+      0.25840925087983907
      ]
     ],
     "start": "2025-09-16",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "2525 HK Equity",
     "ticker_b": "2498 HK Equity",
-    "daily_a": 0.03754512635379048,
-    "daily_b": 0.002965159377316562,
+    "daily_a": 0.011183048852266175,
+    "daily_b": -0.008510638297872242,
     "label": "HESAI-W (2525) / ROBOSENSE (2498)",
     "peer_reason": "Both compete in lidar.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -8341,14 +8421,54 @@
       -0.173170731707317,
       -0.7865671711230843,
       0.6133964394157673
+     ],
+     [
+      "2026-12-17",
+      3.565,
+      5.005,
+      -0.13048780487804867,
+      -0.7865671711230843,
+      0.6560793662450356
+     ],
+     [
+      "2026-12-18",
+      3.53,
+      5.045,
+      -0.13902439024390245,
+      -0.7848614142489431,
+      0.6458370240050406
+     ],
+     [
+      "2026-12-21",
+      3.77,
+      5.26,
+      -0.08048780487804874,
+      -0.7756929710504342,
+      0.6952051661723855
+     ],
+     [
+      "2026-12-22",
+      3.665,
+      5.01,
+      -0.10609756097560963,
+      -0.7863539515138166,
+      0.680256390538207
+     ],
+     [
+      "2026-12-23",
+      3.535,
+      4.89,
+      -0.1378048780487804,
+      -0.7914712221362401,
+      0.6536663440874597
      ]
     ],
     "start": "2024-10-24",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "9660 HK Equity",
     "ticker_b": "2533 HK Equity",
-    "daily_a": -0.007320644216691097,
-    "daily_b": -0.015732546705997996,
+    "daily_a": -0.03547066848567526,
+    "daily_b": -0.02395209580838331,
     "label": "HORIZONROBOT-W (9660) / BLACK SESAME (2533)",
     "peer_reason": "Both compete in adas chips.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -11916,14 +12036,54 @@
       -0.3165517241379311,
       1.1388400702987695,
       -1.4553917944367005
+     ],
+     [
+      "2026-12-17",
+      196.3,
+      24.06,
+      -0.323103448275862,
+      1.1142355008787344,
+      -1.4373389491545963
+     ],
+     [
+      "2026-12-18",
+      191.5,
+      23.82,
+      -0.33965517241379306,
+      1.0931458699472758,
+      -1.4328010423610689
+     ],
+     [
+      "2026-12-21",
+      184.9,
+      23.4,
+      -0.36241379310344823,
+      1.0562390158172228,
+      -1.4186528089206711
+     ],
+     [
+      "2026-12-22",
+      188.5,
+      23.24,
+      -0.35,
+      1.042179261862917,
+      -1.3921792618629172
+     ],
+     [
+      "2026-12-23",
+      190.8,
+      23.26,
+      -0.3420689655172413,
+      1.0439367311072054,
+      -1.3860056966244467
      ]
     ],
     "start": "2025-03-03",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "2097 HK Equity",
     "ticker_b": "1364 HK Equity",
-    "daily_a": -0.02364532019704435,
-    "daily_b": -0.00895765472312704,
+    "daily_a": 0.01220159151193645,
+    "daily_b": 0.000860585197934638,
     "label": "MIXUE GROUP (2097) / GUMING (1364)",
     "peer_reason": "Both compete in tea franchises.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -20163,14 +20323,54 @@
       -0.12664575758124752,
       -0.52440443143036,
       0.3977586738491125
+     ],
+     [
+      "2026-12-17",
+      27.42,
+      44.28,
+      -0.14043886119446536,
+      -0.5311805036450655,
+      0.39074164245060017
+     ],
+     [
+      "2026-12-18",
+      27.48,
+      44.46,
+      -0.1385579834290266,
+      -0.5292747333346797,
+      0.390716749905653
+     ],
+     [
+      "2026-12-21",
+      28.38,
+      46.9,
+      -0.11034481694744458,
+      -0.503440958016115,
+      0.39309614106867047
+     ],
+     [
+      "2026-12-22",
+      28.3,
+      47.54,
+      -0.11285265396802957,
+      -0.49666488580140955,
+      0.38381223183338
+     ],
+     [
+      "2026-12-23",
+      28.54,
+      48.28,
+      -0.10532914290627438,
+      -0.48883005230315635,
+      0.383500909396882
      ]
     ],
     "start": "2022-09-29",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "9863 HK Equity",
     "ticker_b": "2015 HK Equity",
-    "daily_a": -0.0210822206605763,
-    "daily_b": -0.03934987168520099,
+    "daily_a": 0.008480565371024706,
+    "daily_b": 0.015565839293226746,
     "label": "LEAPMOTOR (9863) / LI AUTO-W (2015)",
     "peer_reason": "Both compete in new energy vehicles.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -23306,14 +23506,54 @@
       -0.028086218158066556,
       -0.4212598648700402,
       0.39317364671197363
+     ],
+     [
+      "2026-12-17",
+      302.8,
+      10.09,
+      -0.011103853690398346,
+      -0.4325084583613902,
+      0.42140460467099183
+     ],
+     [
+      "2026-12-18",
+      298.2,
+      10.18,
+      -0.026126714565643416,
+      -0.42744659129028273,
+      0.4013198767246393
+     ],
+     [
+      "2026-12-21",
+      306.0,
+      10.56,
+      -0.0006531678641410466,
+      -0.4060742636567176,
+      0.40542109579257657
+     ],
+     [
+      "2026-12-22",
+      300.6,
+      10.52,
+      -0.018288700195950303,
+      -0.4083239823549877,
+      0.3900352821590374
+     ],
+     [
+      "2026-12-23",
+      304.0,
+      10.55,
+      -0.007184846505551845,
+      -0.40663669333128505,
+      0.3994518468257332
      ]
     ],
     "start": "2025-05-20",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "3750 HK Equity",
     "ticker_b": "3931 HK Equity",
-    "daily_a": 0.008813559322033981,
-    "daily_b": -0.01247600767754331,
+    "daily_a": 0.01131071190951416,
+    "daily_b": 0.0028517110266161882,
     "label": "CATL (3750) / CALB (3931)",
     "peer_reason": "Both compete in ev batteries.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -33497,14 +33737,54 @@
       1.313888848024141,
       0.8405063291139241,
       0.473382518910217
+     ],
+     [
+      "2026-12-17",
+      50.1,
+      72.35,
+      1.3194444034815822,
+      0.8316455696202529,
+      0.4877988338613293
+     ],
+     [
+      "2026-12-18",
+      50.1,
+      73.9,
+      1.3194444034815822,
+      0.8708860759493673,
+      0.4485583275322149
+     ],
+     [
+      "2026-12-21",
+      49.18,
+      72.5,
+      1.276851811641202,
+      0.8354430379746836,
+      0.44140877366651843
+     ],
+     [
+      "2026-12-22",
+      45.94,
+      66.65,
+      1.1268518142902972,
+      0.6873417721518988,
+      0.4395100421383984
+     ],
+     [
+      "2026-12-23",
+      44.48,
+      66.8,
+      1.0592592228914328,
+      0.691139240506329,
+      0.3681199823851038
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "981 HK Equity",
     "ticker_b": "1347 HK Equity",
-    "daily_a": -0.017109144542772903,
-    "daily_b": -0.010884353741496544,
+    "daily_a": -0.031780583369612536,
+    "daily_b": 0.0022505626406601476,
     "label": "SMIC (0981) / HUA HONG GRACE (1347)",
     "peer_reason": "Both compete in wafer foundries.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -43688,14 +43968,54 @@
       -0.619446476047758,
       -0.40072992700729926,
       -0.21871654904045884
+     ],
+     [
+      "2026-12-17",
+      103.4,
+      82.0,
+      -0.6234523026156764,
+      -0.4014598540145985,
+      -0.22199244860107792
+     ],
+     [
+      "2026-12-18",
+      103.6,
+      81.45,
+      -0.6227239705124186,
+      -0.40547445255474446,
+      -0.21724951795767417
+     ],
+     [
+      "2026-12-21",
+      104.7,
+      84.45,
+      -0.6187181439445002,
+      -0.3835766423357664,
+      -0.23514150160873387
+     ],
+     [
+      "2026-12-22",
+      103.9,
+      81.5,
+      -0.6216314723575318,
+      -0.4051094890510949,
+      -0.21652198330643685
+     ],
+     [
+      "2026-12-23",
+      107.0,
+      83.85,
+      -0.6103423247570346,
+      -0.38795620437956213,
+      -0.22238612037747252
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "9618 HK Equity",
     "ticker_b": "9988 HK Equity",
-    "daily_a": -0.011352885525070966,
-    "daily_b": -0.01970149253731346,
+    "daily_a": 0.029836381135707413,
+    "daily_b": 0.028834355828220692,
     "label": "JD-SW (9618) / BABA-W (9988)",
     "peer_reason": "Both compete in online retail.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -53855,14 +54175,54 @@
       -0.7446559411310135,
       -0.5552475247524753,
       -0.18940841637853828
+     ],
+     [
+      "2026-12-17",
+      34.7,
+      44.28,
+      -0.7459736570311402,
+      -0.5615841584158416,
+      -0.18438949861529863
+     ],
+     [
+      "2026-12-18",
+      35.08,
+      44.46,
+      -0.7431918123530951,
+      -0.5598019801980199,
+      -0.18338983215507526
+     ],
+     [
+      "2026-12-21",
+      39.72,
+      46.9,
+      -0.7092240247053858,
+      -0.5356435643564357,
+      -0.1735804603489502
+     ],
+     [
+      "2026-12-22",
+      38.82,
+      47.54,
+      -0.7158126042060191,
+      -0.5293069306930693,
+      -0.18650567351294978
+     ],
+     [
+      "2026-12-23",
+      38.38,
+      48.28,
+      -0.7190336875174398,
+      -0.521980198019802,
+      -0.19705348949763785
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "9868 HK Equity",
     "ticker_b": "2015 HK Equity",
-    "daily_a": -0.0267857142857143,
-    "daily_b": -0.03934987168520099,
+    "daily_a": -0.011334363730036046,
+    "daily_b": 0.015565839293226746,
     "label": "XPENG-W (9868) / LI AUTO-W (2015)",
     "peer_reason": "Both compete in new energy vehicles.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -64046,14 +64406,54 @@
       -0.365,
       -0.7903398983884781,
       0.4253398983884781
+     ],
+     [
+      "2026-12-17",
+      13.62,
+      5.695,
+      -0.380909090909091,
+      -0.7962432971539902,
+      0.41533420624489925
+     ],
+     [
+      "2026-12-18",
+      13.73,
+      5.665,
+      -0.37590909090909086,
+      -0.7973166423840834,
+      0.42140755147499254
+     ],
+     [
+      "2026-12-21",
+      13.84,
+      5.785,
+      -0.37090909090909097,
+      -0.7930232614637109,
+      0.42211417055461997
+     ],
+     [
+      "2026-12-22",
+      14.18,
+      5.865,
+      -0.35545454545454547,
+      -0.790161007516796,
+      0.43470646206225044
+     ],
+     [
+      "2026-12-23",
+      14.47,
+      5.93,
+      -0.3422727272727273,
+      -0.7878354261849275,
+      0.44556269891220024
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "175 HK Equity",
     "ticker_b": "2333 HK Equity",
-    "daily_a": -0.03986254295532643,
-    "daily_b": -0.03220478943022287,
+    "daily_a": 0.020451339915373845,
+    "daily_b": 0.011082693947144007,
     "label": "GEELY AUTO (0175) / GWMOTOR (2333)",
     "peer_reason": "Both compete in auto manufacturers.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -74253,14 +74653,54 @@
       -0.8504566183997135,
       -0.42475034411182144,
       -0.4257062742878921
+     ],
+     [
+      "2026-12-17",
+      13.07,
+      78.45,
+      -0.8507990841591035,
+      -0.4404422132123049,
+      -0.4103568709467986
+     ],
+     [
+      "2026-12-18",
+      13.16,
+      78.6,
+      -0.8497716868809336,
+      -0.43937231304636293,
+      -0.4103993738345707
+     ],
+     [
+      "2026-12-21",
+      12.91,
+      78.1,
+      -0.8526255682091833,
+      -0.44293864693283647,
+      -0.40968692127634687
+     ],
+     [
+      "2026-12-22",
+      12.88,
+      79.1,
+      -0.8529680339685733,
+      -0.4358059791598894,
+      -0.41716205480868396
+     ],
+     [
+      "2026-12-23",
+      12.99,
+      79.25,
+      -0.8517123261841435,
+      -0.4347360789939473,
+      -0.41697624719019616
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "2331 HK Equity",
     "ticker_b": "2020 HK Equity",
-    "daily_a": -0.0289103039288362,
-    "daily_b": -0.02064359441408603,
+    "daily_a": 0.008540372670807317,
+    "daily_b": 0.0018963337547408532,
     "label": "LI NING (2331) / ANTA SPORTS (2020)",
     "peer_reason": "Both compete in sportswear.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -84460,14 +84900,54 @@
       -0.6543560743407162,
       -0.42475034411182144,
       -0.2296057302288948
+     ],
+     [
+      "2026-12-17",
+      3.605,
+      78.45,
+      -0.6586174378077485,
+      -0.4404422132123049,
+      -0.21817522459544353
+     ],
+     [
+      "2026-12-18",
+      3.61,
+      78.6,
+      -0.6581439529780783,
+      -0.43937231304636293,
+      -0.21877163993171533
+     ],
+     [
+      "2026-12-21",
+      3.675,
+      78.1,
+      -0.651988650192365,
+      -0.44293864693283647,
+      -0.2090500032595285
+     ],
+     [
+      "2026-12-22",
+      3.685,
+      79.1,
+      -0.6510416805330245,
+      -0.4358059791598894,
+      -0.21523570137313508
+     ],
+     [
+      "2026-12-23",
+      3.755,
+      79.25,
+      -0.6444128929176409,
+      -0.4347360789939473,
+      -0.20967681392369364
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "1368 HK Equity",
     "ticker_b": "2020 HK Equity",
-    "daily_a": -0.02406417112299475,
-    "daily_b": -0.02064359441408603,
+    "daily_a": 0.01899592944369055,
+    "daily_b": 0.0018963337547408532,
     "label": "XTEP INT'L (1368) / ANTA SPORTS (2020)",
     "peer_reason": "Both compete in sportswear.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -94667,14 +95147,54 @@
       1.9308641975308642,
       3.0219056706037017,
       -1.0910414730728375
+     ],
+     [
+      "2026-12-17",
+      117.2,
+      182.1,
+      1.893827160493827,
+      2.9890469641445208,
+      -1.0952198036506937
+     ],
+     [
+      "2026-12-18",
+      118.8,
+      184.9,
+      1.9333333333333331,
+      3.0503832162016584,
+      -1.1170498828683253
+     ],
+     [
+      "2026-12-21",
+      119.6,
+      187.0,
+      1.9530864197530864,
+      3.0963854052445106,
+      -1.1432989854914242
+     ],
+     [
+      "2026-12-22",
+      120.9,
+      188.0,
+      1.9851851851851854,
+      3.118291209550631,
+      -1.1331060243654458
+     ],
+     [
+      "2026-12-23",
+      123.0,
+      190.5,
+      2.037037037037037,
+      3.173055720315932,
+      -1.1360186832788948
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "5 HK Equity",
     "ticker_b": "2888 HK Equity",
-    "daily_a": -0.02625102543068092,
-    "daily_b": -0.024960169941582677,
+    "daily_a": 0.017369727047146455,
+    "daily_b": 0.013297872340425565,
     "label": "HSBC HOLDINGS (0005) / STANCHART (2888)",
     "peer_reason": "Both compete in international banks.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -104874,14 +105394,54 @@
       0.8029197017540213,
       0.7669789306094728,
       0.03594077114454852
+     ],
+     [
+      "2026-12-17",
+      9.885,
+      7.525,
+      0.8038321105099695,
+      0.7622950898391363,
+      0.0415370206708332
+     ],
+     [
+      "2026-12-18",
+      10.04,
+      7.64,
+      0.8321167819443696,
+      0.7892271742685715,
+      0.04288960767579808
+     ],
+     [
+      "2026-12-21",
+      10.07,
+      7.705,
+      0.83759123448006,
+      0.8044496567721653,
+      0.03314157770789472
+     ],
+     [
+      "2026-12-22",
+      10.24,
+      7.885,
+      0.8686131321823054,
+      0.8466042237051945,
+      0.0220089084771109
+     ],
+     [
+      "2026-12-23",
+      10.35,
+      7.93,
+      0.8886861248131699,
+      0.8571428654384516,
+      0.03154325937471825
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "939 HK Equity",
     "ticker_b": "1398 HK Equity",
-    "daily_a": 0.015938303341902493,
-    "daily_b": 0.0033244680851063357,
+    "daily_a": 0.0107421875,
+    "daily_b": 0.005707038681039833,
     "label": "CCB (0939) / ICBC (1398)",
     "peer_reason": "Both compete in china banks.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -115065,14 +115625,54 @@
       1.0882352721526138,
       1.398876335947663,
       -0.3106410637950492
+     ],
+     [
+      "2026-12-17",
+      5.725,
+      6.54,
+      1.1047793896256537,
+      1.4494381322556933,
+      -0.3446587426300396
+     ],
+     [
+      "2026-12-18",
+      5.78,
+      6.6,
+      1.1249999776482587,
+      1.4719100417259288,
+      -0.3469100640776701
+     ],
+     [
+      "2026-12-21",
+      5.85,
+      6.7,
+      1.1507352714952095,
+      1.509363224176322,
+      -0.35862795268111247
+     ],
+     [
+      "2026-12-22",
+      5.98,
+      6.84,
+      1.1985293886395478,
+      1.561797679606872,
+      -0.36326829096732416
+     ],
+     [
+      "2026-12-23",
+      6.015,
+      6.88,
+      1.211397035563023,
+      1.5767789525870288,
+      -0.3653819170240058
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "3988 HK Equity",
     "ticker_b": "1288 HK Equity",
-    "daily_a": 0.00620017714791854,
-    "daily_b": 0.0015637216575450363,
+    "daily_a": 0.005852842809364489,
+    "daily_b": 0.005847953216374213,
     "label": "BANK OF CHINA (3988) / ABC (1288)",
     "peer_reason": "Both compete in china banks.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -125272,14 +125872,54 @@
       -0.031804878048780516,
       0.7294303327727227,
       -0.7612352108215032
+     ],
+     [
+      "2026-12-17",
+      49.52,
+      21.86,
+      -0.03375609756097553,
+      0.7294303327727227,
+      -0.7631864303336983
+     ],
+     [
+      "2026-12-18",
+      49.62,
+      22.02,
+      -0.031804878048780516,
+      0.7420885602770062,
+      -0.7738934383257867
+     ],
+     [
+      "2026-12-21",
+      49.6,
+      22.06,
+      -0.03219512195121943,
+      0.745253117153077,
+      -0.7774482391042964
+     ],
+     [
+      "2026-12-22",
+      49.86,
+      22.26,
+      -0.02712195121951222,
+      0.7610759015334314,
+      -0.7881978527529436
+     ],
+     [
+      "2026-12-23",
+      50.85,
+      22.7,
+      -0.007804878048780495,
+      0.7958860271702106,
+      -0.8036909052189911
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "2318 HK Equity",
     "ticker_b": "2628 HK Equity",
-    "daily_a": -0.0012077294685990392,
-    "daily_b": 0.0009157509157509125,
+    "daily_a": 0.019855595667870096,
+    "daily_b": 0.01976639712488759,
     "label": "PING AN (2318) / CHINA LIFE (2628)",
     "peer_reason": "Both compete in life insurers.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -135479,14 +136119,54 @@
       0.06111968792131628,
       -0.07906977911318935,
       0.14018946703450563
+     ],
+     [
+      "2026-12-17",
+      103.2,
+      27.46,
+      0.060092466539011236,
+      -0.08770765275787085,
+      0.14780011929688208
+     ],
+     [
+      "2026-12-18",
+      103.3,
+      27.3,
+      0.06111968792131628,
+      -0.09302326730844401,
+      0.1541429552297603
+     ],
+     [
+      "2026-12-21",
+      103.5,
+      27.64,
+      0.06317413068592681,
+      -0.08172758638847599,
+      0.1449017170744028
+     ],
+     [
+      "2026-12-22",
+      105.0,
+      28.08,
+      0.07858245142050557,
+      -0.06710964637439965,
+      0.14569209779490522
+     ],
+     [
+      "2026-12-23",
+      105.6,
+      28.32,
+      0.08474577971433694,
+      -0.05913622454853973,
+      0.14388200426287667
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "16 HK Equity",
     "ticker_b": "12 HK Equity",
-    "daily_a": -0.018060836501901156,
-    "daily_b": -0.002159827213823018,
+    "daily_a": 0.005714285714285561,
+    "daily_b": 0.008547008547008517,
     "label": "SHK PPT (0016) / HENDERSON LAND (0012)",
     "peer_reason": "Both compete in hk developers.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -145662,14 +146342,54 @@
       -0.9182515299160041,
       -0.07533459454180269,
       -0.8429169353742014
+     ],
+     [
+      "2026-12-17",
+      2.685,
+      24.3,
+      -0.9176380329547733,
+      -0.07074568434101758,
+      -0.8468923486137558
+     ],
+     [
+      "2026-12-18",
+      2.935,
+      24.18,
+      -0.9099693209393891,
+      -0.07533459454180269,
+      -0.8346347263975864
+     ],
+     [
+      "2026-12-21",
+      3.12,
+      23.84,
+      -0.9042944740480048,
+      -0.08833650677736049,
+      -0.8159579672706443
+     ],
+     [
+      "2026-12-22",
+      3.17,
+      24.64,
+      -0.902760731644928,
+      -0.05774377210545978,
+      -0.8450169595394682
+     ],
+     [
+      "2026-12-23",
+      3.02,
+      24.82,
+      -0.9073619588541585,
+      -0.050860406804282166,
+      -0.8565015520498763
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "17 HK Equity",
     "ticker_b": "4 HK Equity",
-    "daily_a": -0.0018726591760299671,
-    "daily_b": -0.018668831168831224,
+    "daily_a": -0.04731861198738163,
+    "daily_b": 0.007305194805194759,
     "label": "NEW WORLD DEV (0017) / WHARF HOLDINGS (0004)",
     "peer_reason": "Both compete in property companies.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -155853,14 +156573,54 @@
       0.6655948008253811,
       0.7073643915742502,
       -0.0417695907488691
+     ],
+     [
+      "2026-12-17",
+      77.35,
+      4.37,
+      0.6580921215423838,
+      0.6937984997002211,
+      -0.03570637815783728
+     ],
+     [
+      "2026-12-18",
+      78.0,
+      4.395,
+      0.6720256687822359,
+      0.7034884224673845,
+      -0.031462753685148614
+     ],
+     [
+      "2026-12-21",
+      77.75,
+      4.38,
+      0.6666666121515235,
+      0.6976744688070864,
+      -0.031007856655562938
+     ],
+     [
+      "2026-12-22",
+      78.1,
+      4.38,
+      0.6741692914345205,
+      0.6976744688070864,
+      -0.023505177372565855
+     ],
+     [
+      "2026-12-23",
+      79.3,
+      4.435,
+      0.6998927632619396,
+      0.7189922988948465,
+      -0.019099535632906894
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "941 HK Equity",
     "ticker_b": "728 HK Equity",
-    "daily_a": -0.0038461538461538325,
-    "daily_b": -0.011223344556677839,
+    "daily_a": 0.015364916773367598,
+    "daily_b": 0.01255707762557079,
     "label": "CHINA MOBILE (0941) / CHINA TELECOM (0728)",
     "peer_reason": "Both compete in telecom operators.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -166044,14 +166804,54 @@
       0.30407122466764713,
       0.7073643915742502,
       -0.4032931669066031
+     ],
+     [
+      "2026-12-17",
+      5.08,
+      4.37,
+      0.2926208431827606,
+      0.6937984997002211,
+      -0.4011776565174605
+     ],
+     [
+      "2026-12-18",
+      5.105,
+      4.395,
+      0.2989821662299199,
+      0.7034884224673845,
+      -0.4045062562374646
+     ],
+     [
+      "2026-12-21",
+      5.0,
+      4.38,
+      0.27226460943185105,
+      0.6976744688070864,
+      -0.42540985937523534
+     ],
+     [
+      "2026-12-22",
+      4.88,
+      4.38,
+      0.2417302588054866,
+      0.6976744688070864,
+      -0.4559442100015998
+     ],
+     [
+      "2026-12-23",
+      4.93,
+      4.435,
+      0.254452904899805,
+      0.7189922988948465,
+      -0.4645393939950415
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "762 HK Equity",
     "ticker_b": "728 HK Equity",
-    "daily_a": -0.0038872691933915515,
-    "daily_b": -0.011223344556677839,
+    "daily_a": 0.010245901639344135,
+    "daily_b": 0.01255707762557079,
     "label": "CHINA UNICOM (0762) / CHINA TELECOM (0728)",
     "peer_reason": "Both compete in telecom operators.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -176251,14 +177051,54 @@
       1.4393593316161377,
       1.463414595946419,
       -0.02405526433028138
+     ],
+     [
+      "2026-12-17",
+      21.36,
+      9.16,
+      1.443935990774892,
+      1.4823847853541472,
+      -0.0384487945792551
+     ],
+     [
+      "2026-12-18",
+      21.66,
+      9.31,
+      1.4782609344655508,
+      1.5230351912278506,
+      -0.044774256762299736
+     ],
+     [
+      "2026-12-21",
+      21.46,
+      9.36,
+      1.4553776386717785,
+      1.5365853265190847,
+      -0.08120768784730625
+     ],
+     [
+      "2026-12-22",
+      21.6,
+      9.465,
+      1.4713959457274193,
+      1.5650406106306773,
+      -0.09364466490325807
+     ],
+     [
+      "2026-12-23",
+      22.06,
+      9.7,
+      1.524027526053095,
+      1.628726246499479,
+      -0.10469872044638384
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "883 HK Equity",
     "ticker_b": "857 HK Equity",
-    "daily_a": -0.0018726591760299671,
-    "daily_b": -0.007099945385035444,
+    "daily_a": 0.021296296296296147,
+    "daily_b": 0.02482831484416259,
     "label": "CNOOC (0883) / PETROCHINA (0857)",
     "peer_reason": "Both compete in oil producers.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -186458,14 +187298,54 @@
       1.253536555562739,
       0.5898770515861818,
       0.6636595039765572
+     ],
+     [
+      "2026-12-17",
+      41.0,
+      11.78,
+      1.230685629600973,
+      0.5712039989668809,
+      0.659481630634092
+     ],
+     [
+      "2026-12-18",
+      41.04,
+      11.88,
+      1.232861908263998,
+      0.5845418936949531,
+      0.6483200145690449
+     ],
+     [
+      "2026-12-21",
+      40.8,
+      11.81,
+      1.2198042362858459,
+      0.5752053673853026,
+      0.6445988689005433
+     ],
+     [
+      "2026-12-22",
+      41.26,
+      11.91,
+      1.2448314409106374,
+      0.5885432621133746,
+      0.6562881787972628
+     ],
+     [
+      "2026-12-23",
+      42.36,
+      11.98,
+      1.3046791041438346,
+      0.5978797884230249,
+      0.7067993157208097
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "1088 HK Equity",
     "ticker_b": "1171 HK Equity",
-    "daily_a": 0.02524752475247527,
-    "daily_b": 0.010169491525423568,
+    "daily_a": 0.026660203587009157,
+    "daily_b": 0.005877413937867448,
     "label": "CHINA SHENHUA (1088) / YANKUANG ENERGY (1171)",
     "peer_reason": "Both compete in coal miners.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -196649,14 +197529,54 @@
       -0.5932558139534885,
       0.16666664396013586,
       -0.7599224579136243
+     ],
+     [
+      "2026-12-17",
+      17.38,
+      1.7,
+      -0.5958139534883722,
+      0.15646256252608204,
+      -0.7522765160144542
+     ],
+     [
+      "2026-12-18",
+      17.34,
+      1.725,
+      -0.5967441860465117,
+      0.1734693649161716,
+      -0.7702135509626833
+     ],
+     [
+      "2026-12-21",
+      17.21,
+      1.7,
+      -0.599767441860465,
+      0.15646256252608204,
+      -0.7562300043865471
+     ],
+     [
+      "2026-12-22",
+      17.21,
+      1.71,
+      -0.599767441860465,
+      0.16326528348211777,
+      -0.7630327253425828
+     ],
+     [
+      "2026-12-23",
+      17.46,
+      1.705,
+      -0.5939534883720929,
+      0.15986392300410013,
+      -0.7538174113761931
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "914 HK Equity",
     "ticker_b": "2233 HK Equity",
-    "daily_a": -0.015756893640967995,
-    "daily_b": 0.008823529411764675,
+    "daily_a": 0.01452643811737353,
+    "daily_b": -0.0029239766081871066,
     "label": "CONCH CEMENT (0914) / WESTCHINACEMENT (2233)",
     "peer_reason": "Both compete in cement.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -206840,14 +207760,54 @@
       -0.7552083430604799,
       -0.8815445005477074,
       0.12633615748722754
+     ],
+     [
+      "2026-12-17",
+      2.635,
+      0.905,
+      -0.7504734947637773,
+      -0.8815445005477074,
+      0.13107100578393005
+     ],
+     [
+      "2026-12-18",
+      2.61,
+      0.91,
+      -0.7528409189121286,
+      -0.8808900502744903,
+      0.12804913136236173
+     ],
+     [
+      "2026-12-21",
+      2.685,
+      0.9,
+      -0.7457386464670748,
+      -0.8821989508209245,
+      0.1364603043538497
+     ],
+     [
+      "2026-12-22",
+      2.675,
+      0.915,
+      -0.7466856161264153,
+      -0.8802356000012732,
+      0.1335499838748579
+     ],
+     [
+      "2026-12-23",
+      2.705,
+      0.945,
+      -0.7438447071483938,
+      -0.8763088983619707,
+      0.13246419121357694
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "3323 HK Equity",
     "ticker_b": "1313 HK Equity",
-    "daily_a": -0.02083333333333337,
-    "daily_b": -0.037234042553191404,
+    "daily_a": 0.011214953271028172,
+    "daily_b": 0.032786885245901454,
     "label": "CNBM (3323) / CR BLDG MAT TEC (1313)",
     "peer_reason": "Both compete in cement.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -217031,14 +217991,54 @@
       -0.02283851742695875,
       -0.11666668478306008,
       0.09382816735610133
+     ],
+     [
+      "2026-12-17",
+      6.06,
+      8.255,
+      -0.011419268047974995,
+      -0.11236560960245412,
+      0.10094634155447912
+     ],
+     [
+      "2026-12-18",
+      6.2,
+      8.29,
+      0.011419230709992734,
+      -0.10860216881942408,
+      0.12002139952941682
+     ],
+     [
+      "2026-12-21",
+      6.33,
+      8.28,
+      0.032626408128105355,
+      -0.1096774376145756,
+      0.14230384574268096
+     ],
+     [
+      "2026-12-22",
+      6.32,
+      8.26,
+      0.030995086788250692,
+      -0.11182797520487853,
+      0.14282306199312922
+     ],
+     [
+      "2026-12-23",
+      6.33,
+      8.22,
+      0.032626408128105355,
+      -0.11612905038548427,
+      0.14875545851358962
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "1177 HK Equity",
     "ticker_b": "1093 HK Equity",
-    "daily_a": 0.010118043844856706,
-    "daily_b": -0.00904704463208672,
+    "daily_a": 0.0015822784810126667,
+    "daily_b": -0.004842615012106477,
     "label": "SBP GROUP (1177) / CSPC PHARMA (1093)",
     "peer_reason": "Both compete in pharmaceuticals.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -227222,14 +228222,54 @@
       0.5145985348743296,
       0.1244847202666528,
       0.3901138146076768
+     ],
+     [
+      "2026-12-17",
+      16.7,
+      138.0,
+      0.5237226224338134,
+      0.137675156868021,
+      0.3860474655657924
+     ],
+     [
+      "2026-12-18",
+      17.22,
+      141.5,
+      0.5711678777431297,
+      0.1665292369335143,
+      0.4046386408096154
+     ],
+     [
+      "2026-12-21",
+      17.47,
+      142.6,
+      0.5939780966418393,
+      0.17559766209695504,
+      0.41838043454488427
+     ],
+     [
+      "2026-12-22",
+      17.94,
+      148.5,
+      0.6368613081714141,
+      0.22423739706450085,
+      0.4126239111069132
+     ],
+     [
+      "2026-12-23",
+      18.27,
+      151.1,
+      0.6669707971177108,
+      0.2456718565417244,
+      0.4212989405759864
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "1919 HK Equity",
     "ticker_b": "316 HK Equity",
-    "daily_a": -0.0059880239520956335,
-    "daily_b": -0.02501786990707644,
+    "daily_a": 0.018394648829431315,
+    "daily_b": 0.017508417508417473,
     "label": "COSCO SHIP HOLD (1919) / OOIL (0316)",
     "peer_reason": "Both compete in container shipping.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -237413,14 +238453,54 @@
       -0.31088561855632013,
       -0.18730161190633587,
       -0.12358400664998426
+     ],
+     [
+      "2026-12-17",
+      3.58,
+      2.505,
+      -0.3394834041316267,
+      -0.20476192883803568,
+      -0.13472147529359102
+     ],
+     [
+      "2026-12-18",
+      3.625,
+      2.52,
+      -0.3311808212226668,
+      -0.2000000242202994,
+      -0.1311807970023674
+     ],
+     [
+      "2026-12-21",
+      3.6,
+      2.505,
+      -0.3357933672832001,
+      -0.20476192883803568,
+      -0.1310314384451644
+     ],
+     [
+      "2026-12-22",
+      3.58,
+      2.485,
+      -0.3394834041316267,
+      -0.21111113499501744,
+      -0.12837226913660926
+     ],
+     [
+      "2026-12-23",
+      3.55,
+      2.46,
+      -0.3450184594042668,
+      -0.21904764269124466,
+      -0.12597081671302213
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "753 HK Equity",
     "ticker_b": "670 HK Equity",
-    "daily_a": -0.009283819628647216,
-    "daily_b": -0.01158301158301156,
+    "daily_a": -0.008379888268156499,
+    "daily_b": -0.010060362173038184,
     "label": "AIR CHINA (0753) / CHINA EAST AIR (0670)",
     "peer_reason": "Both compete in airlines.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -247604,14 +248684,54 @@
       -0.3914267660461378,
       -0.21210595718110725,
       -0.17932080886503055
+     ],
+     [
+      "2026-12-17",
+      9.62,
+      30.7,
+      -0.39799747962610244,
+      -0.22572512437451953,
+      -0.1722723552515829
+     ],
+     [
+      "2026-12-18",
+      9.695,
+      30.96,
+      -0.3933041127832705,
+      -0.2191677475776913,
+      -0.17413636520557918
+     ],
+     [
+      "2026-12-21",
+      9.695,
+      30.58,
+      -0.3933041127832705,
+      -0.22875160597305566,
+      -0.16455250681021483
+     ],
+     [
+      "2026-12-22",
+      9.765,
+      31.24,
+      -0.38892363706329414,
+      -0.21210595718110725,
+      -0.17681767988218688
+     ],
+     [
+      "2026-12-23",
+      9.6,
+      30.8,
+      -0.39924904411752427,
+      -0.22320305637573945,
+      -0.17604598774178482
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "1928 HK Equity",
     "ticker_b": "27 HK Equity",
-    "daily_a": -0.01916288451840642,
-    "daily_b": -0.0012787723785167016,
+    "daily_a": -0.016897081413210557,
+    "daily_b": -0.014084507042253502,
     "label": "SANDS CHINA LTD (1928) / GALAXY ENT (0027)",
     "peer_reason": "Both compete in macau casinos.",
     "selection_basis": "Product overlap; selection is an analytical judgement, not issuer endorsement."
@@ -257799,14 +258919,54 @@
       -0.6623843888008333,
       -0.6844795606149533,
       0.022095171814120018
+     ],
+     [
+      "2026-12-17",
+      66.1,
+      3.355,
+      -0.6603288904069267,
+      -0.688197032654836,
+      0.027868142247909344
+     ],
+     [
+      "2026-12-18",
+      66.7,
+      3.38,
+      -0.6572456428160667,
+      -0.6858736126299093,
+      0.028627969813842635
+     ],
+     [
+      "2026-12-21",
+      67.8,
+      3.5,
+      -0.6515930222328234,
+      -0.6747211965102611,
+      0.02312817427743774
+     ],
+     [
+      "2026-12-22",
+      67.85,
+      3.79,
+      -0.6513360849335851,
+      -0.6477695242211113,
+      -0.003566560712473743
+     ],
+     [
+      "2026-12-23",
+      65.2,
+      3.71,
+      -0.6649537617932166,
+      -0.6552044683008769,
+      -0.009749293492339772
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "2382 HK Equity",
     "ticker_b": "1478 HK Equity",
-    "daily_a": 0.02496099843993771,
-    "daily_b": -0.004398826979472137
+    "daily_a": -0.03905674281503302,
+    "daily_b": -0.02110817941952503
    },
    {
     "id": "1211/0175",
@@ -268007,14 +269167,54 @@
       -0.31079403161730956,
       -0.365,
       0.05420596838269043
+     ],
+     [
+      "2026-12-17",
+      55.3,
+      13.62,
+      -0.3138957686487348,
+      -0.380909090909091,
+      0.06701332226035617
+     ],
+     [
+      "2026-12-18",
+      54.95,
+      13.73,
+      -0.3182382004927301,
+      -0.37590909090909086,
+      0.057670890416360754
+     ],
+     [
+      "2026-12-21",
+      56.3,
+      13.84,
+      -0.30148882052303383,
+      -0.37090909090909097,
+      0.06942027038605714
+     ],
+     [
+      "2026-12-22",
+      56.15,
+      14.18,
+      -0.303349862741889,
+      -0.35545454545454547,
+      0.05210468271265645
+     ],
+     [
+      "2026-12-23",
+      56.55,
+      14.47,
+      -0.2983870834916086,
+      -0.3422727272727273,
+      0.0438856437811187
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "1211 HK Equity",
     "ticker_b": "175 HK Equity",
-    "daily_a": -0.044711951848667275,
-    "daily_b": -0.03986254295532643
+    "daily_a": 0.007123775601068472,
+    "daily_b": 0.020451339915373845
    },
    {
     "id": "1109/0688",
@@ -278199,14 +279399,54 @@
       -0.18054715046765402,
       -0.39106143953678063,
       0.21051428906912661
+     ],
+     [
+      "2026-12-17",
+      26.62,
+      10.69,
+      -0.19088149649291353,
+      -0.40279328336221887,
+      0.21191178686930534
+     ],
+     [
+      "2026-12-18",
+      26.42,
+      10.7,
+      -0.19696052356659566,
+      -0.40223462413243605,
+      0.2052741005658404
+     ],
+     [
+      "2026-12-21",
+      26.18,
+      10.67,
+      -0.20425535605501421,
+      -0.4039106018217844,
+      0.19965524576677018
+     ],
+     [
+      "2026-12-22",
+      26.58,
+      10.82,
+      -0.19209730190765006,
+      -0.39553071337504275,
+      0.2034334114673927
+     ],
+     [
+      "2026-12-23",
+      26.88,
+      10.88,
+      -0.18297876129712687,
+      -0.39217875799634616,
+      0.2091999966992193
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "1109 HK Equity",
     "ticker_b": "688 HK Equity",
-    "daily_a": -0.02460202604920403,
-    "daily_b": -0.017132551848512145
+    "daily_a": 0.011286681715575675,
+    "daily_b": 0.005545286506469571
    },
    {
     "id": "0291/0168",
@@ -288391,14 +289631,54 @@
       -0.5962003560647557,
       -0.30008071886999244,
       -0.29611963719476336
+     ],
+     [
+      "2026-12-17",
+      23.5,
+      43.48,
+      -0.5941278172592712,
+      -0.29814367288900545,
+      -0.29598414437026577
+     ],
+     [
+      "2026-12-18",
+      23.78,
+      44.02,
+      -0.5892918933798073,
+      -0.2894269659745633,
+      -0.2998649274052439
+     ],
+     [
+      "2026-12-21",
+      22.96,
+      43.04,
+      -0.6034542418839517,
+      -0.3052461748192914,
+      -0.29820806706466035
+     ],
+     [
+      "2026-12-22",
+      23.34,
+      43.86,
+      -0.5968912023332507,
+      -0.29200969394921283,
+      -0.30488150838403777
+     ],
+     [
+      "2026-12-23",
+      23.38,
+      44.28,
+      -0.5962003560647557,
+      -0.285230033015758,
+      -0.3109703230489978
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "291 HK Equity",
     "ticker_b": "168 HK Equity",
-    "daily_a": -0.02011735121542335,
-    "daily_b": -0.01767104666968733
+    "daily_a": 0.0017137960582689349,
+    "daily_b": 0.009575923392612928
    },
    {
     "id": "0002/0006",
@@ -298583,14 +299863,54 @@
       0.0362659927794875,
       0.41703537431167703,
       -0.38076938153218953
+     ],
+     [
+      "2026-12-17",
+      75.4,
+      61.95,
+      0.012760283286757712,
+      0.37057519810473694,
+      -0.3578149148179792
+     ],
+     [
+      "2026-12-18",
+      75.6,
+      61.95,
+      0.015446650085926716,
+      0.37057519810473694,
+      -0.3551285480188102
+     ],
+     [
+      "2026-12-21",
+      75.1,
+      61.75,
+      0.008730733088003984,
+      0.3661504194183616,
+      -0.3574196863303576
+     ],
+     [
+      "2026-12-22",
+      76.8,
+      63.65,
+      0.03156485088094141,
+      0.4081858169389265,
+      -0.3766209660579851
+     ],
+     [
+      "2026-12-23",
+      76.55,
+      64.5,
+      0.028206892381980042,
+      0.42699112635602154,
+      -0.3987842339740415
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "2 HK Equity",
     "ticker_b": "6 HK Equity",
-    "daily_a": -0.006439150032195751,
-    "daily_b": -0.0077459333849728695
+    "daily_a": -0.0032552083333333703,
+    "daily_b": 0.01335428122545168
    },
    {
     "id": "0902/0836",
@@ -308775,14 +310095,54 @@
       0.578406127099899,
       -0.05776700773948362,
       0.6361731348393826
+     ],
+     [
+      "2026-12-17",
+      6.09,
+      19.39,
+      0.5655526570095091,
+      -0.058737881507912704,
+      0.6242905385174218
+     ],
+     [
+      "2026-12-18",
+      6.155,
+      19.4,
+      0.5822621681270161,
+      -0.058252444623698274,
+      0.6405146127507144
+     ],
+     [
+      "2026-12-21",
+      6.145,
+      19.33,
+      0.5796914741089381,
+      -0.06165050281320039,
+      0.6413419769221385
+     ],
+     [
+      "2026-12-22",
+      6.26,
+      19.88,
+      0.6092544553168353,
+      -0.03495147418139799,
+      0.6442059294982333
+     ],
+     [
+      "2026-12-23",
+      6.22,
+      19.87,
+      0.5989716792445232,
+      -0.03543691106561242,
+      0.6344085903101356
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "902 HK Equity",
     "ticker_b": "836 HK Equity",
-    "daily_a": 0.008210180623973606,
-    "daily_b": 0.001547987616099089
+    "daily_a": -0.006389776357827448,
+    "daily_b": -0.0005030181086518315
    },
    {
     "id": "3692/1801",
@@ -318967,14 +320327,54 @@
       0.8073022941671402,
       0.17227451443475217,
       0.635027779732388
+     ],
+     [
+      "2026-12-17",
+      35.96,
+      85.85,
+      0.8235294752595499,
+      0.15545082737340388,
+      0.668078647886146
+     ],
+     [
+      "2026-12-18",
+      36.36,
+      86.2,
+      0.8438134516250619,
+      0.16016145975058138,
+      0.6836519918744806
+     ],
+     [
+      "2026-12-21",
+      34.46,
+      86.0,
+      0.747464563888879,
+      0.1574696698207656,
+      0.5899948940681135
+     ],
+     [
+      "2026-12-22",
+      34.06,
+      85.65,
+      0.7271805875233668,
+      0.15275903744358832,
+      0.5744215500797785
+     ],
+     [
+      "2026-12-23",
+      34.22,
+      84.75,
+      0.7352941780695716,
+      0.1406459827594173,
+      0.5946481953101543
      ]
     ],
     "start": "2021-10-04",
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-23",
     "ticker_a": "3692 HK Equity",
     "ticker_b": "1801 HK Equity",
-    "daily_a": 0.002813731007315745,
-    "daily_b": 0.011027278003482133
+    "daily_a": 0.004697592483851931,
+    "daily_b": -0.01050788091068311
    }
   ],
   "stocks": [
@@ -324067,6 +325467,26 @@
      [
       "2026-12-16",
       77.15
+     ],
+     [
+      "2026-12-17",
+      75.4
+     ],
+     [
+      "2026-12-18",
+      75.6
+     ],
+     [
+      "2026-12-21",
+      75.1
+     ],
+     [
+      "2026-12-22",
+      76.8
+     ],
+     [
+      "2026-12-23",
+      76.55
      ]
     ]
    },
@@ -329167,6 +330587,26 @@
      [
       "2026-12-16",
       24.18
+     ],
+     [
+      "2026-12-17",
+      24.3
+     ],
+     [
+      "2026-12-18",
+      24.18
+     ],
+     [
+      "2026-12-21",
+      23.84
+     ],
+     [
+      "2026-12-22",
+      24.64
+     ],
+     [
+      "2026-12-23",
+      24.82
      ]
     ]
    },
@@ -334267,6 +335707,26 @@
      [
       "2026-12-16",
       118.7
+     ],
+     [
+      "2026-12-17",
+      117.2
+     ],
+     [
+      "2026-12-18",
+      118.8
+     ],
+     [
+      "2026-12-21",
+      119.6
+     ],
+     [
+      "2026-12-22",
+      120.9
+     ],
+     [
+      "2026-12-23",
+      123.0
      ]
     ]
    },
@@ -339367,6 +340827,26 @@
      [
       "2026-12-16",
       64.05
+     ],
+     [
+      "2026-12-17",
+      61.95
+     ],
+     [
+      "2026-12-18",
+      61.95
+     ],
+     [
+      "2026-12-21",
+      61.75
+     ],
+     [
+      "2026-12-22",
+      63.65
+     ],
+     [
+      "2026-12-23",
+      64.5
      ]
     ]
    },
@@ -344467,6 +345947,26 @@
      [
       "2026-12-16",
       27.72
+     ],
+     [
+      "2026-12-17",
+      27.46
+     ],
+     [
+      "2026-12-18",
+      27.3
+     ],
+     [
+      "2026-12-21",
+      27.64
+     ],
+     [
+      "2026-12-22",
+      28.08
+     ],
+     [
+      "2026-12-23",
+      28.32
      ]
     ]
    },
@@ -349567,6 +351067,26 @@
      [
       "2026-12-16",
       103.3
+     ],
+     [
+      "2026-12-17",
+      103.2
+     ],
+     [
+      "2026-12-18",
+      103.3
+     ],
+     [
+      "2026-12-21",
+      103.5
+     ],
+     [
+      "2026-12-22",
+      105.0
+     ],
+     [
+      "2026-12-23",
+      105.6
      ]
     ]
    },
@@ -354655,6 +356175,26 @@
      [
       "2026-12-16",
       2.665
+     ],
+     [
+      "2026-12-17",
+      2.685
+     ],
+     [
+      "2026-12-18",
+      2.935
+     ],
+     [
+      "2026-12-21",
+      3.12
+     ],
+     [
+      "2026-12-22",
+      3.17
+     ],
+     [
+      "2026-12-23",
+      3.02
      ]
     ]
    },
@@ -359747,6 +361287,26 @@
      [
       "2026-12-16",
       31.24
+     ],
+     [
+      "2026-12-17",
+      30.7
+     ],
+     [
+      "2026-12-18",
+      30.96
+     ],
+     [
+      "2026-12-21",
+      30.58
+     ],
+     [
+      "2026-12-22",
+      31.24
+     ],
+     [
+      "2026-12-23",
+      30.8
      ]
     ]
    },
@@ -364839,6 +366399,26 @@
      [
       "2026-12-16",
       43.36
+     ],
+     [
+      "2026-12-17",
+      43.48
+     ],
+     [
+      "2026-12-18",
+      44.02
+     ],
+     [
+      "2026-12-21",
+      43.04
+     ],
+     [
+      "2026-12-22",
+      43.86
+     ],
+     [
+      "2026-12-23",
+      44.28
      ]
     ]
    },
@@ -369939,6 +371519,26 @@
      [
       "2026-12-16",
       13.97
+     ],
+     [
+      "2026-12-17",
+      13.62
+     ],
+     [
+      "2026-12-18",
+      13.73
+     ],
+     [
+      "2026-12-21",
+      13.84
+     ],
+     [
+      "2026-12-22",
+      14.18
+     ],
+     [
+      "2026-12-23",
+      14.47
      ]
     ]
    },
@@ -375030,6 +376630,26 @@
      ],
      [
       "2026-12-16",
+      23.38
+     ],
+     [
+      "2026-12-17",
+      23.5
+     ],
+     [
+      "2026-12-18",
+      23.78
+     ],
+     [
+      "2026-12-21",
+      22.96
+     ],
+     [
+      "2026-12-22",
+      23.34
+     ],
+     [
+      "2026-12-23",
       23.38
      ]
     ]
@@ -380123,6 +381743,26 @@
      [
       "2026-12-16",
       136.4
+     ],
+     [
+      "2026-12-17",
+      138.0
+     ],
+     [
+      "2026-12-18",
+      141.5
+     ],
+     [
+      "2026-12-21",
+      142.6
+     ],
+     [
+      "2026-12-22",
+      148.5
+     ],
+     [
+      "2026-12-23",
+      151.1
      ]
     ]
    },
@@ -385215,6 +386855,26 @@
      [
       "2026-12-16",
       2.56
+     ],
+     [
+      "2026-12-17",
+      2.505
+     ],
+     [
+      "2026-12-18",
+      2.52
+     ],
+     [
+      "2026-12-21",
+      2.505
+     ],
+     [
+      "2026-12-22",
+      2.485
+     ],
+     [
+      "2026-12-23",
+      2.46
      ]
     ]
    },
@@ -390307,6 +391967,26 @@
      [
       "2026-12-16",
       10.9
+     ],
+     [
+      "2026-12-17",
+      10.69
+     ],
+     [
+      "2026-12-18",
+      10.7
+     ],
+     [
+      "2026-12-21",
+      10.67
+     ],
+     [
+      "2026-12-22",
+      10.82
+     ],
+     [
+      "2026-12-23",
+      10.88
      ]
     ]
    },
@@ -395399,6 +397079,26 @@
      [
       "2026-12-16",
       4.405
+     ],
+     [
+      "2026-12-17",
+      4.37
+     ],
+     [
+      "2026-12-18",
+      4.395
+     ],
+     [
+      "2026-12-21",
+      4.38
+     ],
+     [
+      "2026-12-22",
+      4.38
+     ],
+     [
+      "2026-12-23",
+      4.435
      ]
     ]
    },
@@ -400499,6 +402199,26 @@
      [
       "2026-12-16",
       3.735
+     ],
+     [
+      "2026-12-17",
+      3.58
+     ],
+     [
+      "2026-12-18",
+      3.625
+     ],
+     [
+      "2026-12-21",
+      3.6
+     ],
+     [
+      "2026-12-22",
+      3.58
+     ],
+     [
+      "2026-12-23",
+      3.55
      ]
     ]
    },
@@ -405591,6 +407311,26 @@
      [
       "2026-12-16",
       5.125
+     ],
+     [
+      "2026-12-17",
+      5.08
+     ],
+     [
+      "2026-12-18",
+      5.105
+     ],
+     [
+      "2026-12-21",
+      5.0
+     ],
+     [
+      "2026-12-22",
+      4.88
+     ],
+     [
+      "2026-12-23",
+      4.93
      ]
     ]
    },
@@ -410691,6 +412431,26 @@
      [
       "2026-12-16",
       19.41
+     ],
+     [
+      "2026-12-17",
+      19.39
+     ],
+     [
+      "2026-12-18",
+      19.4
+     ],
+     [
+      "2026-12-21",
+      19.33
+     ],
+     [
+      "2026-12-22",
+      19.88
+     ],
+     [
+      "2026-12-23",
+      19.87
      ]
     ]
    },
@@ -415791,6 +417551,26 @@
      [
       "2026-12-16",
       9.09
+     ],
+     [
+      "2026-12-17",
+      9.16
+     ],
+     [
+      "2026-12-18",
+      9.31
+     ],
+     [
+      "2026-12-21",
+      9.36
+     ],
+     [
+      "2026-12-22",
+      9.465
+     ],
+     [
+      "2026-12-23",
+      9.7
      ]
     ]
    },
@@ -420891,6 +422671,26 @@
      [
       "2026-12-16",
       21.32
+     ],
+     [
+      "2026-12-17",
+      21.36
+     ],
+     [
+      "2026-12-18",
+      21.66
+     ],
+     [
+      "2026-12-21",
+      21.46
+     ],
+     [
+      "2026-12-22",
+      21.6
+     ],
+     [
+      "2026-12-23",
+      22.06
      ]
     ]
    },
@@ -425983,6 +427783,26 @@
      [
       "2026-12-16",
       6.14
+     ],
+     [
+      "2026-12-17",
+      6.09
+     ],
+     [
+      "2026-12-18",
+      6.155
+     ],
+     [
+      "2026-12-21",
+      6.145
+     ],
+     [
+      "2026-12-22",
+      6.26
+     ],
+     [
+      "2026-12-23",
+      6.22
      ]
     ]
    },
@@ -431075,6 +432895,26 @@
      [
       "2026-12-16",
       17.49
+     ],
+     [
+      "2026-12-17",
+      17.38
+     ],
+     [
+      "2026-12-18",
+      17.34
+     ],
+     [
+      "2026-12-21",
+      17.21
+     ],
+     [
+      "2026-12-22",
+      17.21
+     ],
+     [
+      "2026-12-23",
+      17.46
      ]
     ]
    },
@@ -436175,6 +438015,26 @@
      [
       "2026-12-16",
       9.88
+     ],
+     [
+      "2026-12-17",
+      9.885
+     ],
+     [
+      "2026-12-18",
+      10.04
+     ],
+     [
+      "2026-12-21",
+      10.07
+     ],
+     [
+      "2026-12-22",
+      10.24
+     ],
+     [
+      "2026-12-23",
+      10.35
      ]
     ]
    },
@@ -441267,6 +443127,26 @@
      [
       "2026-12-16",
       77.7
+     ],
+     [
+      "2026-12-17",
+      77.35
+     ],
+     [
+      "2026-12-18",
+      78.0
+     ],
+     [
+      "2026-12-21",
+      77.75
+     ],
+     [
+      "2026-12-22",
+      78.1
+     ],
+     [
+      "2026-12-23",
+      79.3
      ]
     ]
    },
@@ -446359,6 +448239,26 @@
      [
       "2026-12-16",
       49.98
+     ],
+     [
+      "2026-12-17",
+      50.1
+     ],
+     [
+      "2026-12-18",
+      50.1
+     ],
+     [
+      "2026-12-21",
+      49.18
+     ],
+     [
+      "2026-12-22",
+      45.94
+     ],
+     [
+      "2026-12-23",
+      44.48
      ]
     ]
    },
@@ -451459,6 +453359,26 @@
      [
       "2026-12-16",
       41.42
+     ],
+     [
+      "2026-12-17",
+      41.0
+     ],
+     [
+      "2026-12-18",
+      41.04
+     ],
+     [
+      "2026-12-21",
+      40.8
+     ],
+     [
+      "2026-12-22",
+      41.26
+     ],
+     [
+      "2026-12-23",
+      42.36
      ]
     ]
    },
@@ -456559,6 +458479,26 @@
      [
       "2026-12-16",
       8.215
+     ],
+     [
+      "2026-12-17",
+      8.255
+     ],
+     [
+      "2026-12-18",
+      8.29
+     ],
+     [
+      "2026-12-21",
+      8.28
+     ],
+     [
+      "2026-12-22",
+      8.26
+     ],
+     [
+      "2026-12-23",
+      8.22
      ]
     ]
    },
@@ -461651,6 +463591,26 @@
      [
       "2026-12-16",
       26.96
+     ],
+     [
+      "2026-12-17",
+      26.62
+     ],
+     [
+      "2026-12-18",
+      26.42
+     ],
+     [
+      "2026-12-21",
+      26.18
+     ],
+     [
+      "2026-12-22",
+      26.58
+     ],
+     [
+      "2026-12-23",
+      26.88
      ]
     ]
    },
@@ -466751,6 +468711,26 @@
      [
       "2026-12-16",
       11.92
+     ],
+     [
+      "2026-12-17",
+      11.78
+     ],
+     [
+      "2026-12-18",
+      11.88
+     ],
+     [
+      "2026-12-21",
+      11.81
+     ],
+     [
+      "2026-12-22",
+      11.91
+     ],
+     [
+      "2026-12-23",
+      11.98
      ]
     ]
    },
@@ -471843,6 +473823,26 @@
      [
       "2026-12-16",
       5.99
+     ],
+     [
+      "2026-12-17",
+      6.06
+     ],
+     [
+      "2026-12-18",
+      6.2
+     ],
+     [
+      "2026-12-21",
+      6.33
+     ],
+     [
+      "2026-12-22",
+      6.32
+     ],
+     [
+      "2026-12-23",
+      6.33
      ]
     ]
    },
@@ -476943,6 +478943,26 @@
      [
       "2026-12-16",
       55.55
+     ],
+     [
+      "2026-12-17",
+      55.3
+     ],
+     [
+      "2026-12-18",
+      54.95
+     ],
+     [
+      "2026-12-21",
+      56.3
+     ],
+     [
+      "2026-12-22",
+      56.15
+     ],
+     [
+      "2026-12-23",
+      56.55
      ]
     ]
    },
@@ -482035,6 +484055,26 @@
      [
       "2026-12-16",
       6.405
+     ],
+     [
+      "2026-12-17",
+      6.54
+     ],
+     [
+      "2026-12-18",
+      6.6
+     ],
+     [
+      "2026-12-21",
+      6.7
+     ],
+     [
+      "2026-12-22",
+      6.84
+     ],
+     [
+      "2026-12-23",
+      6.88
      ]
     ]
    },
@@ -487135,6 +489175,26 @@
      [
       "2026-12-16",
       0.905
+     ],
+     [
+      "2026-12-17",
+      0.905
+     ],
+     [
+      "2026-12-18",
+      0.91
+     ],
+     [
+      "2026-12-21",
+      0.9
+     ],
+     [
+      "2026-12-22",
+      0.915
+     ],
+     [
+      "2026-12-23",
+      0.945
      ]
     ]
    },
@@ -492227,6 +494287,26 @@
      [
       "2026-12-16",
       72.7
+     ],
+     [
+      "2026-12-17",
+      72.35
+     ],
+     [
+      "2026-12-18",
+      73.9
+     ],
+     [
+      "2026-12-21",
+      72.5
+     ],
+     [
+      "2026-12-22",
+      66.65
+     ],
+     [
+      "2026-12-23",
+      66.8
      ]
     ]
    },
@@ -494063,6 +496143,26 @@
      [
       "2026-12-16",
       24.34
+     ],
+     [
+      "2026-12-17",
+      24.06
+     ],
+     [
+      "2026-12-18",
+      23.82
+     ],
+     [
+      "2026-12-21",
+      23.4
+     ],
+     [
+      "2026-12-22",
+      23.24
+     ],
+     [
+      "2026-12-23",
+      23.26
      ]
     ]
    },
@@ -499163,6 +501263,26 @@
      [
       "2026-12-16",
       3.65
+     ],
+     [
+      "2026-12-17",
+      3.605
+     ],
+     [
+      "2026-12-18",
+      3.61
+     ],
+     [
+      "2026-12-21",
+      3.675
+     ],
+     [
+      "2026-12-22",
+      3.685
+     ],
+     [
+      "2026-12-23",
+      3.755
      ]
     ]
    },
@@ -504263,6 +506383,26 @@
      [
       "2026-12-16",
       7.545
+     ],
+     [
+      "2026-12-17",
+      7.525
+     ],
+     [
+      "2026-12-18",
+      7.64
+     ],
+     [
+      "2026-12-21",
+      7.705
+     ],
+     [
+      "2026-12-22",
+      7.885
+     ],
+     [
+      "2026-12-23",
+      7.93
      ]
     ]
    },
@@ -509355,6 +511495,26 @@
      [
       "2026-12-16",
       3.395
+     ],
+     [
+      "2026-12-17",
+      3.355
+     ],
+     [
+      "2026-12-18",
+      3.38
+     ],
+     [
+      "2026-12-21",
+      3.5
+     ],
+     [
+      "2026-12-22",
+      3.79
+     ],
+     [
+      "2026-12-23",
+      3.71
      ]
     ]
    },
@@ -514447,6 +516607,26 @@
      [
       "2026-12-16",
       87.1
+     ],
+     [
+      "2026-12-17",
+      85.85
+     ],
+     [
+      "2026-12-18",
+      86.2
+     ],
+     [
+      "2026-12-21",
+      86.0
+     ],
+     [
+      "2026-12-22",
+      85.65
+     ],
+     [
+      "2026-12-23",
+      84.75
      ]
     ]
    },
@@ -519547,6 +521727,26 @@
      [
       "2026-12-16",
       16.6
+     ],
+     [
+      "2026-12-17",
+      16.7
+     ],
+     [
+      "2026-12-18",
+      17.22
+     ],
+     [
+      "2026-12-21",
+      17.47
+     ],
+     [
+      "2026-12-22",
+      17.94
+     ],
+     [
+      "2026-12-23",
+      18.27
      ]
     ]
    },
@@ -524639,6 +526839,26 @@
      [
       "2026-12-16",
       9.725
+     ],
+     [
+      "2026-12-17",
+      9.62
+     ],
+     [
+      "2026-12-18",
+      9.695
+     ],
+     [
+      "2026-12-21",
+      9.695
+     ],
+     [
+      "2026-12-22",
+      9.765
+     ],
+     [
+      "2026-12-23",
+      9.6
      ]
     ]
    },
@@ -529719,6 +531939,26 @@
      [
       "2026-12-16",
       44.92
+     ],
+     [
+      "2026-12-17",
+      44.28
+     ],
+     [
+      "2026-12-18",
+      44.46
+     ],
+     [
+      "2026-12-21",
+      46.9
+     ],
+     [
+      "2026-12-22",
+      47.54
+     ],
+     [
+      "2026-12-23",
+      48.28
      ]
     ]
    },
@@ -534819,6 +537059,26 @@
      [
       "2026-12-16",
       80.65
+     ],
+     [
+      "2026-12-17",
+      78.45
+     ],
+     [
+      "2026-12-18",
+      78.6
+     ],
+     [
+      "2026-12-21",
+      78.1
+     ],
+     [
+      "2026-12-22",
+      79.1
+     ],
+     [
+      "2026-12-23",
+      79.25
      ]
     ]
    },
@@ -536603,6 +538863,26 @@
      [
       "2026-12-16",
       198.2
+     ],
+     [
+      "2026-12-17",
+      196.3
+     ],
+     [
+      "2026-12-18",
+      191.5
+     ],
+     [
+      "2026-12-21",
+      184.9
+     ],
+     [
+      "2026-12-22",
+      188.5
+     ],
+     [
+      "2026-12-23",
+      190.8
      ]
     ]
    },
@@ -541703,6 +543983,26 @@
      [
       "2026-12-16",
       1.715
+     ],
+     [
+      "2026-12-17",
+      1.7
+     ],
+     [
+      "2026-12-18",
+      1.725
+     ],
+     [
+      "2026-12-21",
+      1.7
+     ],
+     [
+      "2026-12-22",
+      1.71
+     ],
+     [
+      "2026-12-23",
+      1.705
      ]
     ]
    },
@@ -546803,6 +549103,26 @@
      [
       "2026-12-16",
       49.62
+     ],
+     [
+      "2026-12-17",
+      49.52
+     ],
+     [
+      "2026-12-18",
+      49.62
+     ],
+     [
+      "2026-12-21",
+      49.6
+     ],
+     [
+      "2026-12-22",
+      49.86
+     ],
+     [
+      "2026-12-23",
+      50.85
      ]
     ]
    },
@@ -551903,6 +554223,26 @@
      [
       "2026-12-16",
       13.1
+     ],
+     [
+      "2026-12-17",
+      13.07
+     ],
+     [
+      "2026-12-18",
+      13.16
+     ],
+     [
+      "2026-12-21",
+      12.91
+     ],
+     [
+      "2026-12-22",
+      12.88
+     ],
+     [
+      "2026-12-23",
+      12.99
      ]
     ]
    },
@@ -556995,6 +559335,26 @@
      [
       "2026-12-16",
       5.86
+     ],
+     [
+      "2026-12-17",
+      5.695
+     ],
+     [
+      "2026-12-18",
+      5.665
+     ],
+     [
+      "2026-12-21",
+      5.785
+     ],
+     [
+      "2026-12-22",
+      5.865
+     ],
+     [
+      "2026-12-23",
+      5.93
      ]
     ]
    },
@@ -562087,6 +564447,26 @@
      [
       "2026-12-16",
       65.7
+     ],
+     [
+      "2026-12-17",
+      66.1
+     ],
+     [
+      "2026-12-18",
+      66.7
+     ],
+     [
+      "2026-12-21",
+      67.8
+     ],
+     [
+      "2026-12-22",
+      67.85
+     ],
+     [
+      "2026-12-23",
+      65.2
      ]
     ]
    },
@@ -564967,6 +567347,26 @@
      [
       "2026-12-16",
       13.53
+     ],
+     [
+      "2026-12-17",
+      13.61
+     ],
+     [
+      "2026-12-18",
+      13.95
+     ],
+     [
+      "2026-12-21",
+      14.48
+     ],
+     [
+      "2026-12-22",
+      14.1
+     ],
+     [
+      "2026-12-23",
+      13.98
      ]
     ]
    },
@@ -566139,6 +568539,26 @@
      [
       "2026-12-16",
       14.37
+     ],
+     [
+      "2026-12-17",
+      14.46
+     ],
+     [
+      "2026-12-18",
+      15.78
+     ],
+     [
+      "2026-12-21",
+      16.75
+     ],
+     [
+      "2026-12-22",
+      16.99
+     ],
+     [
+      "2026-12-23",
+      17.18
      ]
     ]
    },
@@ -568447,6 +570867,26 @@
      [
       "2026-12-16",
       5.005
+     ],
+     [
+      "2026-12-17",
+      5.005
+     ],
+     [
+      "2026-12-18",
+      5.045
+     ],
+     [
+      "2026-12-21",
+      5.26
+     ],
+     [
+      "2026-12-22",
+      5.01
+     ],
+     [
+      "2026-12-23",
+      4.89
      ]
     ]
    },
@@ -573547,6 +575987,26 @@
      [
       "2026-12-16",
       21.86
+     ],
+     [
+      "2026-12-17",
+      21.86
+     ],
+     [
+      "2026-12-18",
+      22.02
+     ],
+     [
+      "2026-12-21",
+      22.06
+     ],
+     [
+      "2026-12-22",
+      22.26
+     ],
+     [
+      "2026-12-23",
+      22.7
      ]
     ]
    },
@@ -578647,6 +581107,26 @@
      [
       "2026-12-16",
       183.6
+     ],
+     [
+      "2026-12-17",
+      182.1
+     ],
+     [
+      "2026-12-18",
+      184.9
+     ],
+     [
+      "2026-12-21",
+      187.0
+     ],
+     [
+      "2026-12-22",
+      188.0
+     ],
+     [
+      "2026-12-23",
+      190.5
      ]
     ]
    },
@@ -579047,6 +581527,26 @@
      [
       "2026-12-16",
       525.5
+     ],
+     [
+      "2026-12-17",
+      550.0
+     ],
+     [
+      "2026-12-18",
+      534.0
+     ],
+     [
+      "2026-12-21",
+      533.0
+     ],
+     [
+      "2026-12-22",
+      464.0
+     ],
+     [
+      "2026-12-23",
+      441.0
      ]
     ]
    },
@@ -584139,6 +586639,26 @@
      [
       "2026-12-16",
       2.585
+     ],
+     [
+      "2026-12-17",
+      2.635
+     ],
+     [
+      "2026-12-18",
+      2.61
+     ],
+     [
+      "2026-12-21",
+      2.685
+     ],
+     [
+      "2026-12-22",
+      2.675
+     ],
+     [
+      "2026-12-23",
+      2.705
      ]
     ]
    },
@@ -589231,6 +591751,26 @@
      [
       "2026-12-16",
       35.64
+     ],
+     [
+      "2026-12-17",
+      35.96
+     ],
+     [
+      "2026-12-18",
+      36.36
+     ],
+     [
+      "2026-12-21",
+      34.46
+     ],
+     [
+      "2026-12-22",
+      34.06
+     ],
+     [
+      "2026-12-23",
+      34.22
      ]
     ]
    },
@@ -590811,6 +593351,26 @@
      [
       "2026-12-16",
       297.6
+     ],
+     [
+      "2026-12-17",
+      302.8
+     ],
+     [
+      "2026-12-18",
+      298.2
+     ],
+     [
+      "2026-12-21",
+      306.0
+     ],
+     [
+      "2026-12-22",
+      300.6
+     ],
+     [
+      "2026-12-23",
+      304.0
      ]
     ]
    },
@@ -594915,6 +597475,26 @@
      [
       "2026-12-16",
       10.29
+     ],
+     [
+      "2026-12-17",
+      10.09
+     ],
+     [
+      "2026-12-18",
+      10.18
+     ],
+     [
+      "2026-12-21",
+      10.56
+     ],
+     [
+      "2026-12-22",
+      10.52
+     ],
+     [
+      "2026-12-23",
+      10.55
      ]
     ]
    },
@@ -600015,6 +602595,26 @@
      [
       "2026-12-16",
       5.68
+     ],
+     [
+      "2026-12-17",
+      5.725
+     ],
+     [
+      "2026-12-18",
+      5.78
+     ],
+     [
+      "2026-12-21",
+      5.85
+     ],
+     [
+      "2026-12-22",
+      5.98
+     ],
+     [
+      "2026-12-23",
+      6.015
      ]
     ]
    },
@@ -605107,6 +607707,26 @@
      [
       "2026-12-16",
       104.5
+     ],
+     [
+      "2026-12-17",
+      103.4
+     ],
+     [
+      "2026-12-18",
+      103.6
+     ],
+     [
+      "2026-12-21",
+      104.7
+     ],
+     [
+      "2026-12-22",
+      103.9
+     ],
+     [
+      "2026-12-23",
+      107.0
      ]
     ]
    },
@@ -607235,6 +609855,26 @@
      [
       "2026-12-16",
       3.39
+     ],
+     [
+      "2026-12-17",
+      3.565
+     ],
+     [
+      "2026-12-18",
+      3.53
+     ],
+     [
+      "2026-12-21",
+      3.77
+     ],
+     [
+      "2026-12-22",
+      3.665
+     ],
+     [
+      "2026-12-23",
+      3.535
      ]
     ]
    },
@@ -607483,6 +610123,26 @@
      [
       "2026-12-16",
       21.34
+     ],
+     [
+      "2026-12-17",
+      21.66
+     ],
+     [
+      "2026-12-18",
+      21.64
+     ],
+     [
+      "2026-12-21",
+      21.28
+     ],
+     [
+      "2026-12-22",
+      19.31
+     ],
+     [
+      "2026-12-23",
+      18.46
      ]
     ]
    },
@@ -611603,6 +614263,26 @@
      [
       "2026-12-16",
       27.86
+     ],
+     [
+      "2026-12-17",
+      27.42
+     ],
+     [
+      "2026-12-18",
+      27.48
+     ],
+     [
+      "2026-12-21",
+      28.38
+     ],
+     [
+      "2026-12-22",
+      28.3
+     ],
+     [
+      "2026-12-23",
+      28.54
      ]
     ]
    },
@@ -616683,6 +619363,26 @@
      [
       "2026-12-16",
       34.88
+     ],
+     [
+      "2026-12-17",
+      34.7
+     ],
+     [
+      "2026-12-18",
+      35.08
+     ],
+     [
+      "2026-12-21",
+      39.72
+     ],
+     [
+      "2026-12-22",
+      38.82
+     ],
+     [
+      "2026-12-23",
+      38.38
      ]
     ]
    },
@@ -621787,6 +624487,26 @@
      [
       "2026-12-16",
       82.1
+     ],
+     [
+      "2026-12-17",
+      82.0
+     ],
+     [
+      "2026-12-18",
+      81.45
+     ],
+     [
+      "2026-12-21",
+      84.45
+     ],
+     [
+      "2026-12-22",
+      81.5
+     ],
+     [
+      "2026-12-23",
+      83.85
      ]
     ]
    }

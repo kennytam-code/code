@@ -1,14 +1,19 @@
 # HK IPO desk files
 
-**[Download the Excel workbook](https://github.com/kennytam-code/code/raw/refs/heads/main/HK_IPO_Database_v1.xlsx)**
+**24 December 2026** · Closing prices through **23 December 2026**
 
-| File | Download |
+[Download Excel](https://github.com/kennytam-code/code/raw/refs/heads/main/HK_IPO_Database_v1.xlsx) · [Download HTML](https://github.com/kennytam-code/code/raw/refs/heads/main/hk_ipo_dashboard.html) · [Download ZIP](https://github.com/kennytam-code/code/raw/refs/heads/main/hk_ipo_dashboard.zip) · [Python updater](https://github.com/kennytam-code/code/raw/refs/heads/main/hk_ipo.py)
+
+Open the downloaded HTML in a browser. If the shared drive blocks HTML, transfer the ZIP and extract it locally.
+
+| View | Coverage |
 |---|---|
-| Excel | [IPO Live, A/H, Peer Trades, Screener and Database](https://github.com/kennytam-code/code/raw/refs/heads/main/HK_IPO_Database_v1.xlsx) |
-| HTML dashboard | [Download and open locally](https://github.com/kennytam-code/code/raw/refs/heads/main/hk_ipo_dashboard.html) |
-| Compressed HTML | [ZIP for shared-drive transfer](https://github.com/kennytam-code/code/raw/refs/heads/main/_ipo_db/TO_NOMURA/hk_ipo_dashboard.zip) |
-| Updater | [Standalone Python updater](https://github.com/kennytam-code/code/raw/refs/heads/main/hk_ipo.py) |
+| Database and Screener | 542 IPOs, including Rayson (6800) |
+| Pipeline | Six dated offers and six hearing-stage issuers in the active view |
+| IPO Live | 732 securities, 716 current daily changes |
+| A/H | 210 pairs with current and historical premium changes |
+| HTML Peer trades | Seven industry groups, company differences, turnover filters and paired return charts |
 
-15 November 2026: 527 IPOs, 717 live-monitor stocks and 75 A/H pairs. All existing A/H pairs, FX and CSI 300 refreshed through **13 November**. The HTML shows A/H price action and premium in separate aligned charts, with an optional CSI 300 comparison. Excel A/H caps are current share-class caps in CNY millions / HKD millions; they are distinct from Database market cap at IPO. Latest IPO Live snapshot remains 9 November; other datasets retain their recorded dates. Native Excel opened without repair; live Bloomberg responses remain unverified.
+The default turnover cutoff is HK$20m per day over 20 sessions. Both stocks must qualify. Prices in the dashboard are saved closes. Live quotes in Excel require the Bloomberg add-in and appropriate permissions.
 
 [Desk instructions](READ_ME_FIRST.txt) · [Maintenance handover](_ipo_db/START_HERE.md) · [Release details](_ipo_db/data/release_state.json)

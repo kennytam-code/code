@@ -56,6 +56,8 @@ def main():
  try:refresh(ROOT)
  except Exception as exc:print('Live snapshot refresh failed; retained dated snapshot:',exc)
  runpy.run_module('prepare_monitor_data',run_name='__main__')
+ from peer_groups import refresh as refresh_peer_desk
+ refresh_peer_desk(ROOT,cutoff)
  from prepare_ah_reference import main as reference
  reference()
  print('Monitor datasets rebuilt; peer fetch failures',len(errors))

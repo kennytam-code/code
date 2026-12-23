@@ -113,7 +113,7 @@ def live_snapshot(parts,sheets,root):
   code=str(int(ticker.split()[0])).zfill(4);quote=data['quotes'].get(code,{})
   last=quote.get('last');previous=quote.get('previous_close');fresh=quote.get('quote_time','')[:10]==data['asof']
   change=last/previous-1 if fresh and last and previous else None
-  put(market,'BS'+str(r),v=previous if fresh else None);put(market,'BT'+str(r),v=last);put(market,'BU'+str(r),v=quote.get('quote_time',''))
+  put(market,'BS'+str(r),v=previous if fresh else None);put(market,'BT'+str(r),v=last if fresh else None);put(market,'BU'+str(r),v=quote.get('quote_time',''))
   ipo=listing_dates[code];y,m,day=map(int,ipo.split('-'))
   put(market,'B'+str(r),v=previous if fresh else None,f=f'IF(\'IPO Live\'!$B$4="Bloomberg",IF(TODAY()<=DATE({y},{m},{day}),"",IFERROR(BDP(\'IPO Live\'!$A{r},"PX_YEST_CLOSE"),"")),BS{r})',style=mn['B'+str(r)].get('s'))
   put(live,'D'+str(r),v=last if last is not None else 'Unavailable',f=f'IF($A{r}="","",IF($B$4="Bloomberg",IFERROR(BDP($A{r},"LAST_PRICE"),"Unavailable"),IF(ISNUMBER(\'Market Data\'!BT{r}),\'Market Data\'!BT{r},"Unavailable")))',style=ln['D'+str(r)].get('s'))
@@ -445,9 +445,11 @@ def support_tab_clarity(parts,sheets,root,n):
 
 def apply(parts,sheets,root):
  db=E.fromstring(parts[sheets['Database']]);assert value(nodes(db)['BM4'])=='A/H pair','Apply desk release only once'
+ del db
  insert_columns(parts,sheets,'Database',ci('BM'),3)
  insert_columns(parts,sheets,'Screener',ci('BJ'),1)
  db=E.fromstring(parts[sheets['Database']]);screen=E.fromstring(parts[sheets['Screener']]);val=E.fromstring(parts[sheets['Valuation Data']]);deals=json.loads((root/'data/deals.json').read_text())['deals'];n=len(deals)
+ dbstyles={k:v.get("s") for k,v in nodes(db).items() if k.startswith("BJ")}
  from patch_presentation_workbook import QUERIES
  for i,d in enumerate(deals):
   rr=8+i*8;dr=i+5
@@ -456,7 +458,7 @@ def apply(parts,sheets,root):
   valuation_request(val,rr,f'$A{rr}',QUERIES[1],'BD','M','BL','px_to_sales_ratio','F')
   for ac,out,helper,dbcol,query in zip(['P','Z','AJ'],['X','AH','AR'],['Y','AI','AS'],['BM','BN','BO'],QUERIES[2:]):
    valuation_request(val,rr,f'$A{rr}',query,ac,out,helper,'px_to_sales_ratio' if dbcol=='BO' else 'pe_ratio')
-   put(db,dbcol+str(dr),v='Unavailable',f=f"'Valuation Data'!{out}{rr}",style=nodes(db)['BJ'+str(dr)].get('s'))
+   put(db,dbcol+str(dr),v='Unavailable',f=f"'Valuation Data'!{out}{rr}",style=dbstyles['BJ'+str(dr)])
  for col,label in [('BM','NTM P/E live'),('BN','FY2027 P/E live'),('BO','FY2027 P/S live')]:put(db,col+'4',v=label,style=nodes(db)['BJ4'].get('s'))
  for m in db.iter(q('mergeCell')):
   if m.get('ref')=='BE3:BL3':m.set('ref','BE3:BO3')
@@ -547,6 +549,8 @@ def apply(parts,sheets,root):
    if r>=8 and name in ['IPO Live','AH']:row.set('ht','20');row.set('customHeight','1')
   sort(doc);parts[sheets[name]]=E.tostring(doc)
  sort(data);parts[sheets['Peer Data']]=E.tostring(data)
+ del data,peer
+ __import__('gc').collect()
  # Restrained colour on figures, without full-cell red/green blocks.
  styles=E.fromstring(parts['xl/styles.xml']);dxfs=styles.find(q('dxfs'));quiet={}
  for name in ['IPO Live','AH','Lock-up','Peer Trades']:

@@ -582,6 +582,38 @@ table.labtbl thead th .dot { vertical-align: 1px; }
 @media(max-width:760px){.ahpane.ah-market{padding:14px 10px 8px}.ah-market-base{margin-left:0}}
 .ahpane.withpop, .ahpane.expop { background: var(--surface-1); }
 #lockup-stock-picks[hidden] { display: none; }
+#peers .peer-head,#peer-groups { display:flex; align-items:center; flex-wrap:wrap; gap:8px 15px; }
+#peers .peer-head { color:var(--text-muted); font-size:12px; margin:0 0 13px; }
+#peers .peer-head h2 { margin:0; color:var(--text-primary); font-size:19px; }
+#peers .peer-head label { margin-left:auto; }
+#peers .peer-head select { margin-left:5px; }
+#peer-groups { gap:4px; border-bottom:1px solid var(--line); }
+#peer-groups b { color:var(--text-muted); font-size:11px; letter-spacing:.05em; text-transform:uppercase; margin-right:6px; }
+#peer-groups button { padding:9px 11px; font:inherit; font-size:13px; font-weight:550; color:var(--text-secondary); background:transparent; border:0; border-bottom:3px solid transparent; border-radius:0; cursor:pointer; }
+#peer-groups button:hover { background:var(--surface-2); }
+#peer-groups button[aria-pressed="true"] { color:var(--text-primary); border-bottom-color:#d71920; background:var(--surface-2); }
+#peer-groups i { color:var(--text-muted); font-size:12px; font-style:normal; }
+#peer-groups i.split { border-left:1px solid var(--line); height:19px; margin:0 7px; }
+#peer-context { font-size:13px; color:var(--text-secondary); margin:14px 0 10px; line-height:1.5; }
+#peer-table td,#peer-table th { padding:9px 12px; font-size:12px; line-height:1.42; }
+#peer-table th.num,#peer-table td.num { text-align:right; }
+#peer-table .up { color:var(--pos); }
+#peer-table .down { color:var(--neg); }
+#peer-table table { width:100%; min-width:860px; }
+#peer-table td.peer-detail { white-space:normal; width:44%; max-width:none; }
+#peer-table td:first-child { font-variant-numeric:tabular-nums; color:var(--text-muted); border-left:3px solid transparent; }
+#peer-table tr.leg-a td:first-child { border-left-color:#235b91; }
+#peer-table tr.leg-b td:first-child { border-left-color:#af6617; }
+#peer-excluded,#peers #peer-watch { color:var(--text-muted); font-size:12px; line-height:1.55; }
+#peer-excluded:not(:empty) { margin-top:8px; }
+#peers .filters { align-items:center; margin:10px 0 0; }
+#peers #peer-coverage { margin:0 0 0 auto; }
+#peers #peer-plots[hidden],#peers #peer-summary:empty { display:none; }
+#peers #peer-summary { margin:0; border:0; }
+#peers #peer-summary .v { font-size:21px; }
+#peers #peer-plots h3 { margin:0 0 5px; }
+#peers #peer-pair { width:min(400px,72vw); }
+@media(max-width:800px) { #peers .peer-head label,#peers #peer-coverage { margin-left:0; } #peers #peer-summary { grid-template-columns:repeat(3,1fr); } #peers #peer-summary .v { font-size:17px; } }
 #peers .peer-custom[hidden] { display: none; }
 #peer-pair { max-width: 760px; }
 #peer-table .peer-active { background: var(--surface-2); }
@@ -1066,6 +1098,8 @@ const ahDeals = (DATA.market_deals || deals).filter(d => d.a_share_code).map(d =
 let selectedAhCode = "3986";
 function ahMatches(d){
   const q=($("#ah-find")?.value||"").trim().toLowerCase();
+  if(/^\d{6}$/.test(q))return d.a_share_code.split('.')[0]===q;
+  if(/^\d{4,5}$/.test(q)&&ahDeals.some(x=>Number(x.code)===Number(q)))return Number(d.code)===Number(q);
   return !q||[d.code,d.a_share_code,d.name].some(t=>String(t).toLowerCase().includes(q));
 }
 $("#ah-find").addEventListener("input",()=>{redrawAHTab();comparisonPages.ah=0;renderAHComparison();});
@@ -1077,7 +1111,9 @@ function renderSelectedAH() {
   $("#ah-history-title").textContent=`${d.name} · ${d.code} HK / ${d.a_share_code.split(".")[0]} CH`;
   const stat=(label,v,unit,change=false)=>`<div><span>${label}</span><strong class="${change&&v>0?'up':change&&v<0?'down':''}">${Number.isFinite(v)?(change&&v>0?'+':'')+v.toFixed(1)+unit:'—'}</strong></div>`;
   $('#ah-selected-metrics').innerHTML=stat('Premium',d.a_premium_now==null?null:100*d.a_premium_now,'%')+stat('1 day',d.delta1,' pp',true)+stat('7 days',d.delta7,' pp',true)+stat('1 month',d.delta1m,' pp',true)+`<div><span>${d.history_start?'History from':'H listing'}</span><strong>${d.history_start||d.ipo_date}</strong></div>`;
-  const restrict=(id,opt,reset)=>{const node=$(id),item=node.querySelector('option[value="'+opt+'"]');if(item)item.disabled=!!d.history_start;if(d.history_start&&node.value===opt)node.value=reset;};
+  const firstJoint=AHST[d.code]?.history?.[0]?.[0];
+  const hFirst=!!firstJoint&&Date.parse(firstJoint)>Date.parse(d.ipo_date)+31*86400000;
+  const restrict=(id,opt,reset)=>{const node=$(id),item=node.querySelector('option[value="'+opt+'"]');if(item)item.disabled=!!d.history_start||hFirst;if((d.history_start||hFirst)&&node.value===opt)node.value=reset;};
   restrict('#ah-horizon','First3M','Max');restrict('#ah-detail-mode','around','performance');
   $("#ah-horizon").disabled=$("#ah-detail-mode").value==="around";
   renderAHDetail(d,$("#ah-horizon").value,$("#ah-detail-mode").value);
@@ -1100,7 +1136,7 @@ function redrawAHTab() {
   if (!rows.some(d => d.code === selectedAhCode)) selectedAhCode = rows.length ? rows[0].code : "";
   $("#ah-tbl").innerHTML = `<table class="tbl"><thead><tr><th>Compare</th><th>Name</th><th>H</th><th>A</th>
     <th>Sector</th><th>Subsector</th><th class="num">Premium at IPO</th><th class="num">Premium at snapshot</th><th class="num">1D Δ (pp)</th><th class="num">7D Δ (pp)</th><th class="num">1M Δ (pp)</th><th>As of</th></tr></thead><tbody>` +
-    rows.sort((a, b) => (pick(b) || 0) - (pick(a) || 0)).map(d =>
+    rows.sort((a, b) => (pick(b) ?? -Infinity) - (pick(a) ?? -Infinity)).map(d =>
       `<tr data-code="${d.code}"><td><input type="checkbox" class="ah-compare-pick" data-code="${d.code}" aria-label="Compare ${d.code}"></td><td><button type="button" class="ah-select" data-code="${d.code}">${d.name}</button></td><td>${d.code}</td><td>${d.a_share_code}</td><td>${d.sector}</td><td>${d.subsector || "—"}</td>
        <td class="num">${d.classReview ? "Class ratio review" : d.a_premium_ipo_pct == null ? "—" : fmt.pct(d.a_premium_ipo_pct)}</td>
        <td class="num">${d.classReview ? "Class ratio review" : d.a_premium_now == null ? "—" : fmt.pct(100 * d.a_premium_now)}</td><td class="num ${d.delta1>0?'up':d.delta1<0?'down':''}">${Number.isFinite(d.delta1)?d.delta1.toFixed(1):'—'}</td><td class="num ${d.delta7>0?'up':d.delta7<0?'down':''}">${Number.isFinite(d.delta7)?d.delta7.toFixed(1):'—'}</td><td class="num ${d.delta1m>0?'up':d.delta1m<0?'down':''}">${Number.isFinite(d.delta1m)?d.delta1m.toFixed(1):'—'}</td><td>${AHST[d.code]?.latest_date||'—'}</td></tr>`).join("") +
@@ -1382,7 +1418,7 @@ function groupBy(arr, f) { const o = {}; arr.forEach(x => { const k = f(x); (o[k
 // it first. Withdrawn is checked first, everywhere.
 const isPulled = p => p.withdrawn === true || p.postponed === true ||
                       /^\s*(WITHDRAWN|POSTPONED)/i.test(p.status || "");
-const isOffering = p => !isPulled(p) && /OFFERING|^Offer closed/i.test(p.status || "");
+const isOffering = p => !isPulled(p) && /OFFERING|^Offer closed|^Closes /i.test(p.status || "");
 const pipeOrder = [...DATA.pipe].sort((a, b) => {
   const rank = p => isPulled(p) ? 9
     : isOffering(p) ? 0
@@ -1605,7 +1641,7 @@ function renderBrief(t, comps) {
   const med = f => median(peers.map(f).filter(v => v != null));
   const n_of = f => peers.map(f).filter(v => v != null).length;
   const tiles = [];
-  if (m.status && !/^\s*(WITHDRAWN|POSTPONED)/i.test(m.status) && /OFFERING/i.test(m.status)) {
+  if (m.status && !/^\s*(WITHDRAWN|POSTPONED)/i.test(m.status) && /OFFERING|^Closes /i.test(m.status)) {
     tiles.push([m.status, "status", "hot"]);
     if (m.range_lo && m.range_hi) tiles.push([`HK$${m.range_lo}–${m.range_hi}`, "price range"]);
     else if (m.range_hi) tiles.push([`≤ HK$${m.range_hi}`, "maximum offer price"]);
@@ -2296,6 +2332,10 @@ function ahDetailData(d,horizon,mode) {
   if(mode==='around'){from=iso(Date.parse(P.ipo)-31*ms);to=iso(Math.min(Date.parse(last),Date.parse(P.ipo)+31*ms));}
   else if(horizon==='First3M')to=iso(Math.min(Date.parse(last),Date.parse(P.ipo)+92*ms));
   else if(horizon!=='Max')from=[P.ipo,monthOffset(last,{'1M':1,'3M':3,'6M':6,'1Y':12,'3Y':36}[horizon]||0)].sort().at(-1);
+  if(mode!=='around'&&horizon==='Max'){
+    const joint=AHST[d.code]?.history?.[0]?.[0];
+    if(joint&&joint<=to&&joint>from)from=joint;
+  }
   const keep=P.dates.map((dt,i)=>({dt,i})).filter(x=>x.dt>=from&&x.dt<=to),days=keep.map(x=>P.days[x.i]);
   const series=(name,color,ys,dd=days,dash=null)=>({name,color,ys,days:dd,dash});
   const prem=[series('A/H premium',AHCHART.premium,keep.map(x=>P.prem[x.i]))];
@@ -3222,7 +3262,7 @@ HTML = """<!doctype html>
       <option value="ipo">A premium — at IPO (vs H offer)</option></select></label>
     <label>sector <select id="ah-sec"></select></label>
     <label>subsector <select id="ah-sub"></select></label></div>
-  <div class="filters"><label>Find pair <input id="ah-find" type="search" autocomplete="off" placeholder="H code, A code or name"></label><label>Company <select id="ah-stock"></select></label><label>History <select id="ah-horizon"><option value="Max">All available history</option><option value="1M">Last month</option><option value="3M">Last 3 months</option><option value="6M">Last 6 months</option><option value="1Y">Last year</option><option value="3Y">Last 3 years</option><option value="First3M">First 3 months</option></select></label><label>Price view <select id="ah-detail-mode"><option value="hkd">A / H prices in HKD</option><option value="performance">A / H price action + CSI 300</option><option value="around">Around H listing + CSI 300</option></select></label></div>
+  <div class="filters"><label>Find pair <input id="ah-find" type="search" autocomplete="off" placeholder="H code, A code or name" style="width:180px"></label><label>Company <select id="ah-stock"></select></label><label>History <select id="ah-horizon"><option value="Max">All available history</option><option value="1M">Last month</option><option value="3M">Last 3 months</option><option value="6M">Last 6 months</option><option value="1Y">Last year</option><option value="3Y">Last 3 years</option><option value="First3M">First 3 months</option></select></label><label>Price view <select id="ah-detail-mode"><option value="hkd">A / H prices in HKD</option><option value="performance">A / H price action + CSI 300</option><option value="around">Around H listing + CSI 300</option></select></label></div>
   <h3 id="ah-history-title"></h3>
   <div id="ah-selected-metrics" class="ah-desk-metrics"></div>
   <div id="ah-history"></div><p class="note" id="ah-history-note"></p>
@@ -3257,10 +3297,13 @@ HTML = """<!doctype html>
 </section>
 
 <section id="peers">
- <h2>Hong Kong product peers</h2><p class="sub">Prices through %%PEERSNAPSHOT%% · live Bloomberg mode in Excel</p>
- <div class="filters"><label>Peer pair <select id="peer-pair"></select></label><label>Horizon <select id="peer-horizon"><option>1M</option><option>3M</option><option>6M</option><option selected>1Y</option><option>3Y</option><option>5Y</option><option>Max</option><option>Custom</option></select></label><label class="peer-custom">From <input id="peer-from" type="date"></label><label class="peer-custom">To <input id="peer-to" type="date"></label></div><h3 id="peer-title"></h3><p class="sub" id="peer-watch"></p><p class="monitor-status" id="peer-coverage"></p><div id="peer-summary" class="monitor-metrics"></div>
- <div class="row"><div class="chart"><h3>Price return · common start = 0%</h3><div id="peer-performance"></div></div><div class="chart"><h3>A − B return spread · percentage points</h3><div id="peer-spread"></div></div></div>
- <div class="scroll" id="peer-table"></div>
+ <div class="peer-head"><h2>Hong Kong peers</h2><span>HKEX turnover · Prices through %%PEERSNAPSHOT%%</span>
+ <label>20-day average turnover <select id="peer-min"><option value="5">HK$5m+</option><option value="20" selected>HK$20m+</option><option value="50">HK$50m+</option><option value="100">HK$100m+</option></select></label></div>
+ <div id="peer-groups" role="group" aria-label="Peer group"></div>
+ <p id="peer-context"></p><div class="scroll" id="peer-table"></div><div id="peer-excluded"></div>
+ <div class="filters"><label>Compare <select id="peer-pair"></select></label><label>Horizon <select id="peer-horizon"><option>1M</option><option>3M</option><option>6M</option><option selected>1Y</option><option>3Y</option><option>5Y</option><option>Max</option><option>Custom</option></select></label><label class="peer-custom">From <input id="peer-from" type="date"></label><label class="peer-custom">To <input id="peer-to" type="date"></label><span class="monitor-status" id="peer-coverage" aria-live="polite"></span></div>
+ <p id="peer-watch" hidden></p><div id="peer-summary" class="monitor-metrics"></div>
+ <div class="row" id="peer-plots"><div class="chart"><h3>Price return since first shared close</h3><div id="peer-performance"></div></div><div class="chart"><h3 id="peer-title">Return spread · percentage points</h3><div id="peer-spread"></div></div></div>
 </section>
 
 <section id="analog">
@@ -3620,9 +3663,10 @@ def main():
             raise SystemExit(
                 f"{_nm} is empty but data/deals.json has {_src} — the field is "
                 f"missing from KEEP, so it never reached the embed")
+    from peer_groups import build as build_peer_groups
     from pipeline_dedupe import status_asof
     raw = {"as_of": as_of, "pipeline_asof": status_asof(ROOT), "deals": deals, "pipe": pipe, "cfg": cfg,
-                       "market_deals":[{k:d.get(k) for k in ["code","name","sector","subsector","a_share_code","ipo_date"]} for d in market_deals(ROOT)]+[{k:r[k] for k in ("code","name","a_share_code","sector","subsector","history_start")} for r in extra], "peer_pairs":json.loads((ROOT/"data/peer_pairs.json").read_text()), "hk_stocks":json.loads((ROOT/"data/hk_stock_universe.json").read_text())["stocks"], "ah_asof":study["asof"], "ahpaths": paths, "ahstudy": ahstudy, "ah_reference":reference, "hpaths": hpaths, "cs_league": league,
+                       "market_deals":[{k:d.get(k) for k in ["code","name","sector","subsector","a_share_code","ipo_date"]} for d in market_deals(ROOT)]+[{k:r[k] for k in ("code","name","a_share_code","sector","subsector","history_start")} for r in extra], "peer_pairs":build_peer_groups(ROOT,json.loads((ROOT/"data/peer_pairs.json").read_text())), "hk_stocks":json.loads((ROOT/"data/hk_stock_universe.json").read_text())["stocks"], "ah_asof":study["asof"], "ahpaths": paths, "ahstudy": ahstudy, "ah_reference":reference, "hpaths": hpaths, "cs_league": league,
                        "stab_league": smleague, "lockups": lockups}
     import base64, gzip
     # Compact charts only: eight decimals exceed the displayed precision;

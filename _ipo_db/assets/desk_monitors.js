@@ -5,7 +5,7 @@ function deskLines(box,series,{offset=false,percent=true,label='Comparison',incl
  box.innerHTML='';const valid=s=>s.points.filter(p=>Number.isFinite(p[1])),xval=p=>offset?p[0]:Date.parse(p[0]+'T00:00:00Z');
  const observed=series.map(valid),vals=observed.flat().map(p=>p[1]),xs=observed.flat().map(xval).filter(Number.isFinite);
  if(!vals.length||!xs.length){box.innerHTML='<p class="note">No observed prices for this selection.</p>';return;}
- const W=fitW(box,900),H=W<600?340:380,M={l:58,r:W<600?80:122,t:24,b:42},minX=offset?-30:Math.min(...xs),maxX=offset?30:Math.max(...xs);
+ const W=fitW(box,900),H=box.id?.startsWith('peer-')?276:W<600?340:380,M={l:58,r:W<600?80:122,t:24,b:42},minX=offset?-30:Math.min(...xs),maxX=offset?30:Math.max(...xs);
  const lo=Math.min(...vals,...(includeZero?[0]:[])),hi=Math.max(...vals,...(includeZero?[0]:[])),pad=Math.max(.25,(hi-lo)*.09),low=lo-pad,high=hi+pad;
  const X=maxX===minX?()=>M.l+(W-M.r-M.l)/2:lin(minX,maxX,M.l,W-M.r),Y=lin(low,high,H-M.b,M.t),unit=percent?'%':' pp';
  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':label,'data-series':series.length,'data-y-min':low,'data-y-max':high},box);
@@ -151,22 +151,76 @@ for(const id of ['lockup-sec','lockup-q'])$('#'+id).addEventListener(id==='locku
 $('#lockup-compare-prev').addEventListener('click',()=>{comparisonPages.lockup--;renderLockComparison();});
 $('#lockup-compare-next').addEventListener('click',()=>{comparisonPages.lockup++;renderLockComparison();});
 renderLockComparison();
-const PEERS=DATA.peer_pairs||{pairs:[],stocks:[]},PST=new Map((PEERS.stocks||[]).map(s=>[s.code,s])),PCATALOG=new Map((DATA.hk_stocks||[]).map(s=>[s.code,s]));
-$('#peer-pair').innerHTML=PEERS.pairs.map(p=>`<option value="${p.id}">${safeText(p.label||p.name_a+' / '+p.name_b)} · ${safeText(p.segment)}</option>`).join('');$('#peer-pair').value=PEERS.pairs[0]?.id||'';
-const normPeerCode=v=>{const m=String(v).trim().match(/^0*(\d{1,5})(?:\s+HK(?:\s+Equity)?)?$/i);return m?String(Number(m[1])).padStart(4,'0'):'';};
 function peerWindow(){const end=$('#peer-horizon').value==='Custom'?$('#peer-to').value:PEERS.asof,h=$('#peer-horizon').value;if(h==='Custom')return [$('#peer-from').value,end];if(h==='Max')return ['1900-01-01',end];const months={'1M':1,'3M':3,'6M':6,'1Y':12,'3Y':36,'5Y':60}[h],d=new Date(end+'T00:00:00Z'),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-months);d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));return [d.toISOString().slice(0,10),end];}
-function renderPeer(){const preset=PEERS.pairs.find(p=>p.id===$('#peer-pair').value);if(!preset)return;const a=preset.code_a,b=preset.code_b,pa=PST.get(a),pb=PST.get(b),[from,to]=peerWindow();$('#peer-title').textContent=preset.label;$('#peer-watch').textContent=preset.segment+' · '+preset.peer_reason+' '+preset.watch;
- const custom=$('#peer-horizon').value==='Custom';document.querySelectorAll('.peer-custom').forEach(x=>x.hidden=!custom);$('#peer-from').disabled=!custom;$('#peer-to').disabled=!custom;if(!custom){$('#peer-from').value=from==='1900-01-01'?'':from;$('#peer-to').value=to;}
- const clear=msg=>{$('#peer-coverage').textContent=msg;$('#peer-performance').innerHTML='';$('#peer-spread').innerHTML='';$('#peer-summary').innerHTML='';};if(!from||!to||from>to){clear('Choose a valid date range.');return;}if(!pa||!pb){clear('Saved history is unavailable for this pair.');return;}
- const bm=new Map(pb.history),all=pa.history.filter(h=>h[0]>=from&&h[0]<=to),joint=all.filter(h=>bm.has(h[0]));if(joint.length<2){clear('Fewer than two shared observations in this window. Choose a longer horizon.');return;}const base=joint[0],baseb=bm.get(base[0]),points=all.filter(h=>h[0]>=base[0]),ra=points.map(h=>[h[0],bm.has(h[0])?100*(h[1]/base[1]-1):null]),rb=points.map(h=>[h[0],bm.has(h[0])?100*(bm.get(h[0])/baseb-1):null]),spread=ra.map((h,i)=>[h[0],h[1]===null?null:h[1]-rb[i][1]]);
- $('#peer-coverage').textContent='Stored · '+joint[0][0]+' to '+joint.at(-1)[0]+' · '+joint.length+' shared observations'+(joint[0][0]>from?' · history starts within the selected window':'');
- const last=joint.at(-1)[0],va=ra.find(p=>p[0]===last)[1],vb=rb.find(p=>p[0]===last)[1],vs=va-vb;$('#peer-summary').innerHTML=[[pa.name+' return',va,'%'],[pb.name+' return',vb,'%'],['A − B spread',vs,' pp']].map(([name,v,u])=>`<div class="tile"><div class="l">${safeText(name)}</div><div class="v ${v>0?'up':v<0?'down':''}">${v>0?'+':''}${v.toFixed(1)}${u}</div></div>`).join('');
- deskLines($('#peer-performance'),[{name:pa.name+' ('+a+')',code:a,points:ra,color:'#315b7d'},{name:pb.name+' ('+b+')',code:b,points:rb,color:'#9b4a47'}],{label:a+'/'+b+' relative performance'});deskLines($('#peer-spread'),[{name:'A − B spread',points:spread,color:'#315b7d'}],{percent:false,label:a+'/'+b+' spread in percentage points'});
- document.querySelectorAll('.peer-pick').forEach(x=>x.closest('tr').classList.toggle('peer-active',x.dataset.pair===preset.id));
+const PEERS=DATA.peer_pairs,PST=new Map(PEERS.stocks.map(s=>[s.code,s]));
+const peerProfile=c=>PEERS.profiles[c]||{name:PST.get(c).name};
+const peerLabel=c=>c+' '+peerProfile(c).name;
+const peerGain=v=>Number.isFinite(v)?'<span class="'+(v>0?'up':v<0?'down':'')+'">'+(v>0?'+':'')+v.toFixed(2)+'%</span>':'—';
+let peerGroup=0,peerOptions=[];
+$('#peer-groups').innerHTML='<b>AI supply chain</b>'+[...PEERS.groups,{label:'Other pairs'}].map((g,i)=>
+ (i>0&&i<5?'<i aria-hidden="true">→</i>':i===5?'<i class="split"></i>':'')+'<button type="button" data-group="'+i+'">'+safeText(g.label)+'</button>').join('');
+function peerRoster(){
+ const prior=$('#peer-pair').value,g=PEERS.groups[peerGroup],cut=Number($('#peer-min').value);
+ const eligible=c=>PST.get(c)?.adt>=cut;
+ document.querySelectorAll('#peer-groups button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.group===peerGroup)));
+ $('#peer-context').textContent=g?g.note:'Other product peers with both shares above the turnover threshold.';
+ peerOptions=[];let rows='',extra=[];
+ if(g){
+  const codes=g.codes.filter(eligible);
+  for(const [i,a] of codes.entries())for(const b of codes.slice(i+1))peerOptions.push({id:a+'/'+b,code_a:a,code_b:b});
+  for(const c of g.codes){
+   const t=PST.get(c),pr=peerProfile(c);
+   if(!eligible(c)){
+    if(pr.listing>PEERS.asof)extra.push('<b>'+safeText(peerLabel(c))+'</b> · Expected '+pr.listing+' · '+safeText(pr.difference));
+    else if(cut<=20&&Number.isFinite(t.adt))extra.push(safeText(peerLabel(c))+' · HK$'+t.adt.toFixed(1)+'m/day, below filter · '+safeText(pr.difference));
+    continue;
+   }
+   rows+='<tr data-stock="'+c+'"><td>'+c+'</td><td><b>'+safeText(pr.name)+'</b></td><td>'+safeText(pr.role)+'</td><td class="peer-detail">'+safeText(pr.difference)+'</td><td class="num">'+t.history.at(-1)[1].toLocaleString('en-HK',{minimumFractionDigits:2,maximumFractionDigits:3})+'</td><td class="num">'+peerGain(t.daily)+'</td><td class="num">'+t.adt.toLocaleString('en-HK',{minimumFractionDigits:1,maximumFractionDigits:1})+'</td></tr>';
+  }
+  $('#peer-table').innerHTML=rows?'<table class="tbl"><thead><tr><th>HK</th><th>Company</th><th>Main exposure</th><th>What sets it apart</th><th class="num">HK$</th><th class="num">1D</th><th class="num">20D avg HK$m</th></tr></thead><tbody>'+rows+'</tbody></table>':'';
+ }else{
+  peerOptions=PEERS.pairs.filter(p=>eligible(p.code_a)&&eligible(p.code_b));
+  $('#peer-table').innerHTML='';
+ }
+ $('#peer-excluded').innerHTML=extra.join('<br>');
+ const menu=$('#peer-pair');
+ menu.innerHTML=peerOptions.map(p=>'<option value="'+p.id+'">'+safeText((g?'':p.segment+' · ')+peerLabel(p.code_a)+' vs '+peerLabel(p.code_b))+'</option>').join('')||'<option value="">No eligible pair</option>';
+ menu.disabled=!peerOptions.length;if(peerOptions.some(p=>p.id===prior))menu.value=prior;
+ renderPeer();
 }
-for(const id of ['peer-pair','peer-horizon','peer-from','peer-to'])$('#'+id).addEventListener('change',renderPeer);renderPeer();
-$('#peer-table').innerHTML=`<table class="tbl"><thead><tr><th>Product</th><th>Company A</th><th>Company B</th><th>Key difference</th><th class="num">A daily</th><th class="num">B daily</th></tr></thead><tbody>`+PEERS.pairs.map(p=>`<tr><td><button class="ah-select peer-pick" data-pair="${p.id}">${safeText(p.segment)}</button></td><td>${safeText(p.name_a)} <span class="m">${p.code_a}</span></td><td>${safeText(p.name_b)} <span class="m">${p.code_b}</span></td><td>${safeText(p.watch)}</td><td class="num ${p.daily_a>0?'up':p.daily_a<0?'down':''}">${fmt.pct(100*p.daily_a)}</td><td class="num ${p.daily_b>0?'up':p.daily_b<0?'down':''}">${fmt.pct(100*p.daily_b)}</td></tr>`).join('')+'</tbody></table>';
-$('#peer-table').addEventListener('click',ev=>{const pick=ev.target.closest('.peer-pick'),p=PEERS.pairs.find(p=>p.id===pick?.dataset.pair);if(p){$('#peer-pair').value=p.id;renderPeer();}});renderPeer();
+function renderPeer(){
+ const preset=peerOptions.find(p=>p.id===$('#peer-pair').value),[from,to]=peerWindow(),custom=$('#peer-horizon').value==='Custom';
+ document.querySelectorAll('.peer-custom').forEach(x=>x.hidden=!custom);
+ if(!custom){$('#peer-from').value=from==='1900-01-01'&&preset?([PST.get(preset.code_a).history[0][0],PST.get(preset.code_b).history[0][0]].sort().at(-1)):from;$('#peer-to').value=to;}
+ $('#peer-watch').hidden=true;
+ document.querySelectorAll('#peer-table tr[data-stock]').forEach(tr=>{
+  tr.classList.toggle('leg-a',tr.dataset.stock===preset?.code_a);tr.classList.toggle('leg-b',tr.dataset.stock===preset?.code_b);
+ });
+ function clear(msg){$('#peer-coverage').textContent=msg;for(const id of ['peer-summary','peer-performance','peer-spread'])$('#'+id).innerHTML='';$('#peer-plots').hidden=true;}
+ if(!preset)return clear('Fewer than two stocks qualify. Lower the turnover threshold.');
+ if(!from||!to||from>to||to>PEERS.asof)return clear('Choose dates up to '+PEERS.asof+'.');
+ const a=preset.code_a,b=preset.code_b,pa=PST.get(a),pb=PST.get(b),bm=new Map(pb.history);
+ const joint=pa.history.filter(([d,p])=>d>=from&&d<=to&&p>0&&bm.get(d)>0);
+ if(joint.length<2)return clear('Fewer than two shared closes. Try a longer period.');
+ const [start,a0]=joint[0],b0=bm.get(start),last=joint.at(-1)[0];
+ const ra=joint.map(([d,v])=>[d,100*(v/a0-1)]),rb=joint.map(([d])=>[d,100*(bm.get(d)/b0-1)]),spread=ra.map(([d,v],i)=>[d,v-rb[i][1]]);
+ const info=[preset.watch];
+ if([a,b].includes('2331')&&start<'2026-11-18'&&last>='2026-11-18')info.push('Li Ning went ex-dividend on 18 Nov 2026. Price returns exclude the HK$2.71 special dividend.');
+ $('#peer-watch').textContent=info.filter(Boolean).join(' · ');$('#peer-watch').hidden=!$('#peer-watch').textContent;
+ $('#peer-plots').hidden=false;
+ $('#peer-coverage').textContent=start+' – '+last+' · '+joint.length+' shared closes';
+ $('#peer-title').textContent=a+' − '+b+' spread · percentage points';
+ $('#peer-summary').innerHTML=[[peerLabel(a),ra.at(-1)[1],'%'],[peerLabel(b),rb.at(-1)[1],'%'],[a+' − '+b,spread.at(-1)[1],' pp']].map(([name,v,u])=>'<div class="tile"><div class="l">'+safeText(name)+'</div><div class="v '+(v>0?'up':v<0?'down':'')+'">'+(v>0?'+':'')+v.toFixed(2)+u+'</div></div>').join('');
+ deskLines($('#peer-performance'),[{name:peerLabel(a),code:a,points:ra,color:'#235b91'},{name:peerLabel(b),code:b,points:rb,color:'#af6617'}],{label:a+'/'+b+' price returns'});
+ deskLines($('#peer-spread'),[{name:a+' − '+b,points:spread,color:'#28746c'}],{percent:false,label:a+'/'+b+' spread in percentage points'});
+}
+for(const id of ['peer-pair','peer-horizon','peer-from','peer-to'])$('#'+id).addEventListener('change',renderPeer);
+for(const id of ['peer-from','peer-to'])$('#'+id).max=PEERS.asof;
+$('#peer-to').value=PEERS.asof;
+$('#peer-min').addEventListener('change',peerRoster);
+$('#peer-groups').addEventListener('click',e=>{const b=e.target.closest('button[data-group]');if(b){peerGroup=+b.dataset.group;peerRoster();}});
+peerRoster();
+if(typeof ResizeObserver!=='undefined'){let width=0;new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w&&w!==width){width=w;renderPeer();}}).observe($('#peers'));}
 
 for(const id of ['ah-sec','ah-sub'])$('#'+id).addEventListener('change',()=>{$('#ah-compare-sector').value=$('#ah-sec').value;selectAHScope();});
 $('#ah-when').addEventListener('change',renderAHComparison);

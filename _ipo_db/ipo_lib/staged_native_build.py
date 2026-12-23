@@ -90,6 +90,24 @@ def join(core,monitors,dest):
 
 def transform(source,dest,root,module,function):
  import importlib
+ if module=='desk_release':
+  # Leave large unrelated price histories on disk throughout the formatting pass.
+  with zipfile.ZipFile(source) as z:
+   _,_,sheets=maps({p:z.read(p) for p in ['xl/workbook.xml','xl/_rels/workbook.xml.rels']})
+   skip=set()
+   for name in ['AH History','AH Reference','AH Compare','Peer Chart']:
+    if name not in sheets:continue
+    path=sheets[name]
+    raw=z.read(path)
+    if not any(token in raw for token in [b'Database',b'Screener',b'Lock-up']):skip.add(path)
+    del raw
+   parts={p:z.read(p) for p in z.namelist() if p not in skip}
+   getattr(importlib.import_module(module),function)(parts,sheets,Path(root))
+   with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as out:
+    for path in z.namelist():out.writestr(path,z.read(path) if path in skip else parts.pop(path))
+    for path,raw in parts.items():out.writestr(path,raw)
+  print('Applied',module,flush=True)
+  return
  if module=='full_market_workbook':
   # Read only the parts touched by the final market pass.
   with zipfile.ZipFile(source) as z:
@@ -133,5 +151,6 @@ def build(root,dest):
  for p in [core,mon]:p.unlink(missing_ok=True)
  run(f'from staged_native_build import transform;transform({str(dest)!r},{str(staged)!r},{str(root)!r},"sort_safe_monitors","apply")');staged.replace(dest)
  run(f'from staged_native_build import transform;transform({str(dest)!r},{str(staged)!r},{str(root)!r},"full_market_workbook","extend")');staged.replace(dest)
+ run(f'from ah_desk_review import update;update({str(dest)!r},{str(staged)!r},{str(root)!r})');staged.replace(dest)
  print('Wrote staged native desk workbook',dest,flush=True);return dest
 if __name__=='__main__':build(Path(__file__).resolve().parent.parent,Path(sys.argv[1]))

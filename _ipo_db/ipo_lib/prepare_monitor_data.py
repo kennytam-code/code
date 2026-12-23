@@ -23,7 +23,11 @@ for p in pp['pairs']:
  prices=[]
  for c in [p['code_a'],p['code_b']]:
   path=ROOT/'data/peer_price_cache'/f'{c}.json';saved=next((s for s in pp.get('stocks',[]) if s['code']==c),None);x=json.loads(path.read_text()) if path.exists() else {'src':'embedded split-adjusted closes','rows':[[dt,None,price,None,None,1] for dt,price in saved['history']]};rows={r[0]:float(r[2]) for r in x['rows'] if r[0]<=pp['asof'] and float(r[5])>0};adjusted='finance.yahoo.com' in x['src'] or x['src']=='embedded split-adjusted closes';total=price_factor(c,actions,pp['asof'])
-  clean={dt:close if adjusted else close*price_factor(c,actions,dt)/total for dt,close in rows.items()};prices.append(clean);stock_prices[c]=clean
+  clean={dt:close if adjusted else close*price_factor(c,actions,dt)/total for dt,close in rows.items()}
+  # A stale on-disk cache must not shorten a refreshed bundled series.
+  if saved and saved.get('history') and saved['history'][-1][0]>max(clean,default=''):
+   clean={dt:float(px) for dt,px in saved['history'] if dt<=pp['asof'] and px>0}
+  prices.append(clean);stock_prices[c]=clean
  dates=sorted(set(prices[0])&set(prices[1]));base=dates[0] if dates else None
  p['history']=[[dt,prices[0][dt],prices[1][dt],prices[0][dt]/prices[0][base]-1,prices[1][dt]/prices[1][base]-1,prices[0][dt]/prices[0][base]-prices[1][dt]/prices[1][base]] for dt in dates]
  p['start']=base;p['latest_date']=dates[-1] if dates else None

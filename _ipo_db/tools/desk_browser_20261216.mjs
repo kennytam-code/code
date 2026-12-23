@@ -15,6 +15,19 @@ try{
  }
  await page.locator('[data-tab="ah"]').first().click();
  assert.equal(await page.locator('#ah-tbl tr[data-code]').count(),210);
+ for(const [key,h] of [['002600','1688'],['2600','2600'],['002202','2208'],['2202','2202'],['000338','2338'],['0338','0338'],['2315','2315'],['9969','9969'],['9995','9995']]){
+   await page.fill('#ah-find',key);
+   assert.equal(await page.locator('#ah-tbl tr[data-code]').count(),1,key);
+   assert.equal(await page.locator('#ah-stock').inputValue(),h,key);
+   const data=await page.locator('#ah-history svg').evaluateAll(ns=>ns.map(n=>[n.dataset.first,n.dataset.last,n.querySelectorAll('path[d]').length]));
+   assert.equal(data.length,2);assert(data.every(r=>r[1]==='2026-12-16'&&r[2]>0),key);
+   if(['2315','9969','9995'].includes(key)) {
+      const disabled=await page.locator('#ah-detail-mode option[value="around"]').evaluate(opt=>opt.disabled);
+      console.log(key,disabled,data);assert.equal(disabled,true,key);
+      assert.equal(data[0][0],{'2315':'2025-12-10','9969':'2022-09-21','9995':'2022-03-31'}[key]);
+   }
+ }
+ console.log('PASS six ambiguous ticker selections and three later mainland listings');
  await page.fill('#ah-find','1812');
  assert.equal(await page.locator('#ah-tbl tr[data-code="1812"]').count(),1);
  await page.selectOption('#ah-stock','1812');await page.selectOption('#ah-detail-mode','performance');

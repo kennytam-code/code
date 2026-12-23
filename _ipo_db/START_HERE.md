@@ -4,9 +4,39 @@ Read this file, then `data/release_state.json`. The latest instruction wins over
 older dated entries in `MAINTENANCE.md`. This file is intended for the next AI or
 analyst, including a session with no conversation history.
 
+## 24 December 2026
+
+Latest completed close 23 December. Database and Screener have 542 priced
+IPOs. Rayson (6800) listed 18 December. The six dated offers are 3917, 9875,
+3671, 6155, 3257 and 6678. Treat their timetables as indicative until listing.
+Check data/desk_review_20261224.json and data/release_state.json before refreshing.
+Use 716 same-date last/previous quote pairs across 732 monitored securities.
+Keep stale prices out of both cached values and the hidden BS/BT inputs.
+Preserve both capitalisation events for 6656 in data/manual_splits.json.
+A/H retains 210 pairs with 22 Dec, 16 Dec and 23 Nov comparison dates.
+
+HTML Peer trades uses data/peer_desk.json and ipo_lib/peer_groups.py.
+Keep the seven groups separate from the Excel roster to limit live requests.
+Maintain profiles and cited sources together. Qualify both legs against the
+last 20 HKEX sessions, then compute price returns on common trading dates.
+HK$20m average daily turnover is the default. Do not give a prospective IPO a
+price. After first trade validate ticker identity and allow 20 traded observations
+before inclusion. The monitor refresh updates the group histories and turnover.
+Refresh the Hang Seng calendar first. A quote conflict should stop the release.
+A fresh checkout may lack ignored historical raw batches. Recover only missing
+inputs from the last verified standalone package in a separate working directory.
+Never overwrite edited project data with stale package contents.
+
+Run the existing staged build and checks below with 20261224 fixtures,
+including tools/desk_browser_20261224.mjs and tools/test_ah_desk_review.py.
+Keep the Python 512 MiB and Node 384 MiB limits. Run one stage at a time.
+Publish the verified desk files at the repository root and in _ipo_db/TO_NOMURA
+only with authorization for that release. Preserve the existing notebook,
+studies and other unrelated files.
+
 ## 16 December 2026
 
-Use this section and data/release_state.json for the current desk release.
+Historical release. The latest dated section above supersedes these counts.
 The Database contains 541 priced listings. The Live scope is separate at
 731 securities. CTG's 1821 introduction replaced ESR on the supplemental
 roster. Never convert a listing by introduction into a priced IPO.
@@ -50,6 +80,22 @@ Adjust dated fixture counts and cutoff dates for a new release. Current
 checks do not establish the behaviour of the Bloomberg add-in on a terminal.
 Publish checked files to both the GitHub root and _ipo_db/TO_NOMURA only
 with the user's authorization for that release. Preserve all other studies.
+
+### A/H follow-up review
+
+The latest local workbook and dashboard refine the 16 December snapshot.
+The previous GitHub release is 3d5b094. Check the manifest for the scope
+of later publications. Run tools/test_ah_desk_review.py after each rebuild.
+The last native stage is ipo_lib/ah_desk_review.py. It runs after the
+market-wide extension. Do not redistribute an earlier intermediate file.
+
+B4 and N28:N30 accept H codes or full six-digit A codes. Keep their text
+format. 002600, 002202 and 000338 would map to unrelated H codes if their
+leading zeros were lost. Check 2315, 9969 and 9995 for late A admission.
+Both CSI 300 and A returns start at the first common observation in the
+selected window. A new price mark requires a dated quote for that session.
+Never treat Pipeline column I, the top of a price range, as a final IPO
+price in the M60 calculator. For a new deal the analyst can enter Q60.
 
 ## 26 November: Live daily changes and sorting
 

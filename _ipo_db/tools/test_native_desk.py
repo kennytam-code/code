@@ -119,7 +119,11 @@ with zipfile.ZipFile(path) as z:
   if not re.fullmatch('A[0-9]+',addr) or int(addr[1:])<8 or not value(cell) or 'HK Equity' not in str(value(cell)):continue
   row=int(addr[1:]);code=str(int(value(cell).split()[0])).zfill(4);quote=snapshot['quotes'].get(code,{})
   if quote:
-   assert math.isclose(float(value(live['D'+str(row)])),quote['last'],abs_tol=1e-12)
+   if quote['quote_time'][:10]==snapshot['asof']:
+    assert math.isclose(float(value(live['D'+str(row)])),quote['last'],abs_tol=1e-12)
+   else:
+    assert value(live['D'+str(row)])=='Unavailable' and not value(md.get('BT'+str(row)))
+
    assert value(md['BU'+str(row)])==quote['quote_time']
    change=value(live['E'+str(row)])
    if quote['quote_time'][:10]==snapshot['asof'] and quote.get('previous_close'):assert math.isclose(float(change),quote['last']/quote['previous_close']-1,abs_tol=1e-12)
