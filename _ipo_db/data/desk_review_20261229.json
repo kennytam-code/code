@@ -1,0 +1,206 @@
+{
+  "review_date": "2026-12-29",
+  "snapshot": "2026-12-23",
+  "prior_source_review": "data/desk_review_20261227.json",
+  "scope": "A/H daily spread, historic FX, saved prices and formula verification. Pipeline status remains 24 December. No newer prices or listings are implied.",
+  "daily_pair_return": {
+    "column": "AH!M8:M217",
+    "method": "(H last / H previous close - 1) - (A last / A previous close - 1)",
+    "basis": "Daily H minus A local price returns on equal initial notionals. Excludes FX, financing, fees, dividends and stock loan costs. Each previous close follows its own market calendar.",
+    "source": "E4 Stored uses prior local sessions with documented share multipliers. Bloomberg uses LAST_PRICE and PX_CLOSE_1D. Reuse the IPO Live H close when available. A missing or invalid input leaves a dash.",
+    "tests": "All 210 rows checked against the 22 and 23 December close pairs. Recalculated formulas including +/-4%, flat and missing/zero prices and reordered tickers. The H input moved to N60."
+  },
+  "fx": {
+    "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "method": "HKD per EUR divided by CNY per EUR. Replaced the two inconsistent 15 and 16 December observations. The 16 December reference affects 210 seven-day changes and 36 group averages.",
+    "window": {
+      "2026-12-23": 1.1691931540342297,
+      "2026-12-22": 1.1681777604195727,
+      "2026-12-21": 1.1679808308489594,
+      "2026-12-18": 1.1687779589447718,
+      "2026-12-17": 1.1682865019911441,
+      "2026-12-16": 1.1672396754033099,
+      "2026-12-15": 1.1694670079003002,
+      "2026-12-14": 1.1704971792235224,
+      "2026-12-11": 1.1724724697028388,
+      "2026-12-10": 1.173692131387466,
+      "2026-12-09": 1.172783232576394,
+      "2026-12-08": 1.1734985700667302,
+      "2026-12-07": 1.1752620024025515,
+      "2026-12-04": 1.1743813238212881,
+      "2026-12-03": 1.1763392237911616,
+      "2026-12-02": 1.1765551959726717,
+      "2026-12-01": 1.1760190394959487,
+      "2026-11-30": 1.177365051330169,
+      "2026-11-27": 1.1764044327408385,
+      "2026-11-26": 1.1767401773010835,
+      "2026-11-25": 1.174111974136632,
+      "2026-11-24": 1.1766557628348138,
+      "2026-11-23": 1.1764899526781427
+    }
+  },
+  "checks": {
+    "external_bar_reconciliation": {
+      "pairs": 210,
+      "mainland": 4830,
+      "marks": 840,
+      "supplement_hk": 230
+    },
+    "hkex_source": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261223e.htm",
+    "supplement_source": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+    "scope": "Compared 23 sessions of saved A prices against Tencent daily bars and 23 FX observations against ECB. HKEX daily quotations were the primary H comparison. Checked Tencent bars for the 10 H tickers with gaps in the quotation extraction. This is a dated mark check, not an independent audit of all historical IPO terms.",
+    "supplement_codes": [
+      "0956",
+      "1171",
+      "1385",
+      "1618",
+      "1812",
+      "1816",
+      "2009",
+      "2493",
+      "3908",
+      "9927"
+    ],
+    "comparison_dates": [
+      "2026-12-23",
+      "2026-12-22",
+      "2026-12-16",
+      "2026-11-23"
+    ],
+    "offer": "Reconstructed 71 populated offer premiums from the stored pre-listing A reference, historical FX and offer price. 135 legacy pairs do not have verified IPO anchors. H listed first for 2315, 9969 and 9995. No priced offer for 6690.",
+    "visible_numbers_vs_prior_local_revision": {
+      "IPO Live": [
+        1463,
+        1463,
+        0,
+        {}
+      ],
+      "AH": [
+        1130,
+        1340,
+        463,
+        {
+          "M": 211,
+          "K": 246,
+          "Q": 1,
+          "O": 1,
+          "N": 2,
+          "P": 1,
+          "R": 1
+        }
+      ],
+      "Peer Trades": [
+        13,
+        13,
+        0,
+        {}
+      ],
+      "Screener": [
+        1,
+        1,
+        0,
+        {}
+      ],
+      "Database": [
+        21826,
+        21826,
+        0,
+        {}
+      ],
+      "Pipeline": [
+        80,
+        80,
+        0,
+        {}
+      ],
+      "CS League": [
+        10446,
+        10446,
+        0,
+        {}
+      ],
+      "SM League": [
+        1112,
+        1112,
+        0,
+        {}
+      ],
+      "Taxonomy": [
+        0,
+        0,
+        0,
+        {}
+      ],
+      "BBG Verify": [
+        714,
+        714,
+        0,
+        {}
+      ]
+    },
+    "changes": "All changes to visible numeric values are on AH. K reflects FX, M holds daily returns and N:R reflects repositioning of the selected company and checker.",
+    "spreadsheet_limit": "No live Bloomberg or final interactive desktop test. Share-class capitalisation field wiring checked offline only."
+  },
+  "validation": {
+    "date": "2026-12-29",
+    "checks_passed": [
+      "staged_native_build",
+      "release_cross_checks",
+      "presentation_package",
+      "native_desk",
+      "market_sort",
+      "artifact_mark_recalculation",
+      "artifact_visual_projections",
+      "ah_detail",
+      "browser_navigation",
+      "browser_peer_spreads_and_filters",
+      "bundle_parity",
+      "standalone_status",
+      "ah_desk_review",
+      "saved_error_scan",
+      "ambiguous_code_browser_cases",
+      "dependency_scan_with_reserved_output_ranges",
+      "peer_profile_sources_and_filters",
+      "daily_pair_formulas",
+      "ah_price_and_fx_window",
+      "visible_number_comparison"
+    ],
+    "formula_inventory": 164252,
+    "historical_numeric_parity": 20673,
+    "price_legs_matched": 420,
+    "premium_change_checks": 630,
+    "sort_checks": {
+      "bloomberg_terminal_tested": false,
+      "numeric_checks": 14926,
+      "live_rows": 732,
+      "sort_orders": 4,
+      "ah_pairs": 210
+    },
+    "detail_chart_renders": 17640,
+    "two_panel_controls": 630,
+    "standalone": {
+      "data_files": 281,
+      "modules": 119,
+      "standalone_builders": 2,
+      "compiles": true,
+      "parity": true
+    },
+    "delivery_hashes_verified": true,
+    "html_zip_parity": true,
+    "bloomberg_terminal_tested": false,
+    "desktop_excel_interactive_sort_tested": false,
+    "desktop_scope": "27 December diagnostic copy only. No live add-in. Final 29 December workbook checked offline with package, dependency, formula, source and display tests.",
+    "ah_selector_cases": 1712,
+    "common_benchmark_bases": 210,
+    "chart_comparison_premiums": 3635,
+    "group_averages": 36,
+    "visible_saved_errors": 0,
+    "broken_references": 0,
+    "hidden_na": "65 intentional cells on AH Compare for 13 dates on 3759. A and H capitalisation issue ex-dates diverged. Checked against data/ah_entitlement_reviews.json.",
+    "hkex_peer_close_comparisons": 1760,
+    "dependency_cycles": 0,
+    "modeled_bloomberg_output_blocks": 3153,
+    "long_h_short_a": 210,
+    "ipo_premiums_rebuilt": 71
+  }
+}

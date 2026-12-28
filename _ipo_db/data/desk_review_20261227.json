@@ -1,0 +1,108 @@
+{
+  "review_date": "2026-12-27",
+  "snapshot": "2026-12-23",
+  "prior_source_review": "data/desk_review_20261224.json",
+  "change_scope": "Performance, A/H layout, date alignment and HTML peer research. IPO rows, stored A/H prices and historical lock-up sample unchanged.",
+  "performance": {
+    "formula_cells_before": 178768,
+    "formula_cells_after": 163413,
+    "formula_occurrences_before": {
+      "INDEX": 666230,
+      "MATCH": 124129,
+      "TODAY": 57244,
+      "BDH": 2733,
+      "BQL": 2717
+    },
+    "formula_occurrences_after": {
+      "INDEX": 331071,
+      "MATCH": 105240,
+      "TODAY": 2242,
+      "BDH": 2730,
+      "BQL": 2717
+    },
+    "analysis": "Counts refer to formula text, not observed terminal requests or benchmarked timings. 542 rows x 2 verification BDS expressions now check BBG Verify B2 first. Three redundant history requests removed. A/H same-day historical references reuse the saved baselines. 1,890 legacy one-cell array matches changed to scalar LOOKUP. Valuation mode remains All.",
+    "offline_excel": "View-only Excel for Mac. An iteration-disabled diagnostic copy opened and Calculate Now returned Ready. No repair prompt or circular-reference warning appeared. No Bloomberg connection or editable interactive sort test.",
+    "dependency_scan": "tools/test_dependencies_20261227.py scans A1 references and sheet ranges plus named inputs. It maps reserved 8 by 8 BQL areas and two-column BDH history ranges to the owning formula. It cannot model add-in callbacks or the state of other open workbooks.",
+    "response_blocks": {
+      "valuation": 2717,
+      "ah_recent": 421,
+      "ah_compare": 9,
+      "main_history": 3,
+      "peer_history": 2,
+      "csi": 1
+    },
+    "limitations": "No circular path detected in saved formulas or modeled history and valuation output blocks. Original live warning could not be reproduced on this Mac. Add-in output, other workbooks and actual session settings remain untested."
+  },
+  "peers": {
+    "source_map": "data/peer_desk_sources.json",
+    "profile_file": "data/peer_desk.json",
+    "groups": 12,
+    "profiles": 32,
+    "price_series": 88,
+    "hkex_sessions": 20,
+    "matched_closes": 1760,
+    "thresholds": "0600 and 1686 below HK$20m. 6678 unlisted at snapshot.",
+    "method": "The 20-session close and trading value window comes from HKEX daily quotation sheets. Prior series use the stored peer histories or Tencent historical bars with documented capital adjustments. Use first shared close and paired dates. Cash distributions are excluded.",
+    "hkex_quotation": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261223e.htm",
+    "analysis": "Product groupings and operating drivers are analyst comparisons. Named end-customer exposures use separately labeled reporting. The groups do not imply identical products, disclosed order sizes or guaranteed customer relationships.",
+    "coverage": "Split GPU design, foundry processes, memory functions, board and system assembly, optics, components, data centres, cloud services and model developers. Driving and sportswear remain separate. Unlisted or illiquid names cannot enter the default calculations."
+  },
+  "validation": {
+    "date": "2026-12-27",
+    "checks_passed": [
+      "staged_native_build",
+      "release_cross_checks",
+      "presentation_package",
+      "native_desk",
+      "market_sort",
+      "artifact_mark_recalculation",
+      "artifact_visual_projections",
+      "ah_detail",
+      "browser_navigation",
+      "browser_peer_spreads_and_filters",
+      "bundle_parity",
+      "standalone_status",
+      "ah_desk_review",
+      "saved_error_scan",
+      "ambiguous_code_browser_cases",
+      "dependency_scan_with_reserved_output_ranges",
+      "native_excel_diagnostic_copy",
+      "peer_profile_sources_and_filters"
+    ],
+    "formula_inventory": 163413,
+    "historical_numeric_parity": 20673,
+    "price_legs_matched": 420,
+    "premium_change_checks": 630,
+    "sort_checks": {
+      "bloomberg_terminal_tested": false,
+      "numeric_checks": 14926,
+      "live_rows": 732,
+      "sort_orders": 4,
+      "ah_pairs": 210
+    },
+    "detail_chart_renders": 17640,
+    "two_panel_controls": 630,
+    "standalone": {
+      "data_files": 281,
+      "modules": 118,
+      "standalone_builders": 2,
+      "compiles": true,
+      "parity": true
+    },
+    "delivery_hashes_verified": true,
+    "html_zip_parity": true,
+    "bloomberg_terminal_tested": false,
+    "desktop_excel_interactive_sort_tested": false,
+    "desktop_scope": "View-only Excel for Mac. An iteration-disabled diagnostic copy opened and Calculate Now returned Ready. No repair prompt or circular-reference warning appeared. No Bloomberg connection or editable interactive sort test.",
+    "ah_selector_cases": 1712,
+    "common_benchmark_bases": 210,
+    "chart_comparison_premiums": 3635,
+    "group_averages": 36,
+    "visible_saved_errors": 0,
+    "broken_references": 0,
+    "hidden_na": "65 intentional cells on AH Compare for 13 dates on 3759. A and H capitalisation issue ex-dates diverged. Checked against data/ah_entitlement_reviews.json.",
+    "hkex_peer_close_comparisons": 1760,
+    "dependency_cycles": 0,
+    "modeled_bloomberg_output_blocks": 3153
+  }
+}

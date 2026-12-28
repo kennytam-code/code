@@ -152,5 +152,7 @@ def build(root,dest):
  run(f'from staged_native_build import transform;transform({str(dest)!r},{str(staged)!r},{str(root)!r},"sort_safe_monitors","apply")');staged.replace(dest)
  run(f'from staged_native_build import transform;transform({str(dest)!r},{str(staged)!r},{str(root)!r},"full_market_workbook","extend")');staged.replace(dest)
  run(f'from ah_desk_review import update;update({str(dest)!r},{str(staged)!r},{str(root)!r})');staged.replace(dest)
+ run(f'from desk_performance import update;update({str(dest)!r},{str(staged)!r},{str(root)!r})');staged.replace(dest)
+ run(f'from ah_pair_day import update;update({str(dest)!r},{str(staged)!r},{str(root)!r})');staged.replace(dest)
  print('Wrote staged native desk workbook',dest,flush=True);return dest
 if __name__=='__main__':build(Path(__file__).resolve().parent.parent,Path(sys.argv[1]))

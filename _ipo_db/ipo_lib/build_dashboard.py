@@ -587,20 +587,32 @@ table.labtbl thead th .dot { vertical-align: 1px; }
 #peers .peer-head h2 { margin:0; color:var(--text-primary); font-size:19px; }
 #peers .peer-head label { margin-left:auto; }
 #peers .peer-head select { margin-left:5px; }
-#peer-groups { gap:4px; border-bottom:1px solid var(--line); }
-#peer-groups b { color:var(--text-muted); font-size:11px; letter-spacing:.05em; text-transform:uppercase; margin-right:6px; }
-#peer-groups button { padding:9px 11px; font:inherit; font-size:13px; font-weight:550; color:var(--text-secondary); background:transparent; border:0; border-bottom:3px solid transparent; border-radius:0; cursor:pointer; }
+#peer-groups { display:grid; grid-template-columns:.92fr 1.45fr .99fr 1.06fr; align-items:stretch; border-block:1px solid var(--line); gap:0; }
+#peer-groups>div { padding:10px 6px 7px 10px; border-left:1px solid var(--line); }
+#peer-groups>div:first-child { padding-left:0; border-left:none; }
+#peer-groups b { display:block; color:var(--text-muted); font-size:10.5px; letter-spacing:.075em; text-transform:uppercase; margin:0 0 5px 6px; }
+#peer-groups button,#peer-excluded button { display:inline-block; padding:5px 5px; font:inherit; font-size:12.5px; font-weight:550; color:var(--text-secondary); background:transparent; border:0; border-bottom:2px solid transparent; border-radius:0; cursor:pointer; }
 #peer-groups button:hover { background:var(--surface-2); }
 #peer-groups button[aria-pressed="true"] { color:var(--text-primary); border-bottom-color:#d71920; background:var(--surface-2); }
-#peer-groups i { color:var(--text-muted); font-size:12px; font-style:normal; }
-#peer-groups i.split { border-left:1px solid var(--line); height:19px; margin:0 7px; }
 #peer-context { font-size:13px; color:var(--text-secondary); margin:14px 0 10px; line-height:1.5; }
-#peer-table td,#peer-table th { padding:9px 12px; font-size:12px; line-height:1.42; }
-#peer-table th.num,#peer-table td.num { text-align:right; }
-#peer-table .up { color:var(--pos); }
-#peer-table .down { color:var(--neg); }
-#peer-table table { width:100%; min-width:860px; }
-#peer-table td.peer-detail { white-space:normal; width:44%; max-width:none; }
+#peer-table td,#peer-table th { padding:9px 12px; font-size:12.5px; line-height:1.45; }
+#peer-table table { width:100%; min-width:820px; }
+#peer-table td.peer-detail { white-space:normal; width:40%; max-width:none; }
+#peer-table td.peer-watch { white-space:normal; width:21%; color:var(--text-secondary); }
+#peer-table td:nth-child(3) { width:17%; white-space:normal; }
+#peer-table a,#peer-guide a { color:inherit; text-decoration:none; }
+#peer-table a span,#peer-guide a span { color:var(--text-muted); font-size:10px; }
+#peer-table a:hover,#peer-guide a:hover,#peer-excluded button { text-decoration:underline; }
+#peer-table .peer-source,#peer-guide a { display:inline-block; font-size:11px; color:var(--text-muted); }
+#peer-table .peer-source { margin-left:6px; }
+#peer-guide summary { width:fit-content; cursor:pointer; font-weight:600; font-size:12px; padding:9px 0; color:var(--text-secondary); }
+#peer-guide-body { display:grid; gap:12px 20px; grid-template-columns:repeat(4,1fr); margin:2px 0 15px; }
+#peer-guide article { padding:12px 8px 4px 0; border-top:2px solid var(--line); font-size:13px; }
+#peer-guide em { font-size:11px; font-style:normal; font-weight:600; color:var(--text-muted); margin-right:8px; }
+#peer-guide p { font-size:12px; line-height:1.48; margin:6px 0; color:var(--text-secondary); }
+#peer-guide:not([open])+#peer-context { margin-top:2px; }
+@media(max-width:930px){#peer-groups,#peer-guide-body { grid-template-columns:repeat(2,minmax(0,1fr)); } #peer-groups>div:nth-child(3){padding-left:0;border:0;} }
+@media(max-width:550px){#peer-guide-body { grid-template-columns:1fr; } #peer-groups>div{padding:8px 4px;} #peer-groups button{font-size:12px;} }
 #peer-table td:first-child { font-variant-numeric:tabular-nums; color:var(--text-muted); border-left:3px solid transparent; }
 #peer-table tr.leg-a td:first-child { border-left-color:#235b91; }
 #peer-table tr.leg-b td:first-child { border-left-color:#af6617; }
@@ -617,7 +629,7 @@ table.labtbl thead th .dot { vertical-align: 1px; }
 #peers .peer-custom[hidden] { display: none; }
 #peer-pair { max-width: 760px; }
 #peer-table .peer-active { background: var(--surface-2); }
-#peer-table td:nth-child(4) { white-space:normal; max-width:360px; }
+
 .monitor-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:12px 0 18px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
 .monitor-metrics .tile { border:0; border-radius:0; box-shadow:none; padding:12px 18px 12px 0; background:transparent; }
 .monitor-metrics .v { font-size:23px; font-weight:600; margin:3px 0; }
@@ -684,7 +696,7 @@ const SVGNS = "http://www.w3.org/2000/svg";
 const fmt = {
   m: v => v == null ? "—" : (v >= 1000 ? (v / 1000).toFixed(1) + "bn" : Math.round(v) + "m"),
   hkd: v => v == null ? "—" : "HK$" + fmt.m(v),
-  pct: v => (v == null || !Number.isFinite(+v)) ? "—" : (v > 0 ? "+" : "") + (+v).toFixed(1) + "%",
+  pct: v => (v == null || !Number.isFinite(+v)) ? "—" : (v > 0 ? "+" : "") + (v && Math.abs(v)<0.05 ? Number((+v).toPrecision(2)).toString() : (+v).toFixed(1)) + "%",
   x: v => v == null ? "—" : (+v).toFixed(1) + "x",
   px: v => v == null ? "—" : "HK$" + (+v).toFixed(2),
   n: v => v == null ? "—" : (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString()
@@ -1044,13 +1056,20 @@ function median(arr) { if (!arr.length) return null; const s = [...arr].sort((a,
   return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; }
 
 // KPI tiles
+function isPulled(p) { return p.withdrawn === true || p.postponed === true || /^\s*(WITHDRAWN|POSTPONED)/i.test(p.status || ""); }
+function activeDeal(p) { return !isPulled(p) && !p.watchlist; }
+function offerPrice(p) {
+  if (!p.range_hi) return "—";
+  if (!p.range_lo) return `≤ HK$${p.range_hi}`;
+  return Number(p.range_lo)===Number(p.range_hi) ? `HK$${p.range_hi}` : `HK$${p.range_lo}–${p.range_hi}`;
+}
 const totalRaised = sum(deals, d => d.deal_size_hkdm);
 $("#tiles").innerHTML = [
   [deals.length, "Main Board IPOs 2021–26"],
-  ["HK$" + (totalRaised / 1000).toFixed(0) + "bn", "gross proceeds (captured)"],
+  ["HK$" + Math.round(totalRaised / 1000).toLocaleString("en-US") + "bn", "Gross proceeds"],
   [fmt.pct(median(deals.map(d => d.first_day_return_pct).filter(v => v != null))), "median day-1 vs offer"],
   [deals.filter(d => d.a_share_code).length, "A+H dual-listed deals"],
-  [DATA.pipe.length, "active pipeline deals"],
+  [DATA.pipe.filter(activeDeal).length, "Active pipeline"],
 ].map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
 
 // 1) issuance
@@ -1083,7 +1102,7 @@ stackedBar($("#chart-inrange"), years, buckets.map(b => b[0]), bmat,
   { fmtVal: v => v + " deals", fmtAxis: v => v });
 const atCap = deals.filter(d => d.priced_at_cap);
 $("#pricing-stat").textContent = atCap.length
-  ? `Where the indicative cap is disclosed (${atCap.length} deals), ${atCap.filter(d => d.priced_at_cap === "Y").length} priced AT the cap.`
+  ? ` · At cap ${atCap.filter(d => d.priced_at_cap === "Y").length}/${atCap.length}`
   : "";
 
 // 4) A/H — filterable by sector/subsector, chart + full table
@@ -1416,8 +1435,6 @@ function groupBy(arr, f) { const o = {}; arr.forEach(x => { const k = f(x); (o[k
 // "WITHDRAWN - offering pulled 2026-07-08" CONTAINS the word "offering", so a
 // bare /OFFERING/i test badged EKH, pulled in July, as OFFERING NOW and ranked
 // it first. Withdrawn is checked first, everywhere.
-const isPulled = p => p.withdrawn === true || p.postponed === true ||
-                      /^\s*(WITHDRAWN|POSTPONED)/i.test(p.status || "");
 const isOffering = p => !isPulled(p) && /OFFERING|^Offer closed|^Closes /i.test(p.status || "");
 const pipeOrder = [...DATA.pipe].sort((a, b) => {
   const rank = p => isPulled(p) ? 9
@@ -1429,7 +1446,7 @@ const pipeOrder = [...DATA.pipe].sort((a, b) => {
 const pipelineStage = p => isPulled(p) ? "Withdrawn / postponed" : /^INTRODUCTION/i.test(p.status || "") ? "Introduction" : /^Offer closed/i.test(p.status || "") ? "Awaiting listing" : isOffering(p) ? "Offering" : /PHIP/i.test(p.status || "") ? "Hearing cleared" : p.watchlist ? "Watchlist" : "Filed / reported";
 function drawPipeline() {
 const q = $("#pipe-q").value.trim().toLowerCase(), stage = $("#pipe-stage").value;
-const shown = pipeOrder.filter(p => (stage === "Active" ? !isPulled(p) && !p.watchlist : !stage || pipelineStage(p) === stage) && (!q || [p.name, p.name_cn, p.sector, p.subsector].some(v => String(v || "").toLowerCase().includes(q)) || normalCode(p.expected_code || p.code) === normalCode(q) && normalCode(q)));
+const shown = pipeOrder.filter(p => (stage === "Active" ? activeDeal(p) : !stage || pipelineStage(p) === stage) && (!q || [p.name, p.name_cn, p.sector, p.subsector].some(v => String(v || "").toLowerCase().includes(q)) || normalCode(p.expected_code || p.code) === normalCode(q) && normalCode(q)));
 $("#pipe-count").textContent = `${shown.length} deals · status checked ${DATA.pipeline_asof}`;
 $("#cards").innerHTML = shown.map(p => {
   const comps = topComps({ name: p.name, sector: p.sector, subsector: p.subsector,
@@ -1437,7 +1454,7 @@ $("#cards").innerHTML = shown.map(p => {
     ref_date: DATA.as_of, peer_codes: p.peer_codes }, 3);
   const offering = isOffering(p);
   const rows = [];
-  if (p.range_lo && p.range_hi) rows.push(["Price range", `HK$${p.range_lo}–${p.range_hi}`]);
+  if (p.range_lo && p.range_hi) rows.push([Number(p.range_lo)===Number(p.range_hi)?"Offer price":"Price range", offerPrice(p)]);
   else if (p.range_hi) rows.push(["Maximum price", `HK$${p.range_hi}`]);
   if (p.pe_expected_lo) rows.push(["Expected P/E (trailing FY)", `${p.pe_expected_lo}–${p.pe_expected_hi}x`]);
   // a blank multiple is an ANSWER on a loss-maker, not missing data
@@ -1472,7 +1489,7 @@ $("#cards").innerHTML = shown.map(p => {
   const size = p.expected_size_lo_usdm
     ? "US$" + p.expected_size_lo_usdm + "–" + p.expected_size_hi_usdm + "m"
     : (p.expected_size_hkdm ? fmt.hkd(p.expected_size_hkdm) : null);
-  const price = p.range_lo && p.range_hi ? `HK$${p.range_lo}–${p.range_hi}` : p.range_hi ? `≤ HK$${p.range_hi}` : "—";
+  const price = offerPrice(p);
   return `<details class="card pipeline-row"><summary>
     <span class="pipe-name">${safeText(p.name)}${p.expected_code ? ` (${safeText(p.expected_code)})` : ""}<small>${safeText(p.name_cn || "")} ▾</small></span>
     <span>${pipelineStage(p)}</span><span>${safeText(p.expected_timing || "Not announced")}</span>
@@ -1493,19 +1510,12 @@ drawPipeline();
 
 // IPO calendar strip — the dates that matter this fortnight
 (function calendar() {
-  const ev = [];
-  DATA.pipe.forEach(p => {
-    if (p.offer_period) ev.push([p.offer_period.slice(-10), "offer closes", p.name]);
-    if (isOffering(p) && p.expected_timing &&
-        /^\d{4}-\d{2}-\d{2}$/.test(p.expected_timing))
-      ev.push([p.expected_timing, "lists", p.name]);
-  });
-  ev.sort();
-  const upc = ev.filter(([d]) => d >= DATA.as_of).slice(0, 8);
-  $("#calendar").innerHTML = upc.length
-    ? upc.map(([d, what, who]) =>
-        `<span class="calchip"><b>${d.slice(5)}</b> ${who.split(" ")[0]} ${what}</span>`).join("")
-    : "";
+  const next=DATA.pipe.filter(p=>activeDeal(p) && /^\d{4}-\d\d-\d\d$/.test(p.expected_timing||'') && p.expected_timing>=(DATA.pipeline_asof||DATA.as_of)).sort((a,b)=>a.expected_timing.localeCompare(b.expected_timing));
+  const dates=[...new Set(next.map(p=>p.expected_timing))];
+  $("#calendar").innerHTML=dates.length ? '<strong>Expected listings</strong>'+dates.map(d=>{
+    const label=new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+    return '<span><b>'+label+'</b>'+next.filter(p=>p.expected_timing===d).map(p=>'<button type="button" data-pipeline-pick="'+safeText(p.name)+'" title="'+safeText(p.name)+'">'+safeText(p.expected_code||p.name)+'</button>').join('')+'</span>';
+  }).join(''):'';
 })();
 
 // 7) deal picker
@@ -1547,7 +1557,7 @@ function findDeal(q) {
 const sel = $("#picker");
 const opts = [...deals].sort((a,b)=>Number(a.code)-Number(b.code))
   .map(d=>({v:'D:'+d.code,t:d.code+' · '+d.name}))
-  .concat(DATA.pipe.map(p=>({v:'P:'+p.name,t:'▶ '+p.name+' (pipeline)'})));
+  .concat(DATA.pipe.map(p=>({v:'P:'+p.name,t:(p.expected_code || 'Pipeline')+' · '+p.name})));
 sel.innerHTML = opts.map(o => `<option value="${o.v}">${o.t}</option>`).join("");
 sel.value = "D:" + [...deals].sort((a,b)=>b.ipo_date.localeCompare(a.ipo_date))[0].code;
 sel.addEventListener("change", () => { $("#finder-status").textContent="";renderPick(); labReset(); });
@@ -1556,6 +1566,9 @@ $("#deal-list").innerHTML = deals.map(d =>
   `<option value="${d.code}" label="${safeText(d.name)}">`).join("");
 const finder = $("#finder");
 const jumpTo = () => {
+  const input=finder.value.trim();
+  const piped=input&&DATA.pipe.find(p=>activeDeal(p) && ((normalCode(input)&&normalCode(input)===normalCode(p.expected_code)) || [p.name,p.name_cn].some(n=>n&&String(n).toLowerCase()===input.toLowerCase())));
+  if(piped){finder.value="";sel.value="P:"+piped.name;$("#finder-status").textContent="";renderPick();labReset();return;}
   const hit = findDeal(finder.value);
   if (!hit) {$("#finder-status").textContent=finder.value.trim()?"Code or company not found":"";return;}
   $("#finder-status").textContent="";
@@ -1606,6 +1619,8 @@ function csTargetKeys(meta) {
 }
 function applyOv(t) {
   const o = overrides();
+  const overrideCount=[o.name,o.sub,o.size,o.pe,o.prof,o.ah].filter(Boolean).length;
+  $("#edit-target summary").textContent=overrideCount ? "Deal assumptions · "+overrideCount+" active" : "Deal assumptions";
   t.cs_keys = csTargetKeys(t.meta);
   t.cs_first = $("#cs-first").checked;
   if (o.name) t.name = o.name;
@@ -1641,9 +1656,9 @@ function renderBrief(t, comps) {
   const med = f => median(peers.map(f).filter(v => v != null));
   const n_of = f => peers.map(f).filter(v => v != null).length;
   const tiles = [];
-  if (m.status && !/^\s*(WITHDRAWN|POSTPONED)/i.test(m.status) && /OFFERING|^Closes /i.test(m.status)) {
-    tiles.push([m.status, "status", "hot"]);
-    if (m.range_lo && m.range_hi) tiles.push([`HK$${m.range_lo}–${m.range_hi}`, "price range"]);
+  if (m.status && isOffering(m)) {
+    tiles.push([pipelineStage(m), "Stage", "hot"]);
+    if (m.range_lo && m.range_hi) tiles.push([offerPrice(m), "Offer price"]);
     else if (m.range_hi) tiles.push([`≤ HK$${m.range_hi}`, "maximum offer price"]);
     if (m.pe_expected_lo) tiles.push([`${m.pe_expected_lo}–${m.pe_expected_hi}x`, "expected P/E at range"]);
     if (m.pe_at_h_cap) tiles.push([`≈${m.pe_at_h_cap}x`, "implied P/E at the H cap (A-anchored)"]);
@@ -1659,49 +1674,48 @@ function renderBrief(t, comps) {
     if (m.cornerstone_pct) tiles.push([m.cornerstone_pct.toFixed(1) + "%", "cornerstone locked"]);
     if (m.expected_timing) tiles.push([m.expected_timing, "expected listing"]);
   } else if (m.first_day_return_pct != null) {
-    tiles.push([fmt.pct(m.first_day_return_pct), "its own day-1"]);
-    if (m.ret_1m_pct != null) tiles.push([fmt.pct(m.ret_1m_pct), "its own 1-month"]);
+    tiles.push([fmt.pct(m.first_day_return_pct), "Day 1 vs offer"]);
+    if (m.ret_1m_pct != null) tiles.push([fmt.pct(m.ret_1m_pct), "1M vs offer"]);
   }
   // the four medians a position is actually sized off: the pop you get on
   // day 1, then what the AFTERMARKET did at 1w / 1m / 3m once the pop is out
   tiles.push([med(d => d.first_day_return_pct) == null ? "—" : fmt.pct(med(d => d.first_day_return_pct)),
-              `peer median DAY-1 POP (n=${n_of(d => d.first_day_return_pct)})`, "primary"]);
-  [["aftermkt_1w_pct", "1-WEEK ex-pop"], ["aftermkt_1m_pct", "1-MONTH ex-pop"],
-   ["aftermkt_3m_pct", "3-MONTH ex-pop"]].forEach(([f2, lab]) => {
+              `Median day 1 (n=${n_of(d => d.first_day_return_pct)})`, "primary"]);
+  [["aftermkt_1w_pct", "Median 1W ex-D1"], ["aftermkt_1m_pct", "Median 1M ex-D1"],
+   ["aftermkt_3m_pct", "Median 3M ex-D1"]].forEach(([f2, lab]) => {
     const m2 = med(d => d[f2]);
     tiles.push([m2 == null ? "—" : fmt.pct(m2),
-                `peer median ${lab} (n=${n_of(d => d[f2])})`,
+                `${lab} (n=${n_of(d => d[f2])})`,
                 m2 == null ? "" : m2 >= 0 ? "good" : "bad"]);
   });
   // base rate + downside — the odds and the loss case
   const d1s = peers.map(d => d.first_day_return_pct).filter(v => v != null);
   if (d1s.length) {
     const up = d1s.filter(v => v > 0).length;
-    tiles.push([`${up} of ${d1s.length}`, "peers closed ABOVE offer on day 1",
+    tiles.push([`${up} of ${d1s.length}`, "Above offer on day 1",
                 up * 2 >= d1s.length ? "good" : "bad"]);
-    tiles.push([fmt.pct(Math.min(...d1s)), "worst peer day-1 (downside case)", "bad"]);
+    tiles.push([fmt.pct(Math.min(...d1s)), "Lowest day 1", Math.min(...d1s)<0 ? "bad" : "good"]);
   }
   const medPrem = med(d => d.a_premium_ipo_pct);
   if (medPrem != null)
-    tiles.push([fmt.pct(medPrem), `peer median A prem at IPO (n=${n_of(d => d.a_premium_ipo_pct)})`]);
+    tiles.push([fmt.pct(medPrem), `Median A/H at IPO (n=${n_of(d => d.a_premium_ipo_pct)})`]);
   // A+H applicant: implied H pricing zone off the LIVE A line.
   // A-premium convention: peers struck at A-prem p means H = A_HKD / (1 + p).
   let implied = "";
   if (m.a_price_now && m.fx_now && medPrem != null) {
     const zone = m.a_price_now * m.fx_now / (1 + medPrem / 100);
-    implied = `<p class="sub"><b>Implied H price at the peer-median A-premium:</b>
+    implied = `<p class="sub"><b>H price at median peer premium</b>
       A ¥${m.a_price_now} × ${m.fx_now} FX ÷ (1 ${medPrem < 0 ? "−" : "+"} ${Math.abs(medPrem).toFixed(0)}%)
       = <b>HK$${zone.toFixed(2)}</b>` +
-      (m.range_hi ? ` vs the filed ${m.range_lo ? "range HK$" + m.range_lo + "–" + m.range_hi : "cap HK$" + m.range_hi}` : "") +
-      ` <span class="m">(peer premia vary widely — a zone, not a target)</span></p>`;
+      (m.range_hi ? ` · Filed offer ${offerPrice(m)}` : "") + `</p>`;
   }
   const pre = (DATA.ahpaths[m.code] || {}).a_pre_runup_pct;
-  const preTile = pre != null ? `<div class="tile"><div class="v">${fmt.pct(pre)}</div><div class="l">its A-share, month BEFORE H-IPO</div></div>` : "";
+  const preTile = pre != null ? `<div class="tile"><div class="v">${fmt.pct(pre)}</div><div class="l">A return, pre-IPO month</div></div>` : "";
   const docLink = m.doc_link
     ? ` <a class="brieflink" href="${m.doc_link}" rel="noopener">prospectus ↗</a>` : "";
-  host.innerHTML = `<div class="brief"><h3>Deal brief — ${t.name || "target"}${docLink}</h3>
+  host.innerHTML = `<div class="brief"><h3>${safeText(m.code||m.expected_code||"")} ${safeText(t.name || "IPO")}${docLink}<small>${peers.length} peers</small></h3>
     <div class="tiles">` + tiles.map(([v, l, cls]) =>
-      `<div class="tile ${cls || ""}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("") +
+      `<div class="tile ${cls || ""}"${l.includes("ex-D1")?' title="Peer median return from the day 1 close"':""}><div class="v">${safeText(String(v))}</div><div class="l">${safeText(l)}</div></div>`).join("") +
     preTile + `</div>${implied}
     </div>`;
 }
@@ -1713,20 +1727,20 @@ function renderPick() {
   const pctile = t.size && sized.length ? Math.round(100 * sized.filter(d => d.deal_size_hkdm < t.size).length / sized.length) : null;
   const bkt = t.size == null ? "n/a" : DATA.cfg.size_buckets_hkdm.find(b => t.size >= b.min).label;
   $("#pick-summary").innerHTML =
-    `<div class="tiles"><div class="tile"><div class="v">${bkt}</div><div class="l">size bucket ${t.size ? "(" + fmt.hkd(t.size) + ")" : ""}</div></div>
-     <div class="tile"><div class="v">${pctile == null ? "—" : "P" + pctile}</div><div class="l">size percentile vs 2021–26</div></div>
-     <div class="tile"><div class="v">${t.subsector || "—"}</div><div class="l">subsector (gates the comps)</div></div></div>`;
+    `<div class="tiles"><div class="tile"><div class="v">${bkt}</div><div class="l">Deal size ${t.size ? "(" + fmt.hkd(t.size) + ")" : ""}</div></div>
+     <div class="tile"><div class="v">${pctile == null ? "—" : "P" + pctile}</div><div class="l">Size percentile</div></div>
+     <div class="tile"><div class="v">${safeText(t.subsector || "—")}</div><div class="l">Subsector</div></div></div>`;
   const pe5 = median(comps.map(c => c.d.pe_ipo).filter(v => v > 0));
   const ps5 = median(comps.map(c => c.d.ps_ipo).filter(v => v > 0));
   const sgn = (v, key) => `<td class="num ${key ? "keycol " : ""}${v > 0 ? "up" : v < 0 ? "down" : ""}">${fmt.pct(v)}</td>`;
   const anyCS = comps.some(c => c.d._cs_overlap > 0);
   $("#pick-table").innerHTML = `<table class="tbl comp-table"><thead><tr>
-    <th>#</th><th>Comp</th><th>Subsector</th><th>IPO</th><th class="num">Size</th>
-    <th class="num">P/E</th><th class="num">P/S</th><th class="num keycol">Day-1</th><th class="num keycol">1-month</th><th class="num">3-month</th><th class="num">A prem@IPO</th>${anyCS ? '<th class="num">Shared CS</th>' : ""}<th>Match</th></tr></thead><tbody>` +
+    <th>#</th><th>Peer</th><th>Subsector</th><th>IPO</th><th class="num">Size</th>
+    <th class="num">P/E</th><th class="num">P/S</th><th class="num keycol">Day-1</th><th class="num keycol">1-month</th><th class="num">3-month</th><th class="num">A/H at IPO</th>${anyCS ? '<th class="num">Shared CS</th>' : ""}<th>Match</th></tr></thead><tbody>` +
     comps.map((c, i) => {
       const hit = t.subsector && c.d.subsector === t.subsector;
       return `<tr><td>${i + 1}</td><td>${c.d.name} (${c.d.code})${
-        c.forced ? ' <span class="more" title="force-included by you — remove with the ✕ chip above">pinned</span>' : ""}</td><td>${c.d.subsector || "—"}</td>
+        c.forced ? ' <span class="more" title="Pinned peer">pinned</span>' : ""}</td><td>${c.d.subsector || "—"}</td>
       <td>${c.d.ipo_date}</td><td class="num">${fmt.hkd(c.d.deal_size_hkdm)}</td>
       <td class="num">${fmt.x(c.d.pe_ipo)}</td><td class="num">${fmt.x(c.d.ps_ipo)}</td>
       ${sgn(c.d.first_day_return_pct, 1)}${sgn(c.d.ret_1m_pct, 1)}${sgn(c.d.ret_3m_pct)}
@@ -1737,7 +1751,7 @@ function renderPick() {
       <td class="${hit ? "hit" : "fallback"}">${hit ? "subsector" : "sector"}</td></tr>`;
     }).join("") +
     `</tbody></table>
-    <p class="note">top-5 median: P/E ${pe5 ? pe5.toFixed(1) + "x" : "n/m"} · P/S ${ps5 ? ps5.toFixed(1) + "x" : "n/a"}</p>`;
+    <p class="note">Top five · Median P/E ${pe5 ? pe5.toFixed(1) + "x" : "n/m"} · P/S ${ps5 ? ps5.toFixed(1) + "x" : "n/a"}</p>`;
 }
 renderPick();
 
@@ -1885,10 +1899,10 @@ function renderLab() {
   $("#lab-pick").innerHTML = cands.concat(extra).map(d => {
     const pc = paintOf(d) === "r" ? RED : paintOf(d) === "b" ? BLUE : "var(--mid)";
     return `<span class="labchk"><input type="checkbox" data-code="${d.code}" ${labSel.has(d.code) ? "checked" : ""}>
-      <span class="paint" data-code="${d.code}" style="background:${pc}" title="click to repaint red/blue/grey"></span>
+      <span class="paint" data-code="${d.code}" style="background:${pc}" title="Switch group"></span>
       ${d.name} <span class="m">(${d.code})</span></span>`;
   }).join("") +
-    `<span class="labchk">add: <input id="lab-add" placeholder="name or code" size="13"></span>`;
+    `<span class="labchk">Add <input id="lab-add" placeholder="Code or name" size="18"></span>`;
   $("#lab-pick").querySelectorAll("input[type=checkbox]").forEach(cb =>
     cb.addEventListener("change", () => {
       cb.checked ? labSel.add(cb.dataset.code) : (labSel.delete(cb.dataset.code), delete labPaint[cb.dataset.code]);
@@ -1909,13 +1923,12 @@ function renderLab() {
   add.addEventListener("keydown", e => { if (e.key === "Enter") addFromBox(); });
   add.addEventListener("change", addFromBox);
   const chosen = labChosen();
-  if (!chosen.length) { $("#lab-matrix").innerHTML = "<p class='note'>tick at least one comp</p>"; return; }
+  if (!chosen.length) { $("#lab-matrix").innerHTML = "<p class='note'>No peers selected</p>"; return; }
   const reds = chosen.filter(d => paintOf(d) === "r"), blues = chosen.filter(d => paintOf(d) === "b");
   $("#lab-paintnote").innerHTML =
     `<span class="dot" style="background:${RED}"></span> ${reds.length} red · ` +
     `<span class="dot" style="background:${BLUE}"></span> ${blues.length} blue · ` +
-    `${chosen.length - reds.length - blues.length} unpainted — click a comp's dot to repaint; ` +
-    `the selector below repaints all from an outcome.`;
+    `${chosen.length - reds.length - blues.length} ungrouped`;
 
   // 2. matrix — candidate first, per-row hi/lo edges, painted headers
   const cols = [{ name: (t.name || "target") + " (target)", d: t.meta || {}, paint: null }]
@@ -1960,8 +1973,7 @@ const GOLD = "#eda100";
 function renderStrips(chosen, reds, blues) {
   const tmeta = (target().meta) || {};
   if (!reds.length || !blues.length) {
-    $("#lab-strips").innerHTML = "<p class='note'>Paint at least one comp red and one blue " +
-      "(click the dots above, or pick an outcome) and every factor lights up here.</p>";
+    $("#lab-strips").innerHTML = "<p class='note'>Select at least one peer in each group.</p>";
     return;
   }
   const rows = DRIVERS.map(([name, f, disp, islog]) => {
@@ -2022,7 +2034,7 @@ function renderStrips(chosen, reds, blues) {
   const top = rows.slice(0, 6), rest = rows.slice(6);
   $("#lab-strips").innerHTML =
     `<div class="striplegend"><span><i class="sw" style="background:${GOLD};
-       clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)"></i>your candidate</span>
+       clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)"></i>Selected IPO</span>
      <span><i class="sw" style="background:${RED}"></i>red group median &amp; deals</span>
      <span><i class="sw" style="background:${BLUE}"></i>blue group median &amp; deals</span>
      <span><i class="sw" style="background:var(--surface-2);border:1px solid var(--line)"></i>
@@ -2151,7 +2163,7 @@ function renderHist(chosen) {
     hover(dmd, () => `<b>${target().name} (target)</b>${dr[0]}: ${dr[2](tmv)}`);
   }
   const xl = el("text", { x: (M.l + W - M.r) / 2, y: H - 6, "text-anchor": "middle", class: "axlabel" }, svg);
-  xl.textContent = `${dr[0]}${dr[3] ? " (log)" : ""} — all ${uni.length} deals (bars) vs your comps (dots)`;
+  xl.textContent = `${dr[0]}${dr[3] ? " (log)" : ""} — all ${uni.length} deals (bars) vs selected peers (dots)`;
 }
 
 // 6. the reference notebook's A/H charts, from the embedded daily paths -------
@@ -2710,9 +2722,7 @@ function renderPaths(chosen) {
     </svg><div class="l">${d.name.slice(0, 16)} <span class="m">${fmt.pct(last)}</span>` +
       (lastO != null ? ` <span class="m">· open ${fmt.pct(lastO)}</span>` : "") +
       `</div></div>`;
-  }).join("") + `<p class="note sparkcap"><b>Solid</b> = bought the OFFER · ` +
-    `<b>dashed grey</b> = bought the day-1 OPEN (missed the allotment). ` +
-    `Steps: offer/open → day-1 → 1w → 1m → 3m; grey rule = your entry.</p>`;
+  }).join("") + `<p class="note sparkcap">Solid from offer · Dashed from opening price · D1, 1W, 1M, 3M</p>`;
 }
 
 function fillSel(sel, list, def) {
@@ -2936,9 +2946,7 @@ function drawTable() {
       (d.cornerstone_investors || []).length > 1
         ? `<span class="more" title="show the full list">+${(d.cornerstone_investors || []).length - 1} all ▾</span>` : ""}</td></tr>`).join("");
   drawTableBind();
-  $("#tbl-count").textContent = (q ? `${rows.length} of ${tblRows.length} match "${q}" · `
-                                   : `${tblRows.length} deals · `) +
-    `sorted by ${SORT_K.replace(/_/g, " ")} ${SORT_DIR < 0 ? "↓" : "↑"} — click any header to re-sort`;
+  $("#tbl-count").textContent = q ? `${rows.length} of ${tblRows.length} IPOs` : `${tblRows.length} IPOs`;
 }
 function drawTableBind() {
   document.querySelectorAll("#tbl-body td.csx .more").forEach(sp => {
@@ -3017,7 +3025,7 @@ function drawCsLeague() {
             .join("; ").replace(/"/g, "&quot;")}" title="show all ${r.deals.length} deals">+${r.deals.length - 2} all ▾</span>`
         : ""}</div></td>
   </tr>`).join("");
-  $("#cs-count").textContent = `${rows.length} investors shown · sorted by ${CS_SORT.replace(/_/g, " ")} — click a header to re-sort`;
+  $("#cs-count").textContent = `${rows.length} investors`;
 }
 document.querySelectorAll("#cs-tbl th[data-k]").forEach(th =>
   th.addEventListener("click", () => {
@@ -3215,21 +3223,105 @@ HTML = """<!doctype html>
 #lab-ah .ah-focus select{min-height:32px}.ahpane svg{display:block}
 @media(max-width:700px){.comparison-legend{grid-template-columns:1fr!important}.chart-key{padding:6px!important}}
 
+/* Shared desk header and compact controls */
+header.top{padding:0 max(18px,calc((100vw - 1190px)/2));gap:16px;min-height:48px;background:var(--surface-1);backdrop-filter:none}
+header.top::after,h2::before,#screener h3::before{display:none}
+header.top h1{font-size:16px;letter-spacing:-.02em;white-space:nowrap;color:var(--text-primary)}
+header.top h1::before{width:3px;height:18px}
+#tabs{padding:0;border:0;gap:3px;background:transparent;overflow-x:auto;scrollbar-width:thin;min-width:0}
+#tabs a{padding:14px 11px;margin:0;white-space:nowrap;border-radius:0;font-weight:500}
+#tabs a.active{font-weight:650;color:var(--text-primary);background:none}
+#theme{padding:2px 5px;font-size:16px;border:none;background:none}
+.asof{font-variant-numeric:tabular-nums}
+body.viz-root{font-size:13px}
+section{margin-top:25px;padding-bottom:8px}
+h2,#ah h2{padding-left:0;letter-spacing:-.015em;font-size:19px;margin-bottom:7px}
+.sub{margin:0 0 12px;font-size:12px;color:var(--text-muted)}
+.filters{border:0;background:none;border-bottom:1px solid var(--line);padding:8px 0 11px;gap:8px 18px;margin:0 0 10px}
+.filters select,.filters input{padding:5px 8px;max-width:100%;min-width:0}
+.filters label{max-width:100%}
+.filters input[type=checkbox]{accent-color:var(--s2)}
+.labchk{border-radius:2px;padding:3px 6px;background:transparent}
+#lab-pick{gap:2px 8px}
+#lab-pick .labchk:has(:checked){background:var(--surface-2)}
+#screener .offscreen{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+#screener .filters{margin:0;border:0;padding:6px 0;gap:8px 20px}
+#screener #calendar{padding:0 0 12px;margin-bottom:8px;border-bottom:1px solid var(--line);font-size:12px}
+#screener #calendar:empty{display:none}
+#calendar strong{color:var(--text-secondary);font-weight:600}
+#calendar span{display:inline-flex;align-items:center;gap:14px}
+#calendar b{color:var(--text-muted);font-weight:500}
+#calendar button{border:0;background:none;padding:2px 0;cursor:pointer;font:600 12.5px/1.3 'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--s2)}
+#calendar button:hover{text-decoration:underline}
+#screener #edit-target{font-size:12px;margin:4px 0 0;order:4}
+#edit-target summary{width:fit-content;cursor:pointer;color:var(--text-secondary);padding:3px 0}
+#edit-target[open] summary{font-weight:600}
+#edit-target:has(input:focus) summary{color:var(--s2)}
+#screener{display:flex;flex-direction:column}
+
+#screener #screen-peers{order:3}
+#deal-brief,#pick-summary,#pick-table{order:5}
+#picker{width:min(540px,76vw)}
+#screener #finder,#screener #fi-box,#screener #cs-box{width:166px}
+#screener #screen-peers .labchk{padding-left:0}
+#screener .brief{margin:16px 0 0;padding:0;border:0;box-shadow:none;background:none;border-radius:0}
+#deal-brief h3{font-size:17px;margin:0;padding:10px 0;border-top:2px solid var(--text-primary);border-bottom:1px solid var(--line)}
+#deal-brief h3 small{margin-left:auto;font-weight:400;font-size:12px;color:var(--text-muted);white-space:nowrap}
+#deal-brief .tiles,#issuance .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:0;margin:0;border-bottom:1px solid var(--line)}
+#deal-brief .tile,#pick-summary .tile,#issuance .tile{min-width:0;background:none;border:0;border-radius:0;box-shadow:none;padding:11px 10px 11px 0;display:flex;flex-direction:column-reverse;justify-content:end}
+#deal-brief .tile .v,#issuance .tile .v{font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+#deal-brief .tile.primary .v{color:var(--text-primary)}
+#deal-brief .tile .l,#pick-summary .tile .l,#issuance .tile .l{font-size:11.5px;line-height:1.35;letter-spacing:0;text-transform:none;margin:0 0 5px;color:var(--text-secondary)}
+#pick-summary .tiles{display:flex;flex-wrap:wrap;gap:10px 24px;margin:7px 0}
+#pick-summary .tile{flex-direction:row-reverse;align-items:baseline;gap:8px;padding:5px 0}
+#pick-summary .tile .v{font-size:13px;font-weight:600}
+#pick-summary .tile .l{margin:0}
+#issuance .tiles{border-top:1px solid var(--line);margin-top:12px;grid-template-columns:repeat(5,1fr);margin-bottom:13px}
+#pick-table{margin:0}
+#pick-table .note{margin:7px 0 0}
+#screener .comp-table .keycol{background:transparent}
+#complab{border-top:1px solid var(--line);padding-top:16px;margin-top:12px}
+#complab h3{margin-top:16px}
+#complab .chart h3{margin-top:0}
+
+#peer-guide{margin-bottom:5px}
+#peer-guide-body{display:block;border-top:1px solid var(--line);margin-bottom:10px}
+#peer-guide article{display:grid;grid-template-columns:180px 1fr 190px;align-items:baseline;padding:7px 0;gap:10px;border:0;border-bottom:1px solid var(--line);font-size:12px}
+#peer-guide p{margin:0}
+#peer-guide article>span{text-align:right}
+#peer-table td,#peer-table th{padding:8px 10px}
+#peer-table td.peer-detail{width:37%}
+#peer-table td.peer-watch{width:23%}
+#peer-table td:nth-child(3){width:20%}
+#peer-table .peer-source{margin-left:4px}
+#peers #peer-summary .tile{display:flex;align-items:baseline;gap:12px;padding:11px 0}
+#peers #peer-summary .v{font-size:18px}
+#peers .filters{margin:6px 0 0;padding-bottom:9px}
+#peer-table a span{display:none}
+#peer-table tbody tr:not(.leg-a):not(.leg-b){background:var(--surface-1)}
+#peer-table tr.leg-a td:nth-child(2){color:#296295}
+#peer-table tr.leg-b td:nth-child(2){color:#a6641b}
+[data-theme="dark"] #peer-table tr.leg-a td:nth-child(2){color:#86bbee}
+[data-theme="dark"] #peer-table tr.leg-b td:nth-child(2){color:#e2ae6c}
+@media(max-width:1120px){header.top{gap:10px}#tabs a{padding:13px 8px}#deal-brief .tiles{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:985px){#tabs{order:4;flex-basis:100%;gap:6px}#tabs a{padding:7px 8px}header.top{padding-top:7px;gap:4px 10px}#peer-guide article{grid-template-columns:145px 1fr}#peer-guide article>span{grid-column:2;text-align:left}}
+@media(max-width:700px){section{padding-inline:14px;margin-top:16px}#deal-brief .tiles,#issuance .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#deal-brief h3{flex-wrap:wrap}#deal-brief h3 small{margin-left:0}#pick-summary .tiles{gap:1px 14px}#peers #peer-summary .tile{display:block;min-width:0}#peers #peer-summary .v{font-size:15px}#peer-guide article{display:block}#peer-guide p{margin:3px 0}#peers .chart{min-width:0}#peer-table table{min-width:720px}#picker{max-width:74vw}#calendar span{gap:10px}}
+
 </style>
 </head>
 <body class="viz-root">
 <header class="top">
-  <h1>HK IPO Dashboard</h1>
+  <h1>HK IPO</h1>
   <nav id="tabs">
     <a data-tab="screener" class="active">Screener</a><a data-tab="market">Market</a><a data-tab="ah">A / H</a><a data-tab="lockup">Lock-up</a><a data-tab="peers">Peer trades</a><a data-tab="cs">Cornerstones</a><a data-tab="sm">Stabilisers</a><a data-tab="pipeline">Pipeline</a><a data-tab="table">All deals</a>
   </nav>
-  <span class="asof">IPOs %%ASOF%% · A/H %%AHSNAPSHOT%% · peers %%PEERSNAPSHOT%% · Bloomberg live: Excel</span>
-  <button class="theme" id="theme">◐ theme</button>
+  <span class="asof">Close · %%MKTDATE%%</span>
+  <button class="theme" id="theme" aria-label="Change colour theme" title="Change colour theme">◐</button>
 </header>
 
 <section id="issuance">
-  <h2>Issuance overview</h2>
-  <p class="sub">All Main Board IPOs with a public offering (allotment results filed). Money = gross proceeds, HK$.</p>
+  <h2>Main Board issuance</h2>
+  <p class="sub">Public offers with published allotment results</p>
   <div class="tiles" id="tiles"></div>
   <div class="legend" id="legend-issuance"></div>
   <div class="row">
@@ -3239,29 +3331,29 @@ HTML = """<!doctype html>
 </section>
 
 <section id="size">
-  <h2>Size distribution</h2>
-  <p class="sub">Log-scale histogram; labelled lines mark the mega-deal precedents. Buckets: Mega ≥ HK$20bn · Large 5–20 · Mid 1–5 · Small &lt; 1.</p>
+  <h2>Deal size</h2>
+  <p class="sub">HK$bn, log scale · Small &lt;1, Mid 1–5, Large 5–20, Mega ≥20</p>
   <div class="row"><div class="chart"><div id="chart-hist"></div></div></div>
 </section>
 
 <section id="pricing">
-  <h2>Demand &amp; debut</h2>
-  <p class="sub">Left: how hard the Hong Kong public tranche was subscribed, by year. Right: subscription level vs day-1 performance — day-1 display range −60% to +200%; hover for actual values. <span id="pricing-stat"></span></p>
+  <h2>Retail demand</h2>
+  <p class="sub">Day 1 axis limited to −60% to +200% <span id="pricing-stat"></span></p>
   <div class="legend" id="legend-inrange"></div>
   <div class="row">
     <div class="chart"><h3>Subscription level mix by year</h3><div id="chart-inrange"></div></div>
-    <div class="chart"><h3>Subscription vs day-1 (each dot = a deal)</h3><div id="chart-scatter"></div></div>
+    <div class="chart"><h3>Retail subscription vs day 1 return</h3><div id="chart-scatter"></div></div>
   </div>
 </section>
 
 <section id="ah">
   <h2>A/H monitor</h2>
-  <p class="sub">Saved prices through %%AHSNAPSHOT%%</p>
+  <p class="sub">Close · %%AHSNAPSHOT%%</p>
   <div class="filters"><label>Table premium <select id="ah-when">
       <option value="now">A premium — snapshot</option>
       <option value="ipo">A premium — at IPO (vs H offer)</option></select></label>
     <label>sector <select id="ah-sec"></select></label>
-    <label>subsector <select id="ah-sub"></select></label></div>
+    <label>Subsector <select id="ah-sub"></select></label></div>
   <div class="filters"><label>Find pair <input id="ah-find" type="search" autocomplete="off" placeholder="H code, A code or name" style="width:180px"></label><label>Company <select id="ah-stock"></select></label><label>History <select id="ah-horizon"><option value="Max">All available history</option><option value="1M">Last month</option><option value="3M">Last 3 months</option><option value="6M">Last 6 months</option><option value="1Y">Last year</option><option value="3Y">Last 3 years</option><option value="First3M">First 3 months</option></select></label><label>Price view <select id="ah-detail-mode"><option value="hkd">A / H prices in HKD</option><option value="performance">A / H price action + CSI 300</option><option value="around">Around H listing + CSI 300</option></select></label></div>
   <h3 id="ah-history-title"></h3>
   <div id="ah-selected-metrics" class="ah-desk-metrics"></div>
@@ -3278,7 +3370,7 @@ HTML = """<!doctype html>
 
 <section id="lockup">
   <h2>Historical cornerstone expiries</h2>
-  <p class="sub">Completed ±30 trading-session windows · prices through %%LOCKUPSNAPSHOT%%</p>
+  <p class="sub">±30 trading sessions · %%LOCKUPSNAPSHOT%%</p>
   <div class="filters"><label>Search <input id="lockup-q" type="search" placeholder="H code or company name"></label><label>Sector <select id="lockup-sec"></select></label><label>Company <select id="lockup-stock"></select></label><label>Expiry <select id="lockup-event"></select></label></div>
   <h3 id="lockup-history-title"></h3>
   <div class="monitor-metrics">
@@ -3288,7 +3380,7 @@ HTML = """<!doctype html>
   </div>
   <div class="monitor-status" id="lockup-history-note"></div><div class="chart"><div id="lockup-history"></div></div>
   <p class="note" id="lockup-note"></p>
-  <h3>Compare expiry performance</h3>
+  <h3>Expiry returns</h3>
   <div class="comparison-toolbar"><label>Sector <select id="lockup-compare-sector"></select></label><button id="lockup-select-sector" type="button">Select sector</button><button id="lockup-select-all" type="button">Select all</button><button id="lockup-clear-compare" type="button">Clear</button></div>
   <div class="comparison-toolbar"><label>View <select id="lockup-compare-mode"><option value="average">Selected average</option><option value="stocks">Stocks</option><option value="sector">Sector averages</option></select></label><label>Expiry from <input id="lockup-compare-from" type="date"></label><label>Expiry to <input id="lockup-compare-to" type="date"></label><span class="comparison-basis">Expiry close = 0%</span></div>
   <p class="note" id="lockup-compare-count"></p><div class="chart"><div id="lockup-compare-chart"></div></div>
@@ -3297,31 +3389,28 @@ HTML = """<!doctype html>
 </section>
 
 <section id="peers">
- <div class="peer-head"><h2>Hong Kong peers</h2><span>HKEX turnover · Prices through %%PEERSNAPSHOT%%</span>
- <label>20-day average turnover <select id="peer-min"><option value="5">HK$5m+</option><option value="20" selected>HK$20m+</option><option value="50">HK$50m+</option><option value="100">HK$100m+</option></select></label></div>
+ <div class="peer-head"><h2>Peer returns</h2><span>Returns through %%PEERSNAPSHOT%%</span>
+ <label>20D avg turnover · HK$m <select id="peer-min"><option value="5">5+</option><option value="20" selected>20+</option><option value="50">50+</option><option value="100">100+</option></select></label></div>
  <div id="peer-groups" role="group" aria-label="Peer group"></div>
- <p id="peer-context"></p><div class="scroll" id="peer-table"></div><div id="peer-excluded"></div>
- <div class="filters"><label>Compare <select id="peer-pair"></select></label><label>Horizon <select id="peer-horizon"><option>1M</option><option>3M</option><option>6M</option><option selected>1Y</option><option>3Y</option><option>5Y</option><option>Max</option><option>Custom</option></select></label><label class="peer-custom">From <input id="peer-from" type="date"></label><label class="peer-custom">To <input id="peer-to" type="date"></label><span class="monitor-status" id="peer-coverage" aria-live="polite"></span></div>
+ <details id="peer-guide"><summary>AI supply chain</summary><div id="peer-guide-body"></div></details>
+ <div class="scroll" id="peer-table"></div><div id="peer-excluded"></div>
+ <div class="filters"><label>Compare <select id="peer-pair"></select></label><label>Period <select id="peer-horizon"><option>1M</option><option>3M</option><option>6M</option><option selected>1Y</option><option>3Y</option><option>5Y</option><option>Max</option><option>Custom</option></select></label><label class="peer-custom">From <input id="peer-from" type="date"></label><label class="peer-custom">To <input id="peer-to" type="date"></label><span class="monitor-status" id="peer-coverage" aria-live="polite"></span></div>
  <p id="peer-watch" hidden></p><div id="peer-summary" class="monitor-metrics"></div>
- <div class="row" id="peer-plots"><div class="chart"><h3>Price return since first shared close</h3><div id="peer-performance"></div></div><div class="chart"><h3 id="peer-title">Return spread · percentage points</h3><div id="peer-spread"></div></div></div>
+ <div class="row" id="peer-plots"><div class="chart"><h3>Price return</h3><div id="peer-performance"></div></div><div class="chart"><h3 id="peer-title">Return spread · percentage points</h3><div id="peer-spread"></div></div></div>
 </section>
 
 <section id="analog">
   <div class="filters" id="yearfilter"></div>
-  <h2>Demand &rarr; debut: what the book size actually predicted</h2>
-  <p class="sub">Median day-1 return by how hard the Hong Kong public tranche was subscribed. The n under each bar is the sample size &mdash; read it before leaning on the bar.</p>
+  <h2>Returns by retail subscription</h2>
   <div class="row">
     <div class="chart"><h3>Median day-1 by subscription</h3><div id="chart-analog"></div></div>
-    <div class="chart"><h3>Median 1-month ALPHA vs sector index</h3><div id="chart-alpha"></div></div>
+    <div class="chart"><h3>Median 1M excess return vs sector</h3><div id="chart-alpha"></div></div>
   </div>
-  <p class="sub">The right-hand chart strips the market out: it asks whether the pop was the deal
-  or just the tape. Each deal is measured against its own sector index.</p>
 </section>
 
 <section id="insights">
-  <h2>What actually drives the debut</h2>
-  <p class="sub">Left: how much of the book was locked up by cornerstones. Right: retail versus
-  institutional demand for the same deal. <span id="insight-note"></span></p>
+  <h2>Allocation and demand</h2>
+  <p class="sub"><span id="insight-note"></span></p>
   <div class="row">
     <div class="chart"><h3>Cornerstone % vs day-1</h3><div id="chart-corner"></div></div>
     <div class="chart"><h3>Retail vs institutional subscription</h3><div id="chart-demand"></div></div>
@@ -3329,10 +3418,8 @@ HTML = """<!doctype html>
 </section>
 
 <section id="explorer">
-  <h2>Plot anything against anything</h2>
-  <p class="sub">Pick the two measures yourself — the year filter above applies here too.
-  Size and subscription axes switch to a log scale automatically because both span
-  three orders of magnitude. <span id="ex-note"></span></p>
+  <h2>Factor analysis</h2>
+  <p class="sub"><span id="ex-note"></span></p>
   <div class="filters">
     <label>X axis <select id="ex-x"></select></label>
     <label>Y axis <select id="ex-y"></select></label>
@@ -3350,8 +3437,8 @@ HTML = """<!doctype html>
 </section>
 
 <section id="valuation">
-  <h2>Subsector valuation bands at IPO</h2>
-  <p class="sub">Band = min–max, dot = median. Blue = P/E; orange = P/S (used where the subsector is mostly loss-makers). Subsectors with ≥3 priced multiples.</p>
+  <h2>IPO valuation ranges</h2>
+  <p class="sub">Median and range · At least three observations per subsector · P/E in blue, P/S in orange</p>
   <div class="row"><div class="chart"><div id="chart-bands"></div><p class="note" id="bands-note"></p></div></div>
 </section>
 
@@ -3364,30 +3451,28 @@ HTML = """<!doctype html>
 </section>
 
 <section id="screener">
-  <h2>Screener</h2>
+  <h2 class="offscreen">Screener</h2>
   <div class="filters" id="calendar"></div>
-  <p class="sub">Select a deal. Comparisons rank by subsector, then sector.</p>
-  <div class="filters"><label>H code <input id="finder" list="deal-list" size="18" placeholder="9607 · code or company"></label>
-    <label>Target <select id="picker"></select></label><span id="finder-status" role="status" class="down"></span>
-    <span class="note">…or override any field:</span></div>
-  <datalist id="deal-list"></datalist>
-  <div class="filters" id="override">
-    <label>name <input id="ov-name" size="14" placeholder="(optional)"></label>
-    <label>subsector <select id="ov-sub"><option value="">— from pick —</option></select></label>
-    <label>size HK$m <input id="ov-size" size="7" inputmode="numeric"></label>
-    <label>P/E <input id="ov-pe" size="5" inputmode="numeric"></label>
-    <label>profitable <select id="ov-prof"><option value="">—</option><option>Y</option><option>N</option></select></label>
-    <label>A-share <select id="ov-ah"><option value="">—</option><option>Y</option><option>N</option></select></label>
-    <button id="ov-clear" class="theme">clear</button>
-  </div>
-  <div class="filters">
-    <label>cornerstone investor <input id="cs-box" size="14" placeholder="e.g. gic, hillhouse"></label>
-    <label class="labchk"><input type="checkbox" id="cs-first"> rank by cornerstone overlap first</label>
 
-  </div>
-  <div class="filters">
-    <label>force-include a comp <input id="fi-box" list="deal-list" size="18"
-      placeholder="name or code, then Enter"></label>
+  <div class="filters"><label>Find <input id="finder" list="deal-list" size="18" placeholder="Code or name"></label>
+    <label>IPO <select id="picker"></select></label><span id="finder-status" role="status" class="down"></span>
+    </div>
+  <datalist id="deal-list"></datalist>
+  <details id="edit-target"><summary>Deal assumptions</summary><div class="filters" id="override">
+    <label>Name <input id="ov-name" size="14" placeholder="(optional)"></label>
+    <label>Subsector <select id="ov-sub"><option value="">As filed</option></select></label>
+    <label>Size HK$m <input id="ov-size" size="7" inputmode="numeric"></label>
+    <label>P/E <input id="ov-pe" size="5" inputmode="numeric"></label>
+    <label>Profitable <select id="ov-prof"><option value="">—</option><option>Y</option><option>N</option></select></label>
+    <label>A-share <select id="ov-ah"><option value="">—</option><option>Y</option><option>N</option></select></label>
+    <button id="ov-clear" class="theme">Reset</button>
+  </div></details>
+  <div class="filters" id="screen-peers">
+    <label>Cornerstone <input id="cs-box" size="14" placeholder="Investor"></label>
+    <label class="labchk"><input type="checkbox" id="cs-first"> Prioritise shared investors</label>
+
+    <label>Pin peer <input id="fi-box" list="deal-list" size="18"
+      placeholder="Code or name"></label>
     <span id="fi-chips"></span>
 
   </div>
@@ -3397,17 +3482,16 @@ HTML = """<!doctype html>
 </section>
 
 <section id="complab">
-  <h2>Comparable-company charts</h2>
-  <p class="sub">Select companies to compare. Click a colour dot to group the series.</p>
-  <div class="filters"><label class="labchk"><input type="checkbox" id="lab-ashare"> A-share deals only
-    (mandatory A line)</label>
-    <label class="labchk"><input type="checkbox" id="lab-industry"> must match AAStocks industry</label>
-    <button id="lab-reset" class="theme">↺ reset to top-8</button>
-    <label>auto-paint by outcome <select id="lab-outcome"></select></label></div>
+  <h2>Peer analysis</h2>
+
+  <div class="filters"><label class="labchk"><input type="checkbox" id="lab-ashare"> A/H only</label>
+    <label class="labchk"><input type="checkbox" id="lab-industry"> Same AAStocks industry</label>
+    <button id="lab-reset" class="theme">Reset to top 8</button>
+    <label>Group by <select id="lab-outcome"></select></label></div>
   <div class="filters" id="lab-pick"></div>
   <p class="note" id="lab-paintnote"></p>
 
-  <h3>Side-by-side matrix</h3>
+  <h3>Peer data</h3>
   <div class="scroll" id="lab-matrix"></div>
 
   <h3>Factor comparison</h3>
@@ -3419,7 +3503,7 @@ HTML = """<!doctype html>
         <label>return <select id="lab-y"></select></label></div>
       <div class="filters" id="lab-presets"></div>
       <div id="lab-xy"></div></div>
-    <div class="chart"><h3>Your comps vs the whole market</h3>
+    <div class="chart"><h3>Selected peers vs market</h3>
       <div class="filters"><label>factor <select id="lab-hfac"></select></label></div>
       <div id="lab-hist"></div></div>
   </div>
@@ -3437,13 +3521,13 @@ HTML = """<!doctype html>
 </section>
 
 <section id="table">
-  <h2>Deal table</h2>
+  <h2>All deals</h2>
   <div class="filters">
     <label>Find <input id="tbl-q" type="search" placeholder="name, code, cornerstone investor, sponsor"
       style="min-width:320px;padding:5px 8px"></label>
     <span class="note" id="tbl-count"></span>
   </div>
-  <details class="tblwrap" open><summary>every deal — click a column header to sort</summary>
+  <details class="tblwrap" open><summary>IPO data</summary>
   <div class="scroll" style="max-height:560px;overflow:auto">
   <table class="tbl deals"><thead><tr>
   <th data-k="code">Code</th><th data-k="name">Name</th><th data-k="subsector">Subsector</th>
@@ -3461,7 +3545,7 @@ HTML = """<!doctype html>
 </section>
 
 <section id="csleague">
-  <h2>Cornerstone league — how deals anchored by each investor traded</h2>
+  <h2>Cornerstone investors</h2>
   <div class="filters">
     <label>Find investor / stock <input id="cs-q" type="search" placeholder="Investor, company or H code"
       style="min-width:260px;padding:5px 8px"></label>
@@ -3473,21 +3557,21 @@ HTML = """<!doctype html>
   <table class="tbl deals lgtbl" id="cs-tbl"><thead>
   <tr class="grp">
     <th colspan="3"></th>
-    <th class="num grpwith" colspan="4">WITH POP — vs offer (what a cornerstone earns)</th>
-    <th class="num grpex" colspan="3">EX-POP — from the day-1 close</th>
+    <th class="num grpwith" colspan="4">Return from offer</th>
+    <th class="num grpex" colspan="3">Return from day 1 close</th>
     <th></th></tr>
   <tr>
     <th data-k="investor">Investor</th>
     <th class="num" data-k="n">Deals</th>
     <th class="num" data-k="hit">Day-1 hit</th>
-    <th class="num grpwith" data-k="avg_d1">Day-1 pop</th>
+    <th class="num grpwith" data-k="avg_d1">Day 1</th>
     <th class="num grpwith" data-k="avg_1w_pop">1 week</th>
     <th class="num grpwith" data-k="avg_1m_pop">1 month</th>
     <th class="num grpwith" data-k="avg_3m_pop">3 month</th>
     <th class="num grpex" data-k="avg_1w">1 week</th>
     <th class="num grpex" data-k="avg_1m">1 month</th>
     <th class="num grpex" data-k="avg_3m">3 month</th>
-    <th>Their deals</th></tr></thead>
+    <th>IPOs</th></tr></thead>
   <tbody id="cs-body"></tbody></table></div>
 </section>
 
@@ -3524,7 +3608,7 @@ HTML = """<!doctype html>
     <th class="num grpex" data-k="avg_3m">3 month</th>
     <th class="num" data-k="shoe_full_pct">Full</th>
     <th class="num" data-k="shoe_lapsed_pct">Lapsed</th>
-    <th>Their deals</th></tr></thead>
+    <th>IPOs</th></tr></thead>
   <tbody id="sm-body"></tbody></table></div>
 </section>
 
@@ -3690,6 +3774,7 @@ def main():
     html = (HTML.replace("%%CSS%%", CSS).replace("%%JS%%", js)
                 .replace("%%ASOF%%", as_of).replace("%%AHSNAPSHOT%%", study['asof']).replace("%%LOCKUPSNAPSHOT%%", lockup_batch['price_asof'])
                 .replace("%%PEERSNAPSHOT%%", raw['peer_pairs']['asof'])
+                .replace("%%MKTDATE%%", as_of if as_of==study['asof']==raw['peer_pairs']['asof'] else f"IPOs {as_of} · A/H {study['asof']} · Peers {raw['peer_pairs']['asof']}")
                 .replace("%%DECODER%%", (ROOT / 'assets/fflate.min.js').read_text())
                 .replace("%%PAYLOAD%%", payload))
     OUT.parent.mkdir(exist_ok=True)

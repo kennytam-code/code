@@ -86,5 +86,7 @@ def build(root,price,saved=None):
                 raise ValueError('Check HKEX peer close, volume or share action '+c+' '+d)
         st['adt']=sum(x[1] for x in obs)/20e6
         st['daily']=100*(vals[dates[-1]]/vals[dates[-2]]-1) if dates[-2] in vals else None
-    price.update(stocks=list(stocks.values()),profiles=saved['profiles'],groups=saved['groups'],turnover_from=dates[0])
+    sources=read(root,'peer_desk_sources.json')
+    if any(not sources.get(c,'').startswith('https://') for c in codes):raise ValueError('Missing peer source')
+    price.update(stocks=list(stocks.values()),sources=sources,profiles=saved['profiles'],groups=saved['groups'],turnover_from=dates[0])
     return price

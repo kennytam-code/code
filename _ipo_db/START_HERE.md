@@ -4,7 +4,53 @@ Read this file, then `data/release_state.json`. The latest instruction wins over
 older dated entries in `MAINTENANCE.md`. This file is intended for the next AI or
 analyst, including a session with no conversation history.
 
-## 24 December 2026
+## 29 December 2026 · Desk release
+
+The GitHub main root and TO_NOMURA copies must agree with data/release_state.json.
+Price snapshot 23 December. Pipeline review 24 December. See
+data/desk_review_20261229.json for price checks and coverage limits.
+
+AH column M is a gross equal-notional return, long H and short A. Each leg uses
+its own local previous close. No currency change, financing or borrow. Do not
+substitute the premium delta in J. Keep the H input at N60 and the ticker match
+when sorting. Market Data BX:CB supplies stored closes, Bloomberg PX_CLOSE_1D
+and the spread. Reuse IPO Live only when both selectors are live.
+
+The final staged pass is ipo_lib/ah_pair_day.py after desk_performance.py.
+Run tools/test_ah_pair_day_20261229.py and tools/test_release_20261229.py in
+addition to the 27 December checks. Check A, H and HKD per CNY on all four
+comparison dates. Retain the same ECB basis when adding history. Restore any
+missing ignored batches from the prior standalone updater before building.
+Run the standalone parity check and compare its input count to the prior
+release. Do not ship a smaller history by accident.
+
+## 27 December 2026 · Prior desk review
+
+Prices still end on 23 December and the dated pipeline review remains 24 December.
+See data/desk_review_20261227.json for tests, price sources and known limits.
+
+Run ipo_lib/desk_performance.py after ah_desk_review.
+Preserve independent AH E4 quotes and H4 history, ticker lookup after sorting,
+the shared first comparison series and the dated Peer Chart window. Leave
+Database B2 on All by default and BBG Verify B2 Off. No terminal was connected.
+If a user sees a circular warning again, record Excel's first indicated cell,
+the source selectors and any open add-ins before changing the file. Keep
+iteration off for diagnostic copies and never enable it to hide a cycle.
+
+The HTML peer view now covers 12 groups with 32 profiles, including 6678
+awaiting listing. Do not expand Excel requests for these HTML groups. Maintain
+data/peer_desk.json and data/peer_desk_sources.json together. Keep source
+links, compare both legs on matching trading dates and omit snapshot quotes
+and one-day columns. Use 20 HKEX sessions and a default HK$20m filter.
+
+In addition to the 24 December workbook checks, run tools/test_desk_20261227.py,
+tools/test_dependencies_20261227.py out/HK_IPO_Database_v1.xlsx,
+tools/test_ah_detail_20261227.mjs and tools/desk_browser_20261227.mjs.
+Use the latter two instead of their 24 December counterparts. Stage the
+native build and run one heavy operation at a time. Check the bundle in a
+clean folder and verify the release hashes before any authorized publication.
+
+## 24 December 2026 · Historical release
 
 Latest completed close 23 December. Database and Screener have 542 priced
 IPOs. Rayson (6800) listed 18 December. The six dated offers are 3917, 9875,

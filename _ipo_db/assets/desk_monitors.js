@@ -155,15 +155,27 @@ function peerWindow(){const end=$('#peer-horizon').value==='Custom'?$('#peer-to'
 const PEERS=DATA.peer_pairs,PST=new Map(PEERS.stocks.map(s=>[s.code,s]));
 const peerProfile=c=>PEERS.profiles[c]||{name:PST.get(c).name};
 const peerLabel=c=>c+' '+peerProfile(c).name;
-const peerGain=v=>Number.isFinite(v)?'<span class="'+(v>0?'up':v<0?'down':'')+'">'+(v>0?'+':'')+v.toFixed(2)+'%</span>':'—';
-let peerGroup=0,peerOptions=[];
-$('#peer-groups').innerHTML='<b>AI supply chain</b>'+[...PEERS.groups,{label:'Other pairs'}].map((g,i)=>
- (i>0&&i<5?'<i aria-hidden="true">→</i>':i===5?'<i class="split"></i>':'')+'<button type="button" data-group="'+i+'">'+safeText(g.label)+'</button>').join('');
+let peerGroup=PEERS.groups.findIndex(g=>g.codes.includes('2476')),peerOptions=[];
+const peerSource=(key,text)=>'<a href="'+safeText(PEERS.sources[key])+'" target="_blank" rel="noopener noreferrer" title="Open source for '+safeText(text)+'">'+safeText(text)+'<span aria-hidden="true"> ↗</span></a>';
+const peerLanes=[...new Set(PEERS.groups.map(g=>g.step))];
+const peerTabs=[...PEERS.groups,{step:peerLanes.at(-1),label:'Other pairs'}];
+$('#peer-groups').innerHTML=peerLanes.map(lane=>'<div><b>'+safeText(lane)+'</b>'+peerTabs.map((g,i)=>g.step!==lane?'':'<button type="button" data-group="'+i+'">'+safeText(g.label)+'</button>').join('')+'</div>').join('');
+const stages=[
+ ['GPU design','Biren and Iluvatar design accelerators for training and inference.','6082','Biren'],
+ ['Foundry & packaging','Foundries process wafers. Advanced packaging connects GPUs to stacked HBM. ASMPT supplies bonding equipment.','Packaging','TSMC'],
+ ['Server memory','DDR5 serves the CPU. Montage supplies interface chips. GigaDevice and XTX overlap in flash storage.','6809','Montage'],
+ ['Rack hardware','Accelerator boards, server boards, power and cooling. NVIDIA’s GB200 NVL72 uses copper for NVLink within the rack.','Rack design','NVIDIA'],
+ ['Optical links','Switches and transceivers carry data between racks. InnoLight supplies 800G and 1.6T modules.','Networking','NVIDIA'],
+ ['Data centres','Grid connections and cooling determine usable capacity. Occupancy determines how much earns rent.','9698','GDS'],
+ ['Cloud','Cloud operators buy servers and rent computing capacity. Pricing and utilisation drive returns.','9988','Alibaba Cloud'],
+ ['Models & applications','Enterprise deployments, API fees and subscriptions. Inference cost affects margins.','0100','MiniMax']
+];
+$('#peer-guide-body').innerHTML=stages.map(([a,b,k,t],i)=>'<article><b>'+a+'</b><p>'+b+'</p><span>'+peerSource(k,t)+(i===1?' · '+peerSource('0522 equipment','ASMPT'):i===4?' · '+peerSource('3308','InnoLight'):'')+'</span></article>').join('');
 function peerRoster(){
  const prior=$('#peer-pair').value,g=PEERS.groups[peerGroup],cut=Number($('#peer-min').value);
  const eligible=c=>PST.get(c)?.adt>=cut;
  document.querySelectorAll('#peer-groups button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.group===peerGroup)));
- $('#peer-context').textContent=g?g.note:'Other product peers with both shares above the turnover threshold.';
+ $('#peer-guide').hidden=!!g && g.codes.includes('2020');
  peerOptions=[];let rows='',extra=[];
  if(g){
   const codes=g.codes.filter(eligible);
@@ -172,12 +184,15 @@ function peerRoster(){
    const t=PST.get(c),pr=peerProfile(c);
    if(!eligible(c)){
     if(pr.listing>PEERS.asof)extra.push('<b>'+safeText(peerLabel(c))+'</b> · Expected '+pr.listing+' · '+safeText(pr.difference));
-    else if(cut<=20&&Number.isFinite(t.adt))extra.push(safeText(peerLabel(c))+' · HK$'+t.adt.toFixed(1)+'m/day, below filter · '+safeText(pr.difference));
+    else if(cut<=20&&Number.isFinite(t.adt)&&t.adt>=5)extra.push(safeText(peerLabel(c))+' · Below threshold. <button type="button" data-thin="5">Include at 5m+</button>');
+    else if(pr.listing&&pr.listing<=PEERS.asof&&t.sessions<20)extra.push(safeText(peerLabel(c))+' · '+t.sessions+' of 20 required trading sessions');
     continue;
    }
-   rows+='<tr data-stock="'+c+'"><td>'+c+'</td><td><b>'+safeText(pr.name)+'</b></td><td>'+safeText(pr.role)+'</td><td class="peer-detail">'+safeText(pr.difference)+'</td><td class="num">'+t.history.at(-1)[1].toLocaleString('en-HK',{minimumFractionDigits:2,maximumFractionDigits:3})+'</td><td class="num">'+peerGain(t.daily)+'</td><td class="num">'+t.adt.toLocaleString('en-HK',{minimumFractionDigits:1,maximumFractionDigits:1})+'</td></tr>';
+   const second={'2476':'2476 customer reporting','2384':'2384 customer reporting','2475':'2475 cables','9903':'9903 issue'}[c];
+   const citation=second?'<div class="peer-source">'+peerSource(second,c==='9903'?'Share issue':c==='2475'?'Product range':'Source')+'</div>':'';
+   rows+='<tr data-stock="'+c+'"><td>'+c+'</td><td><b>'+peerSource(c,pr.name)+'</b></td><td>'+safeText(pr.role)+'</td><td class="peer-detail">'+safeText(pr.difference)+citation+'</td><td class="peer-watch">'+safeText(pr.watch)+'</td></tr>';
   }
-  $('#peer-table').innerHTML=rows?'<table class="tbl"><thead><tr><th>HK</th><th>Company</th><th>Main exposure</th><th>What sets it apart</th><th class="num">HK$</th><th class="num">1D</th><th class="num">20D avg HK$m</th></tr></thead><tbody>'+rows+'</tbody></table>':'';
+  $('#peer-table').innerHTML=rows?'<table class="tbl"><thead><tr><th>HK</th><th>Company</th><th>Product</th><th>Exposure</th><th>Key driver</th></tr></thead><tbody>'+rows+'</tbody></table>':'';
  }else{
   peerOptions=PEERS.pairs.filter(p=>eligible(p.code_a)&&eligible(p.code_b));
   $('#peer-table').innerHTML='';
@@ -197,19 +212,20 @@ function renderPeer(){
   tr.classList.toggle('leg-a',tr.dataset.stock===preset?.code_a);tr.classList.toggle('leg-b',tr.dataset.stock===preset?.code_b);
  });
  function clear(msg){$('#peer-coverage').textContent=msg;for(const id of ['peer-summary','peer-performance','peer-spread'])$('#'+id).innerHTML='';$('#peer-plots').hidden=true;}
- if(!preset)return clear('Fewer than two stocks qualify. Lower the turnover threshold.');
+ if(!preset)return clear('No pair at this turnover threshold.');
  if(!from||!to||from>to||to>PEERS.asof)return clear('Choose dates up to '+PEERS.asof+'.');
  const a=preset.code_a,b=preset.code_b,pa=PST.get(a),pb=PST.get(b),bm=new Map(pb.history);
  const joint=pa.history.filter(([d,p])=>d>=from&&d<=to&&p>0&&bm.get(d)>0);
- if(joint.length<2)return clear('Fewer than two shared closes. Try a longer period.');
+ if(joint.length<2)return clear('Insufficient overlap.');
  const [start,a0]=joint[0],b0=bm.get(start),last=joint.at(-1)[0];
  const ra=joint.map(([d,v])=>[d,100*(v/a0-1)]),rb=joint.map(([d])=>[d,100*(bm.get(d)/b0-1)]),spread=ra.map(([d,v],i)=>[d,v-rb[i][1]]);
  const info=[preset.watch];
- if([a,b].includes('2331')&&start<'2026-11-18'&&last>='2026-11-18')info.push('Li Ning went ex-dividend on 18 Nov 2026. Price returns exclude the HK$2.71 special dividend.');
+ if([a,b].includes('9903')&&start<'2026-09-15'&&last>='2026-09-15')info.push('Iluvatar · adjusted for the 3-for-1 issue on 15 Sep 2026.');
+ if([a,b].includes('2331')&&start<'2026-11-18'&&last>='2026-11-18')info.push('Li Ning ex-dividend 18 Nov 2026 · HK$2.71 excluded from price return.');
  $('#peer-watch').textContent=info.filter(Boolean).join(' · ');$('#peer-watch').hidden=!$('#peer-watch').textContent;
  $('#peer-plots').hidden=false;
- $('#peer-coverage').textContent=start+' – '+last+' · '+joint.length+' shared closes';
- $('#peer-title').textContent=a+' − '+b+' spread · percentage points';
+ $('#peer-coverage').textContent=start+' – '+last+' · '+joint.length+' sessions';
+ $('#peer-title').textContent=a+' − '+b+' spread (pp)';
  $('#peer-summary').innerHTML=[[peerLabel(a),ra.at(-1)[1],'%'],[peerLabel(b),rb.at(-1)[1],'%'],[a+' − '+b,spread.at(-1)[1],' pp']].map(([name,v,u])=>'<div class="tile"><div class="l">'+safeText(name)+'</div><div class="v '+(v>0?'up':v<0?'down':'')+'">'+(v>0?'+':'')+v.toFixed(2)+u+'</div></div>').join('');
  deskLines($('#peer-performance'),[{name:peerLabel(a),code:a,points:ra,color:'#235b91'},{name:peerLabel(b),code:b,points:rb,color:'#af6617'}],{label:a+'/'+b+' price returns'});
  deskLines($('#peer-spread'),[{name:a+' − '+b,points:spread,color:'#28746c'}],{percent:false,label:a+'/'+b+' spread in percentage points'});
@@ -218,6 +234,7 @@ for(const id of ['peer-pair','peer-horizon','peer-from','peer-to'])$('#'+id).add
 for(const id of ['peer-from','peer-to'])$('#'+id).max=PEERS.asof;
 $('#peer-to').value=PEERS.asof;
 $('#peer-min').addEventListener('change',peerRoster);
+$('#peer-excluded').addEventListener('click',e=>{const b=e.target.closest('[data-thin]');if(!b)return;$('#peer-min').value=b.dataset.thin;peerRoster();});
 $('#peer-groups').addEventListener('click',e=>{const b=e.target.closest('button[data-group]');if(b){peerGroup=+b.dataset.group;peerRoster();}});
 peerRoster();
 if(typeof ResizeObserver!=='undefined'){let width=0;new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w&&w!==width){width=w;renderPeer();}}).observe($('#peers'));}
