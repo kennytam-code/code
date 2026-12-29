@@ -1,6 +1,6 @@
 # HK IPO database
 
-**29 December 2026** · Closing prices through 23 December. See [START_HERE.md](START_HERE.md) and the [release manifest](data/release_state.json).
+**30 December 2026** · Closing prices through 23 December. See [START_HERE.md](START_HERE.md) and the [release manifest](data/release_state.json).
 
 Use the files in `TO_NOMURA/`:
 
@@ -12,7 +12,7 @@ Use the files in `TO_NOMURA/`:
 | `hk_ipo.py` | Standalone updater with embedded data and source modules. |
 | `READ_ME_FIRST.txt` | Desk controls and update instructions. |
 
-Database and Screener cover 542 IPOs. IPO Live has 716 daily returns across 732 securities.
+Database and Screener cover 542 IPOs. IPO Live has 691 verified daily returns across 732 securities. Choose Bloomberg in B4 for live monitoring. See the [monitor review](data/monitor_review_20261230.md) for exceptions and tests.
 Excel AH streams Bloomberg quotes for 210 pairs. F and G show the daily H and A returns. H is long H minus A. I:L show the live premium and changes. Only M is fixed at IPO. N60 is the H-code checker.
 
 The HTML HK AI chain screen covers 128 companies across 14 stages. It uses 28 December turnover with a default HK$20m filter. The premium charts are dated 23 December.
@@ -33,4 +33,4 @@ The standalone updater uses `python hk_ipo.py update` for refresh/build and `bui
 
 Methods, known issues, source evidence and release checks belong in the repository and audit CSV/JSON, not in extra workbook footnotes. The Notes sheet has been removed; its eleven named scoring inputs are preserved in the existing hidden calculation sheet. Read START_HERE before changing controls or build stages.
 
-Screener B5 now offers H codes first and displays the resolved company beside it. HTML uses code-first search too. A/H details show one selected analysis at a time, with a clear Premium / Premium + CSI 300 control; multi-pair comparisons and all stored observations remain intact.
+Screener B5 now offers H codes first and displays the resolved company beside it. HTML uses code-first search too. A/H shows separate price and premium panels. Multi-pair comparisons preserve manual selections across filters and use only observations with matching H, A and FX dates.

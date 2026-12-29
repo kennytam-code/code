@@ -30,7 +30,12 @@ with zipfile.ZipFile(root/'out/HK_IPO_Database_v1.xlsx')as z:
     table=next(n for n in [ET.fromstring(z.read(p))for p in z.namelist()if p.startswith('xl/tables/')and p.endswith('.xml')] if n.get('name')=='AHLivePairs')
     assert [n.get('name')for n in table.find(q('tableColumns'))]==HEADERS
     assert table.get('ref')==table.find(q('autoFilter')).get('ref')=='A7:M217'
-    assert all('CURRENT_MARKET_CAP_SHARE_CLASS' in fx(a,c+'7')and f"${c}$3:${c}$212" in fx(a,c+'7')for c in 'QR')
+    for c,h,stamp in [('Q','S88','$W$3:$W$212'),('R','S89','$BY$3:$BY$212')]:
+        assert 'CURRENT_MARKET_CAP_SHARE_CLASS' in fx(a,h) and f"${c}$3:${c}$212" in fx(a,h)
+        assert stamp in fx(a,h) and '<>$X$2' in fx(a,h)
+        cap=parse(fx(a,c+'7'))
+        for raw,expect in [(0,'—'),(-1,'—'),('','—'),('Pending','—'),(11880,11880)]:
+            assert calc(cap,{h:raw})==expect
     assert sum('CURRENT_MARKET_CAP_SHARE_CLASS' in fx(a,k)for k in a)==2
     ids=[value(md['P'+str(j)]) for j in range(3,213)]
     book={r['code']:r for r in load(root)}

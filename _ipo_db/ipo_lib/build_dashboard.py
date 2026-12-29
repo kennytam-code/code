@@ -1917,7 +1917,7 @@ const METRICS = [
   ["Since IPO", "since_ipo_pct", v => fmt.pct(v)],
   ["A / H", null, null],
   ["A premium vs H at IPO", "a_premium_ipo_pct", v => fmt.pct(v)],
-  ["A premium today", "a_premium_now", v => v == null ? "N/A" : fmt.pct(100 * v)],
+  ["A premium at snapshot", "a_premium_now", v => v == null ? "N/A" : fmt.pct(100 * v)],
   ["BANKS", null, null],
   ["Industry (AAStocks)", "industry_en", v => v || "—"],
   ["Sponsors", "sponsors_display", v => banksCell(v, 3)],
@@ -1946,7 +1946,7 @@ const DRIVERS = [
   ["max shoe %", d => d.greenshoe_pct, v => v.toFixed(0) + "%", false],
   ["day-1", d => d.first_day_return_pct, v => fmt.pct(v), false],
   ["1m ex-pop", d => d.aftermkt_1m_pct, v => fmt.pct(v), false],
-  ["A prem today", d => d.a_premium_now == null ? null : 100 * d.a_premium_now,
+  ["A prem at snapshot", d => d.a_premium_now == null ? null : 100 * d.a_premium_now,
    v => fmt.pct(v), false],
 ];
 const RET_OPTS = [
@@ -1959,7 +1959,7 @@ const RET_OPTS = [
   ["since IPO", d => d.since_ipo_pct],
 ];
 const OUTCOMES = [
-  ["A premium sign today", d => d.a_premium_now == null ? null : d.a_premium_now > 0,
+  ["A premium sign at snapshot", d => d.a_premium_now == null ? null : d.a_premium_now > 0,
    "A above H", "H above A"],
   ["A prem sign at IPO", d => d.a_premium_ipo_pct == null ? null : d.a_premium_ipo_pct > 0,
    "H struck ABOVE A", "H struck below A"],
@@ -2440,10 +2440,10 @@ function fullAHPath(d) {
   const old=DATA.ahpaths[d.code],r=AHST[d.code],by=new Map((r.history||[]).map(x=>[x[0],x]));
   const out={...old};for(const key of ["days","dates","h","a_cny","a_hkd","prem","h_perf","a_perf_hkd"])out[key]=[];
   for(const [dt,h] of r.h_history||[]){
-    const v=by.get(dt),valid=!!v&&!old.class_review;
+    const v=by.get(dt),valid=!!v&&!old.class_review&&validAHPoint(r,v);
     const hf=(old.h_actions||[]).filter(e=>e.date<=dt).reduce((a,e)=>a*e.ratio,1)/(old.h_basefactor||1);
     const events=r.entitlement_review?(r.entitlement_review.events||[r.entitlement_review]):[],acum=day=>events.filter(e=>e.a_ex_date<=day).reduce((a,e)=>a*e.ratio,1),hcum=day=>events.filter(e=>e.h_ex_date<=day).reduce((a,e)=>a*e.ratio,1);
-    const af=v?acum(v[5])/acum(old.ipo):1,htotal=(old.h_actions||[]).filter(e=>e.date<=r.latest_date).reduce((a,e)=>a*e.ratio,1),atotal=acum(r.latest_a_date||r.latest_date),hadj=h*hf*(old.h_basefactor||1)/htotal,aadj=v?v[2]*acum(v[5])/atotal:null;
+    const af=v?acum(v[5])/acum(old.ipo):1,htotal=(old.h_actions||[]).filter(e=>e.date<=r.latest_date).reduce((a,e)=>a*e.ratio,1),atotal=acum(r.latest_a_date||r.latest_date),hadj=h*hf*(old.h_basefactor||1)/htotal,aadj=v&&v[5]===dt&&v[2]>0?v[2]*acum(v[5])/atotal:null;
     out.days.push(Math.round((Date.parse(dt)-Date.parse(old.ipo))/86400000));out.dates.push(dt);out.h.push(hadj);out.a_cny.push(aadj);out.a_hkd.push(valid?aadj*v[3]:null);out.prem.push(valid?100*(v[2]*v[3]/h*acum(v[5])/hcum(dt)-1):null);out.h_perf.push(h*hf);out.a_perf_hkd.push(valid?v[2]*v[3]*af:null);
   }
   return out;
@@ -3289,6 +3289,8 @@ function redraw() {
   stackedBar($("#chart-inrange"), years, buckets.map(b => b[0]), bmat, { fmtVal: v => v + " deals", fmtAxis: v => v });
   redrawAHTab();
   renderSelectedLockup();
+  renderAHComparison();
+  renderLockComparison();
   if (bands.length) rangeBands($("#chart-bands"), bands.slice(0, 14), {});
   redrawAnalog();
   redrawInsights();
@@ -3758,7 +3760,14 @@ def main():
     as_of = json.loads((ROOT / 'data/deals.json').read_text())['as_of']
     from market_universe import histories as market_histories, load as market_deals
     study = market_histories(ROOT)
-    latest_by_h={r['code']:r.get('latest_premium_pct') for r in study['pairs']}
+    from ah_basis import same_close
+    def asof_premium(r):
+        obs=r.get('history') or []
+        if (not obs or not same_close(obs[-1]) or obs[-1][0]!=study['asof']
+                or r.get('latest_h_date',r.get('latest_date'))!=study['asof']):
+            return None
+        return r.get('latest_premium_pct')
+    latest_by_h={r['code']:asof_premium(r) for r in study['pairs']}
     for deal in deals:
         if deal['code'] in latest_by_h:
             pct=latest_by_h[deal['code']]
@@ -3773,7 +3782,9 @@ def main():
     chartmeta = {r['code']:r for r in json.loads((ROOT/'data/desk_chart_data.json').read_text())['pairs']}
     for pair in study['pairs']:
         code=pair['code']
+        ahstudy[code]['latest_premium_pct']=asof_premium(pair)
         current,prev,week,month=marks(pair,ROOT)
+        if ahstudy[code]['latest_premium_pct'] is None:current=None
         chartmeta[code]={'stored_7':week,'stored_1m':month}
         ahstudy[code]['delta1']=100*(current-prev) if current is not None and prev is not None else None
     for code, record in ahstudy.items():
@@ -3825,9 +3836,9 @@ def main():
                  dates=[],days=[],h=[],a_cny=[],a_hkd=[],prem=[],h_perf=[],a_perf_hkd=[])
         basefactor=price_factor(code,actions,ipo)
         for dt,h in hs:
-            v=by.get(dt);valid=bool(v) and not class_review
+            v=by.get(dt);valid=same_close(v) and not class_review
             adjusted_h=h*price_factor(code,actions,dt)/price_factor(code,actions,r.get('latest_date') or dt)
-            adjusted_a=v[2]*share_multiplier(review,v[5],'a')/share_multiplier(review,r.get('latest_a_date') or r.get('latest_date'),'a') if v else None
+            adjusted_a=v[2]*share_multiplier(review,v[5],'a')/share_multiplier(review,r.get('latest_a_date') or r.get('latest_date'),'a') if v and v[5]==dt and v[2]>0 else None
             out['dates'].append(dt);out['days'].append((date.fromisoformat(dt)-date.fromisoformat(ipo)).days);out['h'].append(adjusted_h)
             out['a_cny'].append(adjusted_a);out['a_hkd'].append(adjusted_a*v[3] if valid else None);out['prem'].append(100*adjusted_premium(review,v) if valid else None)
             out['h_perf'].append(h*price_factor(code,actions,dt)/basefactor)

@@ -4,19 +4,20 @@ from pathlib import Path
 from calendar import monthrange
 import json
 from refresh_ah_history import aligned_append,asof
-from ah_basis import adjusted_premium,review_for
+from ah_basis import adjusted_premium,review_for,joint_session,same_close
 from market_universe import histories
 
 def marks(r,root):
     rv=review_for(r['code'],root)
     valid=r['history'];hs=r['h_history']
-    if not valid or valid[-1][0]!=hs[-1][0]:return [None]*4
+    if not valid or not hs or not same_close(valid[-1]) or valid[-1][0]!=hs[-1][0]:return [None]*4
     day=date.fromisoformat(valid[-1][0]);m=day.month-1 or 12;y=day.year-int(m==12)
     month=date(y,m,min(day.day,monthrange(y,m)[1]))
     out=[adjusted_premium(rv,valid[-1])]
     for target in (day-timedelta(days=1),day-timedelta(days=7),month):
-        p=asof(valid,target.isoformat())
-        out.append(adjusted_premium(rv,p) if p and (target-date.fromisoformat(p[0])).days<=10 else None)
+        expected=joint_session(target).isoformat()
+        p=asof(valid,expected)
+        out.append(adjusted_premium(rv,p) if same_close(p) and p[0]==expected else None)
     return out
 
 def broader(root):

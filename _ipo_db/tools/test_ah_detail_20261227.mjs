@@ -33,11 +33,22 @@ let searchCases=0;
 for(const d of data.deals)for(const key of [d.code,String(Number(d.code)),String(Number(d.code)).padStart(5,'0'),`${Number(d.code)} HK Equity`]){assert.equal(search.findDeal(key).code,d.code);searchCases++;}
 assert.equal(search.findDeal('999999'),undefined);assert.equal(search.findDeal(''),null);
 vm.runInContext("const AHCHART={premium:'#1D4E89',a:'#16857A',csi:'#B17816'}",ctx);
-for(const name of ['niceTicks','scaleFor','pathline','pathYAxis','addXhair','fullAHPath','drawAHMarket','ahDetailData','drawAHDetailPanel'])vm.runInContext(source(name),ctx);
-let rendered=0,pricePoints=0;
+for(const name of ['niceTicks','scaleFor','pathline','pathYAxis','addXhair','validAHPoint','adjustedAHPoint','ahSeries','fullAHPath','drawAHMarket','ahDetailData','drawAHDetailPanel'])vm.runInContext(source(name),ctx);
+let rendered=0,pricePoints=0,skipped=0,matched=0;
 for(const d of data.market_deals.filter(d=>d.a_share_code)){
  const full=ctx.fullAHPath(d),short=data.ahpaths[d.code];
  assert.equal(full.dates.at(-1),'2026-12-23');assert.equal(data.ahstudy[d.code].latest_date,'2026-12-23');
+ const comp=ctx.ahSeries(d,'1900-01-01','2100-12-31'), sourceRows=new Map(data.ahstudy[d.code].history.map(r=>[r[0],r]));
+ for(let i=0;i<full.dates.length;i++){
+  const dt=full.dates[i],p=sourceRows.get(dt),current=p&&dt===p[5]&&dt===p[6];
+  assert.equal(dt,comp.points[i][0]);
+  if(!current){
+   assert.equal(comp.points[i][1],null);assert.equal(full.prem[i],null);assert.equal(full.a_hkd[i],null);
+   if(p)skipped++;
+  }else{
+   assert(Math.abs(comp.points[i][1]-full.prem[i])<1e-8,d.code+' '+dt);matched++;
+  }
+ }
  // Independently built Python path and full JS path must agree through the
  // entire overlap, including all corporate-action factors and raw ratios.
  for(const field of ['h','a_cny','a_hkd','prem','h_perf','a_perf_hkd'])for(let i=0;i<short[field].length;i++){
@@ -78,3 +89,5 @@ assert(html.includes('Returns through 2026-12-23'),'Unrelated peer date incorrec
 const result={pairs:210,rendered,observations:pricePoints,two_panel_controls:630,corporate_action_js_python_parity:true,live_bloomberg_tested:false};
 fs.writeFileSync(new URL('detail_checks.json',out),JSON.stringify(result,null,2));
 console.log('PASS',JSON.stringify(result));
+
+console.log('PASS full paired history and comparison alignment',{skipped,matched});

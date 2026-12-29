@@ -42,3 +42,29 @@ def chart_review(code, record, root=None):
     if not review or not comparable(review, record.get('latest_date'), record.get('latest_a_date')):
         return None
     return review
+
+
+# Full trading closures from the exchange notices. Keep half days. Amend
+# the dated list when HKEX and SSE release the next year's notices.
+# HKEX SEHK CT/075/2025, CT/077/2026. SSE 10802507, 10841920.
+CLOSURES={
+    2026:('0101 0217 0218 0219 0403 0406 0407 0501 0525 0619 0701 1001 1019 1225',
+          '0101 0102 0216 0217 0218 0219 0220 0223 0406 0501 0504 0505 0619 0925 1001 1002 1005 1006 1007'),
+    2027:('0101 0208 0209 0326 0329 0405 0513 0609 0701 0916 1001 1008 1227',
+          '0101 0205 0208 0209 0210 0211 0212 0405 0503 0504 0505 0609 0915 1001 1004 1005 1006 1007')
+}
+
+def joint_session(day):
+    """Latest scheduled trading day on or before a calendar target."""
+    from datetime import timedelta
+    while day.weekday() >= 5 or any(day.strftime("%m%d") in market.split()
+                                    for market in CLOSURES.get(day.year, ())):
+        day -= timedelta(days=1)
+    return day
+
+
+def same_close(p):
+    """A premium on date t requires H, A and HKD per CNY from t."""
+    from math import isfinite
+    return bool(p and len(p)>=7 and p[0]==p[5]==p[6] and
+                all(isinstance(x,(int,float)) and isfinite(x) and x>0 for x in p[1:4]))

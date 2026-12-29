@@ -38,7 +38,7 @@ with zipfile.ZipFile(root/'out/HK_IPO_Database_v1.xlsx') as z:
         assert d['name']==value(live['B'+str(i)]),(c,d['name'],value(live['B'+str(i)]))
         quote=saved['quotes'].get(c)
         if not quote or quote['quote_time'][:10]!=saved['asof']:
-            assert value(live['D'+str(i)])=='Unavailable',c
+            assert value(live['D'+str(i)])==('Suspended' if c in saved['hkex_close_review']['withheld'] else 'Unavailable'),c
             assert not value(md.get('BT'+str(i))) and not value(md.get('BS'+str(i))),c
             quote=None
         if quote:
@@ -46,7 +46,10 @@ with zipfile.ZipFile(root/'out/HK_IPO_Database_v1.xlsx') as z:
         if quote and quote['previous_close']:
             ret[c]=quote['last']/quote['previous_close']-1;eq(typed(live['E'+str(i)]),ret[c])
         else:assert value(live['E'+str(i)])=='Unavailable',c
-    assert len(ret)==716 and max(ret,key=ret.get)=='0917'
+    held=saved['hkex_close_review']['withheld']
+    assert len(held)==25 and all(v['reason']=='Trading suspended' for v in held.values())
+    assert not set(held).intersection(ret)
+    assert len(ret)==691 and max(ret,key=ret.get)=='0917'
     recs={r['code']:r for r in histories()['pairs']+read('ah_extended.json')['pairs']}
     official={r['code']:r for r in read('batches/ah_snapshot.json')['pairs']}
     assert set(recs)==set(official)==set(web['ahstudy']) and len(recs)==210
@@ -78,7 +81,7 @@ with zipfile.ZipFile(root/'out/HK_IPO_Database_v1.xlsx') as z:
         assert typed(md['X'+str(j)])==typed(delta['H'+str(j)])==start
         assert typed(md['Y'+str(j)])==typed(delta['I'+str(j)])==len(rec['h_history'])
         ext[start]=rec['h_history'][0];start+=len(rec['h_history']);ext[start-1]=rec['h_history'][-1]
-    print('PASS 716 returns. 210 pair identities and two closing legs. 630 HTML premium changes and live Excel reference paths.',dict(edates),observations)
+    print('PASS 691 returns. 210 pair identities and two closing legs. 630 HTML premium changes and live Excel reference paths.',dict(edates),observations)
     selected={}
     for _,n in E.iterparse(z.open(sm['AH History'])):
         if n.tag!=q('row'):continue

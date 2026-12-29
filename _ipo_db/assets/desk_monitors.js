@@ -46,7 +46,9 @@ function deskLines(box,series,{offset=false,percent=true,label='Comparison',incl
  });
 }
 const ahComparisons=new Set(['3986','3308','3759']);
-function validAHPoint(s,p){return Number.isFinite(p[4]);}
+function validAHPoint(s,p){
+ return p[0]===p[5]&&p[0]===p[6]&&[p[1],p[2],p[3]].every(n=>Number.isFinite(n)&&n>0);
+}
 function adjustedAHPoint(s,p){const evs=s.entitlement_review?(s.entitlement_review.events||[s.entitlement_review]):[],af=evs.filter(e=>p[5]>=e.a_ex_date).reduce((v,e)=>v*e.ratio,1),hf=evs.filter(e=>p[0]>=e.h_ex_date).reduce((v,e)=>v*e.ratio,1);return 100*(p[2]*p[3]/p[1]*af/hf-1);}
 function ahCompareWindow(){const h=$('#ah-compare-horizon').value,end=h==='Custom'?$('#ah-compare-to').value:DATA.ah_asof;if(h==='Custom')return[$('#ah-compare-from').value,end];if(h==='Max')return['1900-01-01',end];const months={'1M':1,'3M':3,'6M':6,'1Y':12,'3Y':36}[h],d=new Date(end+'T00:00:00Z'),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-months);d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));return[d.toISOString().slice(0,10),end];}
 function averageSeries(series,name,color,offset=false){
@@ -117,7 +119,7 @@ function selectAHScope(){ahComparisons.clear();ahScopeRows().forEach(d=>ahCompar
 $('#ah-tbl').addEventListener('change',ev=>{if(ev.target.matches('.ah-compare-pick')){const code=ev.target.dataset.code;ev.target.checked?ahComparisons.add(code):ahComparisons.delete(code);comparisonPages.ah=0;renderAHComparison();}});
 $('#ah-select-all').addEventListener('click',selectAHScope);
 $('#ah-select-sector').addEventListener('click',selectAHScope);
-$('#ah-compare-sector').addEventListener('change',()=>{$('#ah-sec').value=$('#ah-compare-sector').value;fillAhSubs();redrawAHTab();selectAHScope();});
+$('#ah-compare-sector').addEventListener('change',()=>{$('#ah-sec').value=$('#ah-compare-sector').value;fillAhSubs();redrawAHTab();comparisonPages.ah=0;renderAHComparison();});
 for(const id of ['ah-compare-horizon','ah-compare-from','ah-compare-to','ah-compare-mode'])$('#'+id).addEventListener('change',()=>{comparisonPages.ah=0;renderAHComparison();});
 $('#ah-clear-compare').addEventListener('click',()=>{ahComparisons.clear();comparisonPages.ah=0;renderAHComparison();});
 $('#ah-compare-prev').addEventListener('click',()=>{comparisonPages.ah--;renderAHComparison();});
@@ -144,10 +146,10 @@ function selectLockScope(){lockComparisons.clear();lockScopeRows().forEach(({i})
 $('#lockup-tbl').addEventListener('change',ev=>{if(ev.target.matches('.lockup-compare-pick')){const i=Number(ev.target.dataset.event);ev.target.checked?lockComparisons.add(i):lockComparisons.delete(i);comparisonPages.lockup=0;renderLockComparison();}});
 $('#lockup-select-all').addEventListener('click',selectLockScope);
 $('#lockup-select-sector').addEventListener('click',selectLockScope);
-$('#lockup-compare-sector').addEventListener('change',()=>{$('#lockup-sec').value=$('#lockup-compare-sector').value;redrawLockupTab();selectLockScope();});
+$('#lockup-compare-sector').addEventListener('change',()=>{$('#lockup-sec').value=$('#lockup-compare-sector').value;redrawLockupTab();comparisonPages.lockup=0;renderLockComparison();});
 $('#lockup-clear-compare').addEventListener('click',()=>{lockComparisons.clear();comparisonPages.lockup=0;renderLockComparison();});
 for(const id of ['lockup-compare-mode','lockup-compare-from','lockup-compare-to'])$('#'+id).addEventListener('change',()=>{comparisonPages.lockup=0;renderLockComparison();});
-for(const id of ['lockup-sec','lockup-q'])$('#'+id).addEventListener(id==='lockup-q'?'input':'change',()=>{$('#lockup-compare-sector').value=$('#lockup-sec').value;selectLockScope();});
+for(const id of ['lockup-sec','lockup-q'])$('#'+id).addEventListener(id==='lockup-q'?'input':'change',()=>{$('#lockup-compare-sector').value=$('#lockup-sec').value;comparisonPages.lockup=0;renderLockComparison();});
 $('#lockup-compare-prev').addEventListener('click',()=>{comparisonPages.lockup--;renderLockComparison();});
 $('#lockup-compare-next').addEventListener('click',()=>{comparisonPages.lockup++;renderLockComparison();});
 renderLockComparison();
@@ -239,5 +241,5 @@ $('#peer-groups').addEventListener('click',e=>{const b=e.target.closest('button[
 peerRoster();
 if(typeof ResizeObserver!=='undefined'){let width=0;new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w&&w!==width){width=w;renderPeer();}}).observe($('#peers'));}
 
-for(const id of ['ah-sec','ah-sub'])$('#'+id).addEventListener('change',()=>{$('#ah-compare-sector').value=$('#ah-sec').value;selectAHScope();});
+for(const id of ['ah-sec','ah-sub'])$('#'+id).addEventListener('change',()=>{$('#ah-compare-sector').value=$('#ah-sec').value;comparisonPages.ah=0;renderAHComparison();});
 $('#ah-when').addEventListener('change',renderAHComparison);

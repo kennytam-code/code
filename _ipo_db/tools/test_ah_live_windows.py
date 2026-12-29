@@ -23,7 +23,7 @@ def close(a,b):assert isinstance(a,(float,int)) and math.isclose(a,b,abs_tol=1e-
 with zipfile.ZipFile(root/'out/HK_IPO_Database_v1.xlsx')as z:
     _,_,sm=maps({p:z.read(p)for p in ['xl/workbook.xml','xl/_rels/workbook.xml.rels']})
     def read(s):return nodes(ET.fromstring(z.read(sm[s])))
-    ah=read('AH');d=read('AH Delta');md=read('Market Data')
+    ah=read('AH');d=read('AH Delta');md=read('Market Data');recent=read('AH Recent')
 pairs={r['code']:r for r in histories(root)['pairs']+broader(root)}
 codes=[value(d['A'+str(j)]) for j in range(3,213)]
 assert len(pairs)==len(set(codes))==210
@@ -39,6 +39,7 @@ windows=[('J','AD','2026-12-22','AE X Y AF Z AA AG AB AC','W3-1'),
          ('K','D','2026-12-16','AI AJ AK AL AM AN AO AP AQ','W3-7'),
          ('L','E','2026-11-23','AS AT AU AV AW AX AY AZ BA','EDATE(W3,-1)')]
 for output,prior,cutoff,locations,offset in windows:
+    assert 'WORKDAY(' in recent[output+'2'].findtext(q('f'))
     fn=compile_cell(d,prior+'3');change=compile_cell(ah,output+'8')
     cols=locations.split();past=[];current=[];expected=[]
     def model(code,p):
@@ -53,19 +54,27 @@ for output,prior,cutoff,locations,offset in windows:
         for i,(date,price,row) in enumerate([('A','B',first),('D','E',first),('G','H',5)]):
             pos,day,px=cols[3*i:3*i+3]
             lookup=d[pos+str(j)].findtext(q('f'))
-            limit=offset.replace('W3','W'+str(j)) if not i else cols[1]+str(j)
-            assert '<='+limit+')' in lookup and 'LOOKUP(2,' in lookup,(code,pos,limit)
+            target=f"'AH Recent'!${output}$2"
+            if i==2:
+                assert f"'AH Recent'!${output}$3" in lookup
+                lookup=recent[output+'3'].findtext(q('f'))
+                assert f'MATCH({output}2,$G$5:$G$69,0)' in lookup
+            else:
+                assert f"MATCH({target},'AH Recent'!${date}${row}:${date}${row+64},0)" in lookup,lookup
             for ref,c in [(day,date),(px,price)]:
                 segment=f'${c}${row}:${c}${row+64}'
                 f=d[ref+str(j)].findtext(q('f'))
-                assert segment in lookup and segment+','+pos+str(j)+')' in f,(code,ref,f)
+                assert segment+','+pos+str(j)+')' in f,(code,ref,f)
         v={c+'3':typed(d[c+str(j)]) for c in 'FJKLMOPRST'}
+        v["'AH RECENT'!"+output+"2"]=serial(cutoff)
         v.update({'W3':today,'ZZ1':today,'AH!X2':today,'AH!E4':'Bloomberg'})
         v.update({c+'3':a for c,a in zip(cols,[1,serial(p[0]),p[1],1,serial(p[5]),p[2],1,serial(p[6]),p[3]])})
         x=run(fn,v);target=model(code,p);now=model(code,t)
         close(x,target);past.append(x);current.append(now);expected.append(100*(now-target))
         if j==3:
             assert run(fn,{**v,'W3':today-1})==''
+            for c in cols[1::3]:
+                assert run(fn,{**v,c+'3':serial(cutoff)-1})=='No history'
             for c in cols[::3]:
                 assert run(fn,{**v,c+'3':0})=='No history'
     args={"'AH DELTA'!A3:A212":vec(codes),f"'AH DELTA'!{prior}3:{prior}212":vec(past)}

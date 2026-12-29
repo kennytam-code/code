@@ -4,6 +4,28 @@ Read this file, then `data/release_state.json`. The latest instruction wins over
 older dated entries in `MAINTENANCE.md`. This file is intended for the next AI or
 analyst, including a session with no conversation history.
 
+## 30 December 2026 · IPO Live and A/H release
+
+Use [the monitor review](data/monitor_review_20261230.md) and the release manifest.
+This is a monitor correction. The saved close remains 23 December. The 29 December
+replay is test evidence only. Do not copy its prices into the desk.
+
+IPO Live B4 opens in Stored. Keep the 25 suspended observations in the dated
+HKEX review, away from the 691 current quote rows. There are two older quotes
+and 14 absent names. A trading resumption must flow through in Bloomberg mode.
+Recheck the publication date and header of the HKEX daily bulletin before
+replacing the stored snapshot. Retain genuine traded flat closes.
+
+Use the common-session calendar in ah_basis.py for the three premium windows.
+It covers 2026 and 2027. Refresh with both exchanges before 2028. Never reuse
+a different date for a missing H, A or FX observation. Each daily spread leg
+uses the individual quoted previous close. Check the two 29 December ex-date
+reference differences in the review. Keep the share-class cap requests limited
+to the selected pair. Check both calendars, stale FX, the IPO offer checker
+and the sorted group summaries with [the replay cases](tools/monitor_replay/README.md).
+The live Bloomberg add-in remains untested. Do not infer performance from the
+isolated cases. Run all checks listed below before releasing. Keep iteration off.
+
 ## 29 December 2026 · Final calculation and layout checks
 
 This follow-up keeps the 23 December market snapshot, 24 December pipeline

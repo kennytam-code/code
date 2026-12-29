@@ -26,12 +26,146 @@ def uncache(raw,db):
         return re.sub(rb' t="[^"]*"',b'',start)[:-1]+b' t="str">'+m[2]+b'<ns0:v /></ns0:c>'
     return re.sub(rb'<ns0:c r="([A-Z]+)\d+"[^>]*>(<ns0:f(?: [^>]*)?>[^<]*</ns0:f>)(?:<ns0:v(?: />|>[^<]*</ns0:v>))?</ns0:c>',clean,raw)
 
+from ah_basis import CLOSURES
+
 def quote_date(ref):
-    # Eight-character local dates such as 12/29/26 aren't YYYYMMDD integers.
+    # Bloomberg may return an Excel timestamp, YYYYMMDD or a date string.
+    # Parse ISO and unambiguous day/month order explicitly. Do not reverse
+    # an ambiguous local date in order to make it current.
+    t=f'TRIM({ref})'
+    a=f'VALUE(LEFT({t},2))'
+    b=f'VALUE(MID({t},4,2))'
+    yr=f'IF(LEN({t})=8,2000+VALUE(RIGHT({t},2)),VALUE(MID({t},7,4)))'
     ymd=f'DATE(INT({ref}/10000),MOD(INT({ref}/100),100),MOD({ref},100))'
-    return (f'IFERROR(IF(ISNUMBER({ref}),IF({ref}>=10000000,{ymd},INT({ref})),'
-            f'IF(AND(LEN(TRIM({ref}))=8,IFERROR(VALUE(TRIM({ref})),0)>=10000000),'
-            f'{ymd},DATEVALUE(LEFT(TRIM({ref}),10)))),"")')
+    local=(f'IF(AND(MID({t},3,1)="/",MID({t},6,1)="/"),'
+           f'IF({b}>12,DATE({yr},{a},{b}),IF({a}>12,DATE({yr},{b},{a}),'
+           f'DATEVALUE(LEFT({t},10)))),DATEVALUE(LEFT({t},10)))')
+    iso=(f'IF(OR(MID({t},5,1)="-",MID({t},5,1)="/"),'
+         f'DATE(VALUE(LEFT({t},4)),VALUE(MID({t},6,2)),VALUE(MID({t},9,2))),{local})')
+    return (f'IFERROR(IF({ref}="","",IF(ISNUMBER({ref}),IF({ref}>=10000000,{ymd},INT({ref})),'
+            f'IF(AND(LEN({t})=8,IFERROR(VALUE({t}),0)>=10000000),{ymd},{iso}))),"")')
+
+def calendar_block(doc):
+    from reflow_monitors import serial
+    dates=sorted({serial(f'{y}-{mmdd[:2]}-{mmdd[2:]}') for y,markets in CLOSURES.items()
+                  for market in markets for mmdd in market.split()})
+    for i,x in enumerate(dates,5):put(doc,'J'+str(i),v=x)
+    put(doc,'J4',v='HK or mainland closed')
+    for col,label,ref in [('J','1D','AH!$X$2'),('K','7D','AH!$X$2-6'),('L','1M','EDATE(AH!$X$2,-1)+1')]:
+        put(doc,col+'1',v=label)
+        put(doc,col+'2',v='',f=f'WORKDAY({ref},-1,$J$5:$J${len(dates)+4})')
+        put(doc,col+'3',v='',f=f'IFERROR(MATCH({col}2,$G$5:$G$69,0),0)')
+    doc.find(q('dimension')).set('ref',doc.find(q('dimension')).get('ref').replace(':H',':L'))
+    sort(doc)
+
+def daily_tape(md,live,root):
+    import json
+    snap=json.loads((Path(root)/'data/live_snapshot.json').read_text())
+    check=snap.get('hkex_close_review',{})
+    held={c for c,m in check.get('withheld',{}).items()
+          if m['reason']=='Trading suspended' and check.get('asof')==snap['asof']}
+    ns=nodes(md);lc=nodes(live)
+    shares={value(n):int(k[1:]) for k,n in ns.items() if re.fullmatch('Q[0-9]+',k) and ' HK Equity' in str(value(n))}
+    stop=max(int(a[1:]) for a in ns if re.fullmatch('A[0-9]+',a))
+    for key in ['CD2','CE2','CF2','CG2']:assert key not in ns
+    put(md,'CD2',v='HK quote date')
+    put(md,'CE2',v='HK session')
+    put(md,'CF2',v='',f='IFERROR(BDP("CNYHKD Curncy","LAST_UPDATE_DT"),"")')
+    put(md,'CG2',v='',f=quote_date('CF2'))
+    put(md,'E2',v='',f='IFERROR(IF(CG2=AH!$X$2,BDP("CNYHKD Curncy","LAST_PRICE"),""),"")')
+    for i in range(8,stop+1):
+        j=shares.get(value(ns['A'+str(i)]))
+        # Shared H legs use a single date, even if IPO Live is in Stored.
+        if j:
+            put(md,f'CE{i}',v='',f=f"'AH Delta'!W{j}")
+        else:
+            put(md,f'CD{i}',v='',f=f'IFERROR(IF(AND(\'IPO Live\'!$B$4="Bloomberg",$A{i}<>""),BDP($A{i},"LAST_UPDATE_DT"),""),"")')
+            put(md,f'CE{i}',v='',f=quote_date(f'CD{i}'))
+        # Keep the dated snapshot and the live requests disjoint. Zero, text,
+        # and stale prints do not enter the price, return, or summary.
+        old=ns[f'BV{i}'].find(q('f'))
+        raw=f'BDP($A{i},"LAST_PRICE")'
+        assert old.text.count(raw)==1
+        old.text=old.text.replace(raw,f'IF(CE{i}=AH!$X$2,{raw},"Unavailable")')
+        prior=ns[f'B{i}'].find(q('f'))
+        prior.text=prior.text.replace('TODAY()<=DATE(', 'AH!$X$2<=DATE(')
+        # Filter invalid raw prices before the sort, without repeating BDP.
+        fn=lc[f'D{i}'].find(q('f'))
+        fn.text=fn.text.replace('!$BV$8:$BV$', '!$CH$8:$CH$')
+        cell=ns[f'BV{i}']
+        v=value(cell)
+        put(md,f'CH{i}',v=float(v) if cell.get('t','n')=='n' and v else 'Unavailable',
+            f=f'IFERROR(IF(AND(ISNUMBER(BV{i}),BV{i}>0),BV{i},"Unavailable"),"Unavailable")')
+        code=value(ns['A'+str(i)]).split()[0].zfill(4)
+        if code in held:
+            assert not v or v=='Unavailable'
+            put(md,f'CH{i}',v='Suspended',f=f'''IF('IPO Live'!$B$4="Stored","Suspended",IFERROR(IF(AND(ISNUMBER(BV{i}),BV{i}>0),BV{i},"Unavailable"),"Unavailable"))''')
+            put(live,f'D{i}',v='Suspended',f=fn.text,style=lc[f'D{i}'].get('s'))
+    put(md,'CH2',v='Valid HK quote')
+    md.find(q('dimension')).set('ref',f'A1:CH{stop}')
+    lc['C4'].find(q('f')).text=lc['C4'].findtext(q('f')).replace('"Bloomberg live · HKD"','"Bloomberg · "&TEXT(AH!$X$2,"dd mmm yyyy")&" · HKD"')
+    put(live,'C5',v=f'{sum(1 for i in range(8,stop+1) if ns["BW"+str(i)].get("t","n")=="n")} / {stop-7} daily returns',
+        f=f'COUNT($E$8:$E${stop})&" / {stop-7} daily returns"',style=lc['C4'].get('s'))
+    put(live,'G4',v='All sectors',style=lc['G4'].get('s'))
+    sort(live);sort(md)
+
+def align_windows(dc,j):
+    # One joint session calendar for all pairs. Each date must be present in
+    # both price histories and in the FX series. Never substitute an older bar.
+    start=5+70*(j-3)
+    for ref,h,a,fx in [('J','AE','AF','AG'),('K','AI','AL','AO'),('L','AS','AV','AY')]:
+        target=f"'AH Recent'!${ref}$2"
+        for col,source in [(h,'A'),(a,'D'),(fx,'G')]:
+            cell=dc[col+str(j)]
+            rng=f"'AH Recent'!${source}${start}:${source}${start+64}"
+            lookup=f'MATCH({target},{rng},0)' if source!='G' else f"'AH Recent'!${ref}$3"
+            cell.find(q('f')).text=f'IFERROR(IF(AND(W{j}=AH!$X$2,AH!$E$4="Bloomberg"),{lookup},0),0)'
+            invalidate(cell)
+    for col,date,aday,fday,hpx,apx,fx,ref in [
+            ('AD','X','Z','AB','Y','AA','AC','J'),('D','AJ','AM','AP','AK','AN','AQ','K'),
+            ('E','AT','AW','AZ','AU','AX','BA','L')]:
+        f=dc[col+str(j)].find(q('f'))
+        before=f.text
+        pos=before.index(f'{date}{j}>=F{j}')
+        end=before.index(f'{hpx}{j}>0,',pos)
+        checks=(f'{date}{j}>=F{j},{date}{j}=\'AH Recent\'!${ref}$2,'
+                f'{aday}{j}={date}{j},{fday}{j}={date}{j},COUNT({hpx}{j},{apx}{j},{fx}{j})=3,')
+        f.text=(before[:pos]+checks+before[end:]).replace('TODAY()+1','AH!$X$2+1')
+
+def chart_precision(sheet,col,row,formula):
+    """Keep current marks identical to the grid, with no stale fills at chart endpoints."""
+    if sheet=='AH Compare' and row==2:
+        return formula.replace('>=TODAY()-8',">='AH Recent'!$J$2")
+    if row<5:return formula
+    if sheet=='Chart Data':
+        if col in ('H','I'):return None  # retired comparison against the static snapshot
+        if col!='B':return formula
+        # Three actual observations on one date, or no point.
+        core=formula.replace(f'$F{row}<=$A{row}',f'$F{row}=$A{row}').replace(f'$G{row}<=$A{row}',f'$G{row}=$A{row}')
+        core=core.replace(f',$A{row}-$F{row}<=10,$A{row}-$G{row}<=5',f',COUNT($C{row}:$E{row})=3')
+        spot="INDEX('Market Data'!$AE$3:$AE$212,AH!$S$3)"
+        return f'IF($A{row}=AH!$X$2,IF(AH!$S$12=1,{spot},NA()),{core})'
+    if sheet=='AH Compare' and col in ('P','Y','AH'):
+        d,a,fx,position={'P':('J','N','O','Q'),'Y':('S','W','X','Z'),'AH':('AB','AF','AG','AI')}[col]
+        mark=f"INDEX('Market Data'!$AE$3:$AE$212,${position}$2)"
+        core=formula.replace(f'${a}{row}<=${d}{row}',f'${a}{row}=${d}{row}').replace(f'${fx}{row}<=${d}{row}',f'${fx}{row}=${d}{row}')
+        end={'P':'M','Y':'V','AH':'AE'}[col]
+        start={'P':'K','Y':'T','AH':'AC'}[col]
+        core=core.replace(f',${d}{row}-${a}{row}<=10,${d}{row}-${fx}{row}<=5',f',COUNT(${start}{row}:${end}{row})=3')
+        return f'IF(${d}{row}=AH!$X$2,IFERROR(IF(ISNUMBER({mark}),{mark},NA()),NA()),{core})'
+    if sheet=='AH Reference' and col=='BH':
+        return f'IFERROR(IF(AND(ISNUMBER(BJ{row}),BJ{row}>0),1,0),0)'
+    if sheet=='AH Reference' and col in ('BJ','BK'):
+        # Exact session alignment avoids plotting a flat stale CSI or A close.
+        if col=='BJ':
+            return f'IFERROR(IF(ISNUMBER(BD{row}),INDEX($BC$5:$BC$2204,MATCH(BD{row},$BB$5:$BB$2204,0)),NA()),NA())'
+        price=f"INDEX('Live History'!$E$5:$E$2204,MATCH(BD{row},'Live History'!$D$5:$D$2204,0))"
+        factor=''
+        for dt,ratio in [('BC','BD'),('BF','BG'),('BI','BJ')]:
+            event=f"'AH Delta'!${dt}$3"
+            factor+=f"*IF(AND({event}>BD{row},AH!$X$2>={event}),1/'AH Delta'!${ratio}$3,1)"
+        return f'IFERROR(IF(ISNUMBER(BD{row}),IF(BD{row}=AH!$X$2,IF(AH!$S$12=1,AH!$S$18,NA()),{price}{factor}),NA()),NA())'
+    return formula
 
 def quotes(md,delta):
     ns=nodes(md);dc=nodes(delta)
@@ -71,6 +205,7 @@ def quotes(md,delta):
             else:
                 fn.text=fn.text.replace(f'W{j}<>N{j}',f'W{j}=AH!$X$2')
             invalidate(cell)
+        align_windows(dc,j)
     sort(md);sort(delta)
     return last-2
 def extend_sheet(sh,styles,size):
@@ -145,9 +280,13 @@ def extend_sheet(sh,styles,size):
     putc('H4','F4','Bloomberg','"Bloomberg"',number(';;;'))
     putc('I4','I4',value(ns['I4']).split('   ·')[0],
          f'IF(S3=0,"Check code",INDEX(\'Market Data\'!$S$3:$S${last},S3))')
-    putc('A5','A5','Waiting for Bloomberg',f'IF(COUNT(H8:H{stop})=0,"No live trades · "&TEXT($X$2,"dd mmm"),COUNT(H8:H{stop})&" / {size} trades · "&TEXT($X$2,"dd mmm"))')
+    putc('A5','A5','Waiting for Bloomberg',
+         f"""COUNT(H8:H{stop})&"/{size} spreads  ·  "&IF(AND(ISNUMBER('Market Data'!$E$2),'Market Data'!$E$2>0),COUNT(I8:I{stop})&" premiums","FX pending")""")
+    putc('O5','O5','Waiting for Bloomberg history',
+         """IF($S$3=0,"Select a valid code",IF($S$10=1,COUNT('Chart Data'!$B$5:$B$2204)&" matched closes  ·  "&IF($S$12=1,"incl. today","history only"),"Waiting for Bloomberg history"))""")
+    for addr in ('H222','H235'):putc(addr,addr,'All pairs')
     putc('F6','J6','Today   ·   Long H / short A')
-    putc('I6','H6','A/H premium    ·    changes in percentage points')
+    putc('I6','H6','Premium changes · pp', '"Premium Δ (pp)     1D  "&TEXT(\'AH Recent\'!$J$2,"dd mmm")&"     7D  "&TEXT(\'AH Recent\'!$K$2,"dd mmm")&"     1M  "&TEXT(\'AH Recent\'!$L$2,"dd mmm")')
     for key in ['G6','H6','J6','K6','L6','M6']:putc(key,'I6')
     for n,label in enumerate(HEADERS,1):
         c=ec(n);putc(c+'7',('J' if c in 'FGH' else 'H' if n>8 else c)+'7',label)
@@ -167,16 +306,25 @@ def extend_sheet(sh,styles,size):
         putc(c+'6','N6',label)
     for c,b in zip('NOP','FGH'):
         putc(c+'7','N7',MISSING,f'IF($X$3=0,"—",INDEX(${b}$8:${b}${stop},$X$3))',pct)
-    for c in 'QR':
-        putc(c+'7','N7',MISSING,f'IFERROR(IF($S$3=0,"—",BDP(INDEX(\'Market Data\'!${c}$3:${c}${last},$S$3),"CURRENT_MARKET_CAP_SHARE_CLASS")),"—")',cap)
+    # Query only the selected share classes. Blanks, zero, stale marks
+    # and entitlement messages must never be presented as market values.
+    for col,raw,session in [('Q','S88',f"'AH Delta'!$W$3:$W${last}"),('R','S89',f"'Market Data'!$BY$3:$BY${last}")]:
+        assert raw not in ns
+        put(sh,raw,v='',f=f"""IFERROR(IF(OR($S$3=0,INDEX({session},MAX(1,$S$3))<>$X$2),"",BDP(INDEX('Market Data'!${col}$3:${col}${last},$S$3),"CURRENT_MARKET_CAP_SHARE_CLASS")),"")""")
+        putc(col+'7','N7',MISSING,f'IFERROR(IF(AND(ISNUMBER({raw}),{raw}>0),{raw},"—"),"—")',cap)
+    put(sh,'S60',v='')
+    putc('P68','P68','Awaiting Bloomberg',
+         """IF(AND($S$81<>"",ISNUMBER('Market Data'!$E$2),'Market Data'!$E$2>0),'Market Data'!$E$2,"Awaiting Bloomberg")""")
     # Reuse dates for matched pairs and support manual pre-listing A overrides.
     put(sh,'S86',v='',f=f'IFERROR(IF($S$81="","",IF($S$83,INDEX(\'Market Data\'!$BX$3:$BX${last},$S$82),BDP($S$81,"LAST_UPDATE_DT"))),"")')
     put(sh,'S87',v='',f=ns['P76'].findtext(q('f')))
     for date,raw in [('P75','S86'),('P76','S87')]:
         putc(date,date,'',quote_date(raw))
-    for ref,session in [('P67','P75'),('P70','P76')]:
+    for ref,session,raw in [('P67','P75','S90'),('P70','P76','S91')]:
         initial=ns[ref].findtext(q('f'))
-        putc(ref,ref,'Awaiting Bloomberg',f'IF({session}=$X$2,{initial},"Awaiting Bloomberg")')
+        assert raw not in ns
+        put(sh,raw,v='',f=f'IF({session}=$X$2,{initial},"")')
+        putc(ref,ref,'Awaiting Bloomberg',f'IFERROR(IF(AND(ISNUMBER({raw}),{raw}>0),{raw},"Awaiting Bloomberg"),"Awaiting Bloomberg")')
     putc('P72','P72','Awaiting prices','IF(AND(P75=$X$2,P76=$X$2,COUNT(P69,P70)=2,MIN(P69,P70)>0),P69/P70-1,"Awaiting prices")')
     putc('P73','P73','Awaiting prices','IF(P65="","Enter IPO price",IF(AND(P75=$X$2,COUNT(P69,P65)=2,MIN(P69,P65)>0),P69/P65-1,"Awaiting prices"))')
     xfs.set('count',str(len(xfs)))
@@ -185,16 +333,47 @@ def extend_sheet(sh,styles,size):
     for r in list(range(223,231))+list(range(236,264)):
         for c in 'IJKL':
             if c+str(r) in ns:invalidate(ns[c+str(r)])
-    ns['S10'].find(q('f')).text=ns['S10'].findtext(q('f')).replace('MIN(TODAY()-8,$S$17)','TODAY()-8')
+    ns['S10'].find(q('f')).text=ns['S10'].findtext(q('f')).replace("MIN(TODAY()-8,$S$17)","'AH Recent'!$J$2")
     ns['S12'].find(q('f')).text=ns['S12'].findtext(q('f')).replace('COUNT($S$18:$S$20)=3','COUNT($S$18:$S$20)=3,$X$3>0,ISNUMBER(INDEX($I$8:$I$'+str(stop)+',$X$3))')
     sort(sh)
+def live_preview(raw,live):
+    """Only the dated, stored opening view may seed the sector bars."""
+    from reflow_monitors import c
+    doc=ET.fromstring(raw)
+    cells=nodes(live)
+    sub=b'LiveSubsectorChanges' in raw
+    rows=list(range(37,45) if sub else range(6,15))
+    if sub:rows=[i for i in rows if value(cells.get('G'+str(i)))]
+    for kind,col in [('str','G'),('num','H')]:
+        area='cat' if kind=='str' else 'val'
+        ref=next(doc.iter(c(area))).find(c(kind+'Ref'))
+        assert ref is not None
+        for cache in list(ref.findall(c(kind+'Cache'))):ref.remove(cache)
+        if value(cells['B4'])!='Stored':continue
+        cache=ET.SubElement(ref,c(kind+'Cache'))
+        if kind=='num':ET.SubElement(cache,c('formatCode')).text='0.00%'
+        ET.SubElement(cache,c('ptCount'),val=str(len(rows)))
+        for idx,i in enumerate(rows):
+            cell=cells.get(col+str(i));v=value(cell)
+            if not v or (kind=='num' and cell.get('t','n')!='n'):continue
+            point=ET.SubElement(cache,c('pt'),idx=str(idx))
+            ET.SubElement(point,c('v')).text=v
+    return ET.tostring(doc)
+
 def update(source,dest,root):
     root=Path(root)
     with zipfile.ZipFile(source) as z,zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as out:
         wb,_,sm=maps({p:z.read(p)for p in ['xl/workbook.xml','xl/_rels/workbook.xml.rels']})
         sh,md,styles=[ET.fromstring(z.read(p))for p in (sm['AH'],sm['Market Data'],'xl/styles.xml')]
         delta=ET.fromstring(z.read(sm['AH Delta']))
+        from desk_performance import rewrite
+        live=ET.fromstring(z.read(sm['IPO Live']))
         size=quotes(md,delta)
+        daily_tape(md,live,root)
+        # The dependency audit assumes no iterative calculation.
+        calc=wb.find(q('calcPr'))
+        calc.set('iterate','0');calc.set('calcMode','auto');calc.set('fullCalcOnLoad','1')
+        for attr in ('iterateCount','iterateDelta'):calc.attrib.pop(attr,None)
         extend_sheet(sh,styles,size)
         edits={sm['AH']:sh,sm['Market Data']:md,sm['AH Delta']:delta,'xl/styles.xml':styles}
         drawing='xl/drawings/monitor_drawing2.xml'
@@ -212,20 +391,29 @@ def update(source,dest,root):
             for column,header in zip(columns,HEADERS):column.set('name',header)
             columns.set('count','13');edits[entry]=table
         assert len(edits)==6
+        edits[sm['IPO Live']]=live
+        edits['xl/workbook.xml']=wb
         for p in z.namelist():
             if p in edits:out.writestr(p,ET.tostring(edits[p]))
             elif p == sm['AH Recent']:
                 raw=z.read(p)
                 raw,n=re.subn(rb"OR\(AH!\$E\$4&lt;&gt;\"Bloomberg\",IFERROR\('AH Delta'!\$W\$\d+='AH Delta'!\$N\$\d+,FALSE\)\)",b'AH!$E$4&lt;&gt;"Bloomberg"',raw)
                 assert n==2*size,n
-                out.writestr(p,raw)
+                recent=ET.fromstring(raw)
+                calendar_block(recent)
+                out.writestr(p,ET.tostring(recent))
             elif p in (sm['Chart Data'],sm['AH Compare'],sm['AH Reference'],sm['Database']):
                 raw=uncache(z.read(p),p==sm['Database'])
                 if p==sm['AH Compare']:
                     # Reject stale histories even when the offline file is old.
                     raw,count=re.subn(rb"MIN\(TODAY\(\)-8,INDEX\('AH Delta'!\$N\$3:\$N\$\d+,\$[A-Z]+\$2\)\)",b'TODAY()-8',raw)
                     assert count==4,count
+                if p!=sm['Database']:
+                    key=next(k for k in ['AH Reference','Chart Data','AH Compare'] if sm[k]==p)
+                    raw=rewrite(raw,lambda c,r,f:chart_precision(key,c,r,f))
                 out.writestr(p,raw)
+            elif p.startswith('xl/charts/') and p.endswith('.xml') and b"'IPO Live'!" in z.read(p):
+                out.writestr(p,live_preview(z.read(p),live))
             elif p.startswith('xl/charts/') and p.endswith('.xml') and any(k in z.read(p) for k in (b'!AHMarket',b'!AHCompare',b'!AHChart')):
                 chart=ET.fromstring(z.read(p))
                 for series in chart.iter('{http://schemas.openxmlformats.org/drawingml/2006/chart}numRef'):

@@ -36,7 +36,7 @@ with zipfile.ZipFile(after) as z:
         assert f'BDP($A{r},"PX_CLOSE_1D")' in md[f'B{r}'].findtext(q('f'))
         assert f'BDP($A{r},"LAST_PRICE")' in md[f'BV{r}'].findtext(q('f'))
     code_array = array(md, 'A', 8, 739)
-    inputs = {"'MARKET DATA'!" + f'{c}8:{c}739': array(md, c, 8, 739) for c in ['A', 'C', 'D', 'BV', 'BW']}
+    inputs = {"'MARKET DATA'!" + f'{c}8:{c}739': array(md, c, 8, 739) for c in ['A', 'C', 'D', 'BV', 'BW', 'CH']}
     functions = {c: compile_formula(live[c+'8'].findtext(q('f'))) for c in 'CDE'}
     orders = [list(range(732)), list(reversed(range(732)))]
     orders.append(sorted(range(732), key=lambda i: float(inputs["'MARKET DATA'!BW8:BW739"][i,0]) if isinstance(inputs["'MARKET DATA'!BW8:BW739"][i,0], (int,float)) else -999, reverse=True))
@@ -44,7 +44,7 @@ with zipfile.ZipFile(after) as z:
     for order in orders:
         for idx in order:
             args = dict(inputs, A8=code_array[idx,0], B5='Sector')
-            for col, src in [('C','C'), ('D','BV'), ('E','BW')]:eq(calc(functions[col], args), inputs[f"'MARKET DATA'!{src}8:{src}739"][idx,0])
+            for col, src in [('C','C'), ('D','CH'), ('E','BW')]:eq(calc(functions[col], args), inputs[f"'MARKET DATA'!{src}8:{src}739"][idx,0])
     for idx in range(732):
         eq(calc(functions['C'], dict(inputs, A8=code_array[idx,0], B5='Subsector')), inputs["'MARKET DATA'!D8:D739"][idx,0])
     report['live_rows'] = 732; report['sort_orders'] = 4
@@ -57,7 +57,7 @@ with zipfile.ZipFile(after) as z:
     for last,prev,want in [(102,100,.02),(1.9,2,-.05),(10,10,0),(10,0,'Unavailable'),(0,10,'Unavailable'),(None,10,'Unavailable'),(10,'Unavailable','Unavailable')]:
         eq(calc(daily, {'BV8':last or '', 'B8':prev}),want)
     # Bloomberg external replies are mocked; formula mode/IPO guards are real.
-    prior = compile_formula(md['B8'].findtext(q('f')).replace('BDP($A8,"PX_CLOSE_1D")','ZZ1').replace('TODAY()','ZZ2'))
+    prior = compile_formula(md['B8'].findtext(q('f')).replace('BDP($A8,"PX_CLOSE_1D")','ZZ1').replace('AH!$X$2','ZZ2'))
     for mode, today, reply, snapshot, want in [('Bloomberg',50000,20,9,20),('Stored',50000,20,9,9),('Bloomberg',44000,20,9,'No prior close'),('Stored',50000,20,'','Unavailable')]:
         eq(calc(prior, {'A8':'3660 HK Equity',"'IPO LIVE'!B4":mode,'ZZ1':reply,'ZZ2':today,'BS8':snapshot}),want)
     for r in list(range(6,15))+list(range(37,45)):
@@ -67,6 +67,28 @@ with zipfile.ZipFile(after) as z:
             fn=compile_formula(live[f'{col}{r}'].findtext(q('f')))
             args=dict(inputs,**{f'G{r}':typed(live[f'G{r}']),'H34':typed(live['H34'])})
             eq(calc(fn,args),typed(live[f'{col}{r}']))
+    # Cached preview values and Excel's live chart ranges must name the same groups.
+    from reflow_monitors import c as chart_tag
+    bar_count=0
+    for name in z.namelist():
+        if not name.startswith('xl/charts/') or not name.endswith('.xml'):continue
+        blob=z.read(name)
+        if b"'IPO Live'!" not in blob:continue
+        bar_count+=1
+        rows=range(37,45) if b'LiveSubsectorChanges' in blob else range(6,15)
+        labels=[i for i in rows if value(live['G'+str(i)])]
+        element=E.fromstring(blob)
+        for kind,source in [('strCache','G'),('numCache','H')]:
+            cache=next(element.iter(chart_tag(kind)))
+            assert int(cache.find(chart_tag('ptCount')).get('val'))==len(labels)
+            indexed={int(pt.get('idx')):pt.findtext(chart_tag('v')) for pt in cache.findall(chart_tag('pt'))}
+            for idx,i in enumerate(labels):
+                v=typed(live[source+str(i)])
+                if source=='G':assert indexed[idx]==v
+                elif isinstance(v,(int,float)):eq(float(indexed[idx]),v)
+                else:assert idx not in indexed
+    assert bar_count==2
+    report['stored_sector_charts']=bar_count
     # The live A/H tape now has its own 210-observation replay.
     assert len([n for n in ah if re.fullmatch(r'C(?:[89]|[1-9][0-9]|1[0-9]{2}|20[0-9]|21[0-7])',n)and value(ah[n])])==210
     report['ah_pairs'] = 210
