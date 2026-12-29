@@ -44,6 +44,8 @@ def refresh(root=ROOT,cutoff=None):
                 if len(body)>1050000:break
         rows=parse_day(day,body.decode('latin1'))
         source[dt]={c:rows[c] for c in sorted(universe) if c in rows}
+        if dt==cutoff and (root/'data/ai_chain.json').exists():
+            refresh_ai_turnover(root,dt,rows)
     roster={x['code']:x for x in price['stocks']}
     from refresh_ah_history import kline,fetch
     for code,profile in saved['profiles'].items():
@@ -90,3 +92,22 @@ def build(root,price,saved=None):
     if any(not sources.get(c,'').startswith('https://') for c in codes):raise ValueError('Missing peer source')
     price.update(stocks=list(stocks.values()),sources=sources,profiles=saved['profiles'],groups=saved['groups'],turnover_from=dates[0])
     return price
+
+
+def refresh_ai_turnover(root,session,quotation):
+    # The AI screen uses a single dated HKEX traded value. Peer trades
+    # separately requires 20 observations for both legs.
+    from market_universe import histories
+    from ah_universe_full import broader
+    p=Path(root)/'data/ai_chain.json'
+    data=json.loads(p.read_text())
+    if data['session']>session:return
+    codes={r['code'] for r in histories(root)['pairs']+broader(root)}
+    def amount(c):return quotation.get(c,[None,None])[1]
+    if len(quotation)<1450:raise ValueError('Incomplete HKEX turnover sheet')
+    data.update(session=session,url=QUOTES.format(date.fromisoformat(session).strftime('%y%m%d')),
+                pairTurnover={c:amount(c) for c in sorted(codes)})
+    for row in data['rows']:row['turnover']=amount(row['code'])
+    tmp=p.with_suffix('.tmp')
+    tmp.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+    tmp.replace(p)

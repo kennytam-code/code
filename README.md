@@ -1,6 +1,6 @@
 # HK IPO desk files
 
-**29 December 2026** · Closing prices through **23 December 2026**
+**29 December 2026** · Excel A/H live via Bloomberg · HTML prices through **23 December 2026**
 
 [Download Excel](https://github.com/kennytam-code/code/raw/refs/heads/main/HK_IPO_Database_v1.xlsx) · [Download HTML](https://github.com/kennytam-code/code/raw/refs/heads/main/hk_ipo_dashboard.html) · [Download ZIP](https://github.com/kennytam-code/code/raw/refs/heads/main/hk_ipo_dashboard.zip) · [Python updater](https://github.com/kennytam-code/code/raw/refs/heads/main/hk_ipo.py)
 
@@ -11,12 +11,15 @@ Open the downloaded HTML in a browser. If the shared drive blocks HTML, transfer
 | Database and Screener | 542 IPOs, including Rayson (6800) |
 | Pipeline | Six dated offers and six hearing-stage issuers in the active view |
 | IPO Live | 732 securities, 716 current daily changes |
-| A/H | 210 pairs with premium changes and the daily long H / short A return in column M |
+| A/H | 210 live pairs with H 1D, A 1D and long H / short A in F:H |
+| HTML AI chain | 128 stocks, 14 stages, HKEX turnover for 28 December |
 | HTML Peer trades | 12 industry groups, company differences, turnover filters and paired return charts |
 
-**AH column M** subtracts the A-share return from the H-share return using each previous close. H +2% and A −2% give +4.00% before FX and costs. Set E4 to Bloomberg for live prices. The H-code checker is in N60.
+**Excel AH** opens in Bloomberg mode. H is the daily H return less the A return. Both quotes must be from today. H +6.74% and A +3.60% give +3.14% before FX and costs. Only the IPO premium in M is fixed. The manual H-code checker is in N60.
 
-The default turnover cutoff is HK$20m per day over 20 sessions. Both stocks must qualify. Prices in the dashboard are saved closes. Live quotes in Excel require the Bloomberg add-in and appropriate permissions.
+**HTML A/H & AI chain** includes a turnover screen and direct links to dual-listed charts. The HK$20m screen uses trading value on 28 December.
+
+For Peer trades, the default turnover cutoff is HK$20m per day over 20 sessions. Both stocks must qualify. Prices in the dashboard are saved closes. Live quotes in Excel require the Bloomberg add-in and appropriate permissions.
 
 [Desk instructions](READ_ME_FIRST.txt) · [Maintenance handover](_ipo_db/START_HERE.md) · [Release details](_ipo_db/data/release_state.json)
 

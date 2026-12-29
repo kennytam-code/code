@@ -2,7 +2,7 @@
   "release_date": "2026-12-29",
   "data_release_date": "2026-12-23",
   "handover": "START_HERE.md",
-  "source_review": "data/desk_review_20261229.json",
+  "source_review": "data/desk_live_review_20261229.json",
   "counts": {
     "database_screener": 542,
     "live_universe": 732,
@@ -19,7 +19,13 @@
     "html_peer_listed_profiles": 31,
     "html_eligible_group_comparisons_at_20m": 24,
     "html_eligible_legacy_pairs_at_20m": 31,
-    "html_peer_listed_stocks_including_other_pairs": 88
+    "html_peer_listed_stocks_including_other_pairs": 88,
+    "html_ai_companies": 128,
+    "html_ai_groups": 14,
+    "html_ai_paired": 45,
+    "html_ai_at_20m": 95,
+    "html_ai_paired_at_20m": 35,
+    "html_all_pairs_at_20m": 135
   },
   "dates": {
     "pipeline_status_checked": "2026-12-24",
@@ -35,7 +41,9 @@
     "ah_fx": "2026-12-23",
     "csi300": "2026-12-23",
     "peer_prices": "2026-12-23",
-    "peer_turnover_start": "2026-11-26"
+    "peer_turnover_start": "2026-11-26",
+    "ai_chain_turnover": "2026-12-28",
+    "excel_ah": "Live Bloomberg. The only fixed premium is at offer. Other snapshot dates denote offline HTML or non-AH tables."
   },
   "validation": {
     "date": "2026-12-29",
@@ -58,16 +66,20 @@
       "dependency_scan_with_reserved_output_ranges",
       "peer_profile_sources_and_filters",
       "daily_pair_formulas",
-      "ah_price_and_fx_window",
-      "visible_number_comparison"
+      "live_session_price_replay",
+      "current_date_controls",
+      "ai_universe_filter",
+      "ai_chart_jump",
+      "ai_filtered_comparison",
+      "html_liquid_pairs"
     ],
-    "formula_inventory": 164252,
+    "formula_inventory": 164884,
     "historical_numeric_parity": 20673,
     "price_legs_matched": 420,
-    "premium_change_checks": 630,
+    "premium_change_checks": "630 dated HTML changes checked against source observations, Excel live history references inspected separately",
     "sort_checks": {
       "bloomberg_terminal_tested": false,
-      "numeric_checks": 14926,
+      "numeric_checks": 10293,
       "live_rows": 732,
       "sort_orders": 4,
       "ah_pairs": 210
@@ -75,7 +87,7 @@
     "detail_chart_renders": 17640,
     "two_panel_controls": 630,
     "standalone": {
-      "data_files": 281,
+      "data_files": 282,
       "modules": 119,
       "standalone_builders": 2,
       "compiles": true,
@@ -85,19 +97,21 @@
     "html_zip_parity": true,
     "bloomberg_terminal_tested": false,
     "desktop_excel_interactive_sort_tested": false,
-    "desktop_scope": "27 December diagnostic copy only. No live add-in. Final 29 December workbook checked offline with package, dependency, formula, source and display tests.",
+    "desktop_scope": "Final workbook offline tests only, no live terminal or interactive Excel validation.",
     "ah_selector_cases": 1712,
     "common_benchmark_bases": 210,
-    "chart_comparison_premiums": 3635,
+    "chart_comparison_premiums": null,
     "group_averages": 36,
     "visible_saved_errors": 0,
     "broken_references": 0,
-    "hidden_na": "65 intentional cells on AH Compare for 13 dates on 3759. A and H capitalisation issue ex-dates diverged. Checked against data/ah_entitlement_reviews.json.",
+    "hidden_na": "No saved errors. Live series use NA() for unavailable points after recalculation.",
     "hkex_peer_close_comparisons": 1760,
     "dependency_cycles": 0,
     "modeled_bloomberg_output_blocks": 3153,
     "long_h_short_a": 210,
-    "ipo_premiums_rebuilt": 71
+    "ipo_premiums_rebuilt": 71,
+    "ah_daily_live_replays": 210,
+    "chart_cache": "No stale numeric chart points. Live BDH source bindings checked for all four comparison lines."
   },
   "known_limits": {
     "taxonomy": "Framework reviewed and retained; confirmed assignment errors in 2477 and 2321 remain recommendations, not applied changes. See data/taxonomy_review_20261016.json.",
@@ -105,35 +119,36 @@
     "undated_visible_lockup_events": 0,
     "earlier_review": "The earlier review flagged 273 financial cells and 119 investor aliases. No claim of a new primary-source audit of the entire history.",
     "live": "16 of 732 lack current quotes. Stale marks for 2479 and 6611 and 14 absent marks are unavailable in Stored mode. The Database retains dated observations for 2479 and 6611.",
-    "ah_coverage": "210 matched A/H pairs as of 23 December. Histories for 135 additions begin in December 2025 where traded. No synthetic IPO premiums.",
-    "ah_caps": "Two Bloomberg share-class requests per pair in live mode. Units, FX timing, entitlements and the actual responses require a Bloomberg terminal.",
+    "ah_coverage": "210 pairs. Excel uses Bloomberg for prices and history. 71 verified input anchors. Missing offers stay blank. HTML prices are saved as at 23 December.",
+    "ah_caps": "Two Bloomberg share-class cap requests only for the selected issuer. The terminal must confirm entitlements and units.",
     "performance": "Default All retains live valuation calls. Selected narrows coverage. Gating is checked in formulas. No live Bloomberg timings or live terminal error reproduction.",
     "pipeline": "Dates are expected and remain subject to HKEX announcements. The six dated offers have no IPO returns.",
     "market_dates": "Use actual filed and retrieved observation dates. Historical lock-up sample ends 2 October 2026. Original data limitations and outstanding missing fields still apply.",
     "peer_scope": "HTML requires 20 traded observations and HK$20m average daily turnover by default. 0600 and 1686 qualify at HK$5m. 6678 has an indicative listing date only. Returns exclude cash dividends.",
     "circular_warning": "No circular path detected in saved formulas or modeled history and valuation output blocks. Original live warning could not be reproduced on this Mac. Add-in output, other workbooks and actual session settings remain untested.",
-    "daily_spread": "Daily H minus A local price returns on equal initial notionals. Excludes FX, financing, fees, dividends and stock loan costs. Each previous close follows its own market calendar."
+    "daily_spread": "Session price return on H less session price return on A, equal notionals. LAST_PRICE and PX_CLOSE_1D. Both LAST_UPDATE_DT fields must be today. Holidays, suspended lines or missing permissions can leave a dash. No FX, dividend, financing or trading cost adjustment.",
+    "ai_chain": "Research universe of 128 HK lines. HKEX daily traded value for 28 December is a one-session screen, separate from 20-session peer liquidity. Not an exhaustive index. Only dual listings with matching H and A codes carry premium charts."
   },
   "deliverables": {
     "HK_IPO_Database_v1.xlsx": {
-      "bytes": 10048972,
-      "sha256": "3718777ce07714924abc5889f8bcb329a7cf56844f71522f8835458af9a13206"
+      "bytes": 9760282,
+      "sha256": "ae970ebb4d3640a52433d036c34aa21e9d2b341120f7747840a4584ff98581bf"
     },
     "hk_ipo_dashboard.html": {
-      "bytes": 4571433,
-      "sha256": "f908a1e19c356686c5bbb612e27507bc579617c3e7c3d4d6ff850d2d06f9cb81"
+      "bytes": 4589356,
+      "sha256": "429337868c70fb6464f4b555e810eda816d0a1f35a4e9e60b682e1c11303fc73"
     },
     "hk_ipo_dashboard.zip": {
-      "bytes": 3329300,
-      "sha256": "0891c152dc4d6feb4433cba96e94b10ee36d20f24341663fb097f974d7cf2c11"
+      "bytes": 3338562,
+      "sha256": "f2e3ac09fb188af7f3c7d85ec295aa1e8e5d3d2a0615fa4cd112142650b13064"
     },
     "hk_ipo.py": {
-      "bytes": 17766904,
-      "sha256": "47dc7308df87015d9c0c5c5d6f44088a87fc62ed5db6d0f40ff6bc270ccc45f0"
+      "bytes": 17787244,
+      "sha256": "1d6953c147fc843e51aa49b89f86dbdd4ae5f2758d6d2427c5bb458d8eee53be"
     },
     "READ_ME_FIRST.txt": {
-      "bytes": 4068,
-      "sha256": "55807022d631058504d9bc8bdf1a8b28289adf7dd5503cc4ecd398869a818fab"
+      "bytes": 3366,
+      "sha256": "3b1131eb7080b7638d39cc3eab237df86f37c817dbbaa0d4b96a916a828002b7"
     }
   },
   "publication": {
@@ -155,29 +170,29 @@
       "/",
       "/_ipo_db/TO_NOMURA/"
     ],
-    "verification": "Match the root and desk file hashes to deliverables in this manifest. Use Git history for the containing commit.",
-    "date": "2026-12-24",
-    "commit": "cb346f6d75f04fe94d736fee0615301819dcb364",
+    "date": "2026-12-29",
+    "verification": "Compare SHA-256 against deliverables in both locations. The containing commit is in Git history.",
+    "commit": "1f8d756871f64c6471fa5142c5c89ced6242ec64",
     "deliverables": {
       "HK_IPO_Database_v1.xlsx": {
-        "bytes": 10436206,
-        "sha256": "a0a6abf1cfb65fcad0593a3310adbe36d089ed287ad1aae0c16c8dc38f862be7"
+        "bytes": 10048972,
+        "sha256": "3718777ce07714924abc5889f8bcb329a7cf56844f71522f8835458af9a13206"
       },
       "hk_ipo_dashboard.html": {
-        "bytes": 4541714,
-        "sha256": "c9da8a89e78998176fca54ec80e52243ebada5fc31950cb268414925ced8cf58"
+        "bytes": 4571433,
+        "sha256": "f908a1e19c356686c5bbb612e27507bc579617c3e7c3d4d6ff850d2d06f9cb81"
       },
       "hk_ipo_dashboard.zip": {
-        "bytes": 3310280,
-        "sha256": "41e8d582dcacc4e14383b839935a4c7b256ff837b8088215aba3ec882a2fcaef"
+        "bytes": 3329300,
+        "sha256": "0891c152dc4d6feb4433cba96e94b10ee36d20f24341663fb097f974d7cf2c11"
       },
       "hk_ipo.py": {
-        "bytes": 17728888,
-        "sha256": "9db0b489040d63a41d29e9ffd9c506b56a10d0e8f9d958867e31d48638ba7b98"
+        "bytes": 17766904,
+        "sha256": "47dc7308df87015d9c0c5c5d6f44088a87fc62ed5db6d0f40ff6bc270ccc45f0"
       },
       "READ_ME_FIRST.txt": {
-        "bytes": 3457,
-        "sha256": "3b02eb8a4cebc06336458d224030c65fd38a8e69a3cdddf166966d9eeddc7627"
+        "bytes": 4068,
+        "sha256": "55807022d631058504d9bc8bdf1a8b28289adf7dd5503cc4ecd398869a818fab"
       }
     }
   }

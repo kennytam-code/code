@@ -13,7 +13,9 @@ Use the files in `TO_NOMURA/`:
 | `READ_ME_FIRST.txt` | Desk controls and update instructions. |
 
 Database and Screener cover 542 IPOs. IPO Live has 716 daily returns across 732 securities.
-AH covers 210 pairs. Column M shows the daily return on equal notionals long H and short A before currency moves and costs. Use E4 for quote mode, H4 for chart history and N60 for the H-code checker.
+Excel AH streams Bloomberg quotes for 210 pairs. F and G show the daily H and A returns. H is long H minus A. I:L show the live premium and changes. Only M is fixed at IPO. N60 is the H-code checker.
+
+The HTML HK AI chain screen covers 128 companies across 14 stages. It uses 28 December turnover with a default HK$20m filter. The premium charts are dated 23 December.
 
 The HTML includes 12 peer groups and 161 confirmed historical lock-up events.
 The pipeline was reviewed on 24 December. See [desk controls](TO_NOMURA/READ_ME_FIRST.txt) for coverage and the saved dates.

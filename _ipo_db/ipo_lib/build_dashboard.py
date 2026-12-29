@@ -319,6 +319,29 @@ table { font-variant-numeric: tabular-nums; }
   border-bottom: 1px solid var(--line); }
 .tbl td { padding: 5px 9px; border-bottom: 1px solid var(--line); }
 .ah-select { border: 0; background: transparent; color: var(--text-primary); padding: 0; text-align: left; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.ah-pages,.chain-summary{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ah-pages{border-bottom:1px solid var(--line);margin:2px 0 14px}
+.ah-pages button{border:0;border-radius:0;font-size:15px;padding:9px 2px;background:none;color:var(--text-secondary);font-weight:600;border-bottom:2px solid transparent}
+.ah-pages button[aria-pressed=true]{color:var(--text-primary);border-color:var(--brand)}
+.chain-summary{font-size:12px;padding:5px 1px 12px;color:var(--text-secondary)}
+.chain-summary #ai-count{color:var(--text-primary);font-weight:600}
+.chain-summary button{margin-left:auto}
+#ai-table{max-height:70vh;overflow:auto;border:1px solid var(--line)}
+#ai-table th{position:sticky;top:0;z-index:2;background:var(--surface-2)}
+#ai-table table{width:100%;font-size:13px}
+#ai-table td{font-variant-numeric:tabular-nums;padding:9px 11px}
+#ai-table td:first-child{color:var(--text-secondary);font-size:12px}
+#ai-table .new-stage td{border-top:1.5px solid var(--line)}
+#ai-table a,.chain-summary a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+#ai-table .chart-link{color:var(--text-primary);background:var(--surface-2);padding:4px 8px;white-space:nowrap}
+#ai-table tr:hover td{background:var(--surface-2)}
+#ah [hidden]{display:none!important}
+#ai-table .chart-link,#ah-reset,#ai-reset,#ai-compare{font:inherit;font-size:12px;line-height:18px;border:1px solid var(--line);border-radius:4px;padding:4px 10px;color:var(--text-primary);background:var(--surface-1);cursor:pointer}
+#ai-table .chart-link{border:0;background:transparent;color:var(--text-primary);font-weight:600;padding:2px 0}
+#ai-table .chart-link:hover,#ah-reset:hover,#ai-reset:hover,#ai-compare:hover{text-decoration:underline;text-underline-offset:3px}
+#ai-compare:disabled{opacity:.45;cursor:default}
+#ah button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#ai-table .new-stage td:first-child{font-weight:600;color:var(--text-primary)}
 #ah-tbl tr.selected td { background: var(--surface-2); font-weight: 600; }
 #lockup-tbl tr.selected td { background: var(--surface-2); font-weight: 600; }
 #lockup-tbl table { table-layout: auto; width: 100%; min-width: 1280px; }
@@ -1115,13 +1138,94 @@ const ahDeals = (DATA.market_deals || deals).filter(d => d.a_share_code).map(d =
     classReview: /share-scale/.test(s.exclusion || "") && !s.entitlement_review};
 });
 let selectedAhCode = "3986";
+const chainInfo=DATA.aiChain,chainCodes=new Set(chainInfo.rows.map(r=>r.code));
+const dualMap=new Map(ahDeals.map(d=>[d.code,d]));
+let chainSelected=new Set();
+const cleanTicker=t=>t.toLowerCase().trim().replace(/\s*(hk|ch|ss|sz)(\s+equity)?$/,'').trim();
 function ahMatches(d){
-  const q=($("#ah-find")?.value||"").trim().toLowerCase();
+  const q=cleanTicker($('#ah-find').value),u=$('#ah-universe').value;
+  if(u==='custom'&&!chainSelected.has(d.code))return false;
+  if((u==='ai'||u==='liquidai')&&!chainCodes.has(d.code))return false;
+  if((u==='liquid'||u==='liquidai')&&!(chainInfo.pairTurnover[d.code]>=2e7))return false;
   if(/^\d{6}$/.test(q))return d.a_share_code.split('.')[0]===q;
   if(/^\d{4,5}$/.test(q)&&ahDeals.some(x=>Number(x.code)===Number(q)))return Number(d.code)===Number(q);
   return !q||[d.code,d.a_share_code,d.name].some(t=>String(t).toLowerCase().includes(q));
 }
-$("#ah-find").addEventListener("input",()=>{redrawAHTab();comparisonPages.ah=0;renderAHComparison();});
+function unfilterAH(){
+  $('#ah-sec').value=$('#ah-compare-sector').value='';fillAhSubs();
+  $('#ah-universe').value='all';$('#ah-when').value='now';
+}
+function pairSearch(){
+  const q=cleanTicker($('#ah-find').value);
+  if(/^\d{4,6}$/.test(q)&&ahDeals.some(d=>q.length===6?d.a_share_code.split('.')[0]===q:+d.code===+q))unfilterAH();
+  redrawAHTab();comparisonPages.ah=0;renderAHComparison();
+}
+$('#ah-find').addEventListener('input',pairSearch);
+$('#ah-reset').onclick=()=>{unfilterAH();$('#ah-find').value='';pairSearch();};
+$('#ah-universe').onchange=()=>{$('#ah-find').value='';redrawAHTab();comparisonPages.ah=0;renderAHComparison();};
+function chainRows(){
+  const q=cleanTicker($('#ai-find').value),stage=$('#ai-stage').value,kind=$('#ai-kind').value,min=+$('#ai-min').value;
+  const rows=chainInfo.rows.filter(s=>{
+    const d=dualMap.get(s.code);
+    if(/^\d{4,6}$/.test(q))return q.length===6?d?.a_share_code.split('.')[0]===q:+s.code===+q;
+    return (!stage||stage===s.group)&&(!kind||(kind==='dual')===!!d)&&(!min||s.turnover>=min)&&(!q||[s.name,s.code,s.role,s.group,d?.a_share_code,d?.name].join(' ').toLowerCase().includes(q));
+  });
+  const mode=$('#ai-sort').value;
+  if(mode==='code')rows.sort((a,b)=>a.code.localeCompare(b.code));
+  else if(mode==='turnover')rows.sort((a,b)=>b.turnover-a.turnover);
+  else rows.sort((a,b)=>chainStages.indexOf(a.group)-chainStages.indexOf(b.group)||b.turnover-a.turnover);
+  return rows;
+}
+const chainStages=Array.from(new Set(chainInfo.rows.map(s=>s.group)));
+for(const stage of chainStages)$('#ai-stage').add(new Option(stage,stage));
+function showMarketScreen(ai){
+  $('#hk-chain').hidden=!ai;$('#ah-pair-panel').hidden=ai;
+  $('#ah-pairs-view').setAttribute('aria-pressed',String(!ai));$('#ah-chain-view').setAttribute('aria-pressed',String(ai));
+  if(ai)drawChain();else {redrawAHTab();renderAHComparison();}
+}
+function drawChain(){
+  const items=chainRows(),n=items.filter(s=>dualMap.has(s.code)).length;
+  $('#ai-count').textContent=`${items.length} HK stocks  ·  ${n} A/H pairs`;
+  $('#ai-source').href=chainInfo.url;
+  $('#ai-source').textContent='HKEX turnover · '+chainInfo.session;
+  $('#ai-compare').disabled=!n;
+  const tbl=document.createElement('table');tbl.className='tbl';
+  tbl.innerHTML='<thead><tr><th>Supply chain</th><th>HK</th><th>Company</th><th>Product</th><th class="num">HK$m traded</th><th>A code</th><th>A/H history</th></tr></thead>';
+  const body=tbl.createTBody();
+  let group='';
+  for(const s of items){
+    const d=dualMap.get(s.code),row=body.insertRow();row.dataset.code=s.code;
+    if(group!==s.group&&$('#ai-sort').value==='stage')row.className='new-stage';
+    group=s.group;
+    const cell=(str,cl='')=>{const td=row.insertCell();td.className=cl;td.textContent=str;return td;};
+    cell(s.group);cell(s.code);
+    const link=document.createElement('a');link.href=s.source;link.target='_blank';link.rel='noopener';link.textContent=s.name;
+    cell('').append(link);cell(s.role);
+    cell(s.turnover==null?'—':(s.turnover/1e6).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}),'num');
+    cell(d?d.a_share_code.split('.')[0]:'—');
+    if(!d){cell('—');continue;}
+    const go=document.createElement('button');go.type='button';go.className='chart-link';go.textContent='Chart →';
+    go.onclick=()=>{unfilterAH();$('#ah-find').value=s.code;selectedAhCode=s.code;showMarketScreen(false);};
+    cell('').append(go);
+  }
+  $('#ai-table').replaceChildren(items.length?tbl:document.createTextNode('No matching stocks. Clear filters or lower the turnover minimum.'));
+}
+$('#ah-pairs-view').onclick=()=>showMarketScreen(false);
+$('#ah-chain-view').onclick=()=>showMarketScreen(true);
+$('#ai-find').oninput=()=>{
+  if(/^\d{4,6}$/.test(cleanTicker($('#ai-find').value))){$('#ai-stage').value='';$('#ai-min').value='0';$('#ai-kind').value='';}
+  drawChain();
+};
+for(const id of ['stage','min','kind','sort'])$('#ai-'+id).onchange=()=>{if(/^\d{4,6}$/.test(cleanTicker($('#ai-find').value)))$('#ai-find').value='';drawChain();};
+$('#ai-reset').onclick=()=>{$('#ai-stage').value=$('#ai-kind').value=$('#ai-find').value='';$('#ai-min').value='20000000';$('#ai-sort').value='stage';drawChain();};
+$('#ai-compare').onclick=()=>{
+  chainSelected=new Set(chainRows().map(s=>s.code).filter(c=>dualMap.has(c)));
+  if(!chainSelected.size)return;
+  unfilterAH();$('#ah-find').value='';$('#ah-custom').hidden=false;$('#ah-universe').value='custom';
+  selectedAhCode=chainSelected.values().next().value;showMarketScreen(false);selectAHScope();
+  $('#ah-compare-chart').scrollIntoView({block:'center'});
+};
+
 function renderSelectedAH() {
   const d = ahDeals.find(d => d.code === selectedAhCode);
   if (!d) {for(const id of ["#ah-history","#ah-history-title","#ah-selected-metrics","#ah-history-note"])$(id).textContent="";return;}
@@ -1150,7 +1254,7 @@ function redrawAHTab() {
   $("#chart-ah").innerHTML = "";
   if (ah.length) divergingBars($("#chart-ah"), ah, {});
   else $("#chart-ah").innerHTML = "<p class='note'>no A+H pairs in this slice</p>";
-  $("#ah-note").textContent = `${rows.length} pairs · ${ahAll.length} with premium data`;
+  $("#ah-note").textContent = `${rows.length} pairs · ${ahAll.length} with premium data`+(['liquid','liquidai','custom'].includes($('#ah-universe').value)?' · HK turnover '+DATA.aiChain.session:'');
   $("#ah-stock").innerHTML = rows.map(d => `<option value="${d.code}">${d.name} (${d.code})</option>`).join("");
   if (!rows.some(d => d.code === selectedAhCode)) selectedAhCode = rows.length ? rows[0].code : "";
   $("#ah-tbl").innerHTML = `<table class="tbl"><thead><tr><th>Compare</th><th>Name</th><th>H</th><th>A</th>
@@ -3313,7 +3417,7 @@ h2,#ah h2{padding-left:0;letter-spacing:-.015em;font-size:19px;margin-bottom:7px
 <header class="top">
   <h1>HK IPO</h1>
   <nav id="tabs">
-    <a data-tab="screener" class="active">Screener</a><a data-tab="market">Market</a><a data-tab="ah">A / H</a><a data-tab="lockup">Lock-up</a><a data-tab="peers">Peer trades</a><a data-tab="cs">Cornerstones</a><a data-tab="sm">Stabilisers</a><a data-tab="pipeline">Pipeline</a><a data-tab="table">All deals</a>
+    <a data-tab="screener" class="active">Screener</a><a data-tab="market">Market</a><a data-tab="ah">A/H &amp; AI chain</a><a data-tab="lockup">Lock-up</a><a data-tab="peers">Peer trades</a><a data-tab="cs">Cornerstones</a><a data-tab="sm">Stabilisers</a><a data-tab="pipeline">Pipeline</a><a data-tab="table">All deals</a>
   </nav>
   <span class="asof">Close · %%MKTDATE%%</span>
   <button class="theme" id="theme" aria-label="Change colour theme" title="Change colour theme">◐</button>
@@ -3347,13 +3451,30 @@ h2,#ah h2{padding-left:0;letter-spacing:-.015em;font-size:19px;margin-bottom:7px
 </section>
 
 <section id="ah">
-  <h2>A/H monitor</h2>
+  <div class="ah-pages">
+    <button type="button" id="ah-pairs-view" aria-pressed="true">A/H pairs</button>
+    <button type="button" id="ah-chain-view" aria-pressed="false">HK AI chain</button>
+  </div>
+  <div id="hk-chain" hidden>
+    <div class="filters chain-controls">
+      <label>Find stock <input type="search" id="ai-find" placeholder="Code or name" autocomplete="off"></label>
+      <label>Supply chain <select id="ai-stage"><option value="">All stages</option></select></label>
+      <label>HK turnover <select id="ai-min"><option value="0">All names</option><option value="5000000">HK$5m+</option><option selected value="20000000">HK$20m+</option><option value="100000000">HK$100m+</option></select></label>
+      <label>Listing <select id="ai-kind"><option value="">All HK</option><option value="dual">A/H pairs</option><option value="other">No paired A line</option></select></label>
+      <label>Sort by <select id="ai-sort"><option value="stage">Supply chain</option><option value="turnover">Turnover</option><option value="code">HK code</option></select></label>
+      <button type="button" id="ai-reset">Reset</button>
+    </div>
+    <div class="chain-summary"><span id="ai-count"></span><a id="ai-source" target="_blank" rel="noopener"></a><button type="button" id="ai-compare">Compare A/H pairs</button></div>
+    <div class="scroll" id="ai-table"></div>
+  </div>
+  <div id="ah-pair-panel">
   <p class="sub">Close · %%AHSNAPSHOT%%</p>
   <div class="filters"><label>Table premium <select id="ah-when">
       <option value="now">A premium — snapshot</option>
       <option value="ipo">A premium — at IPO (vs H offer)</option></select></label>
-    <label>sector <select id="ah-sec"></select></label>
-    <label>Subsector <select id="ah-sub"></select></label></div>
+    <label>Universe <select id="ah-universe"><option value="all">All A/H pairs</option><option value="liquid">HK$20m+ turnover</option><option value="ai">AI chain</option><option value="liquidai">AI · HK$20m+</option><option id="ah-custom" value="custom" hidden>AI selection</option></select></label>
+    <label>Sector <select id="ah-sec"></select></label>
+    <label>Subsector <select id="ah-sub"></select></label><button id="ah-reset" type="button">Reset</button></div>
   <div class="filters"><label>Find pair <input id="ah-find" type="search" autocomplete="off" placeholder="H code, A code or name" style="width:180px"></label><label>Company <select id="ah-stock"></select></label><label>History <select id="ah-horizon"><option value="Max">All available history</option><option value="1M">Last month</option><option value="3M">Last 3 months</option><option value="6M">Last 6 months</option><option value="1Y">Last year</option><option value="3Y">Last 3 years</option><option value="First3M">First 3 months</option></select></label><label>Price view <select id="ah-detail-mode"><option value="hkd">A / H prices in HKD</option><option value="performance">A / H price action + CSI 300</option><option value="around">Around H listing + CSI 300</option></select></label></div>
   <h3 id="ah-history-title"></h3>
   <div id="ah-selected-metrics" class="ah-desk-metrics"></div>
@@ -3366,6 +3487,7 @@ h2,#ah h2{padding-left:0;letter-spacing:-.015em;font-size:19px;margin-bottom:7px
   <div class="comparison-pager" id="ah-compare-pager" hidden><button id="ah-compare-prev" type="button" aria-label="Previous A/H lines">Previous</button><span id="ah-compare-page" aria-live="polite"></span><button id="ah-compare-next" type="button" aria-label="Next A/H lines">Next</button></div>
   <details id="ah-comparison"><summary>Premium ranking · filtered pairs</summary><div class="chart"><div id="chart-ah"></div></div></details>
   <div id="ah-drivers" hidden></div>
+  </div>
 </section>
 
 <section id="lockup">
@@ -3749,7 +3871,7 @@ def main():
                 f"missing from KEEP, so it never reached the embed")
     from peer_groups import build as build_peer_groups
     from pipeline_dedupe import status_asof
-    raw = {"as_of": as_of, "pipeline_asof": status_asof(ROOT), "deals": deals, "pipe": pipe, "cfg": cfg,
+    raw = {"aiChain": json.loads((ROOT/"data/ai_chain.json").read_text()), "as_of": as_of, "pipeline_asof": status_asof(ROOT), "deals": deals, "pipe": pipe, "cfg": cfg,
                        "market_deals":[{k:d.get(k) for k in ["code","name","sector","subsector","a_share_code","ipo_date"]} for d in market_deals(ROOT)]+[{k:r[k] for k in ("code","name","a_share_code","sector","subsector","history_start")} for r in extra], "peer_pairs":build_peer_groups(ROOT,json.loads((ROOT/"data/peer_pairs.json").read_text())), "hk_stocks":json.loads((ROOT/"data/hk_stock_universe.json").read_text())["stocks"], "ah_asof":study["asof"], "ahpaths": paths, "ahstudy": ahstudy, "ah_reference":reference, "hpaths": hpaths, "cs_league": league,
                        "stab_league": smleague, "lockups": lockups}
     import base64, gzip

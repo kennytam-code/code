@@ -60,25 +60,25 @@ with zipfile.ZipFile(root/'out/HK_IPO_Database_v1.xlsx') as z:
         vs=rec['history'];eq(a['h_price'],vs[-1][1]);eq(a['a_price'],vs[-1][2])
         assert all(x[5]<=x[0] and x[6]<=x[0] for x in vs)
         assert all(x[0]<y[0] for x,y in zip(vs,vs[1:]))
-        observations+=len(vs);now=premium(code,vs[-1]);eq(typed(ah['I'+str(i)]),now)
+        observations+=len(vs);now=premium(code,vs[-1]);assert value(ah['I'+str(i)])=='—' and '$AE$3:' in ah['I'+str(i)].findtext(q('f'))
         eq(web['ahstudy'][code]['latest_premium_pct'],now*100)
         if code in book:eq(book[code]['a_premium_now'],now)
         for end,col,desc,target in [('2026-12-22','J','delta1','AD'),('2026-12-16','K','delta7','D'),('2026-11-23','L','delta1m','E')]:
             x=next(x for x in reversed(vs) if x[0]<=end);p=premium(code,x)
-            eq(typed(ah[col+str(i)]),100*(now-p));eq(typed(delta[target+str(j)]),p)
+            assert value(ah[col+str(i)])=='—' and f'${target}$3:' in ah[col+str(i)].findtext(q('f'));assert f'W{j}<>AH!$X$2' in delta[target+str(j)].findtext(q('f'))
             eq(web['ahstudy'][code][desc],100*(now-p));edates[(desc,x[0])]+=1
-        for col in ['A','B','D','E','F','G','H','I','J','K','L']:
+        for col in ['A','B','D','E','F','G','M','I','J','K','L']:
             assert f'$C{i}' in ah[col+str(i)].findtext(q('f'))
         for col,src in [('A','Q'),('D','R')]:
             anchor=5+70*(j-3);f=recent[col+str(anchor)].find(q('f'))
             assert f"'Market Data'!${src}${j}," in f.text and f.get('ref') is None and f.get('t')!='array'
-            assert f"'AH Delta'!$W${j}='AH Delta'!$N${j}" in f.text and 'BDH(' in f.text
+            assert f"'AH Delta'!$W${j}='AH Delta'!$N${j}" not in f.text and 'BDH(' in f.text
         for col in ('AE','AI','AS'):
             assert f'$A${anchor}:$A${anchor+64}' in delta[col+str(j)].findtext(q('f')),(j,col)
         assert typed(md['X'+str(j)])==typed(delta['H'+str(j)])==start
         assert typed(md['Y'+str(j)])==typed(delta['I'+str(j)])==len(rec['h_history'])
         ext[start]=rec['h_history'][0];start+=len(rec['h_history']);ext[start-1]=rec['h_history'][-1]
-    print('PASS 716 returns. 210 pair identities and two closing legs. 630 premium changes.',dict(edates),observations)
+    print('PASS 716 returns. 210 pair identities and two closing legs. 630 HTML premium changes and live Excel reference paths.',dict(edates),observations)
     selected={}
     for _,n in E.iterparse(z.open(sm['AH History'])):
         if n.tag!=q('row'):continue
@@ -100,7 +100,7 @@ with zipfile.ZipFile(root/'out/HK_IPO_Database_v1.xlsx') as z:
     for i in range(5,547):
         c=value(db['A'+str(i)])
         if c in recs:
-            eq(typed(db['BT'+str(i)]),nowby[c]);assert '$I$217' in db['BT'+str(i)].findtext(q('f'))
+            assert value(db['BT'+str(i)])in('',None,'—');assert '$I$217' in db['BT'+str(i)].findtext(q('f'))
     stockset={x.get('expected_code') for x in web['pipe']};assert {'6678','3671','6155','3257','9875','3917'}<=stockset and '6800' not in stockset and not set(book)&stockset
     assert len(web['pipe'])==20
     for r in read('batches/latest_listed_review_20261215.json')['deals']:

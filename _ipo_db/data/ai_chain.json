@@ -1,0 +1,1242 @@
+{
+  "session": "2026-12-28",
+  "url": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261228e.htm",
+  "rows": [
+    {
+      "group": "Chip design",
+      "code": "6082",
+      "name": "Biren",
+      "role": "GPU clusters",
+      "turnover": 715200191,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042200045.pdf#page=10"
+    },
+    {
+      "group": "Chip design",
+      "code": "9903",
+      "name": "Iluvatar CoreX",
+      "role": "Training and inference GPUs",
+      "turnover": 473773164,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042701284.pdf#page=11"
+    },
+    {
+      "group": "Chip design",
+      "code": "0600",
+      "name": "AXERA",
+      "role": "Edge AI processors",
+      "turnover": 6825054,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0130/2026013000009.pdf"
+    },
+    {
+      "group": "Chip design",
+      "code": "1256",
+      "name": "ESWIN Computing",
+      "role": "Display ICs and RISC-V computing",
+      "turnover": 1096340,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0928/2026092800035.pdf"
+    },
+    {
+      "group": "Chip design",
+      "code": "1385",
+      "name": "Shanghai Fudan",
+      "role": "FPGAs and embedded processors",
+      "turnover": 47982900,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=1385"
+    },
+    {
+      "group": "Chip design",
+      "code": "0501",
+      "name": "OMNIVISION",
+      "role": "Camera image sensors",
+      "turnover": 9122810,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100089.pdf"
+    },
+    {
+      "group": "Chip design",
+      "code": "3277",
+      "name": "GPIXEL",
+      "role": "Industrial image sensors",
+      "turnover": 104152363,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900047.pdf"
+    },
+    {
+      "group": "Chip design",
+      "code": "3661",
+      "name": "SG MICRO",
+      "role": "Analog and power management ICs",
+      "turnover": 151932492,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0617/2026061700162.htm"
+    },
+    {
+      "group": "Chip design",
+      "code": "2676",
+      "name": "NOVOSENSE",
+      "role": "Signal and isolation ICs",
+      "turnover": 7808255,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1128/2025112800015.pdf"
+    },
+    {
+      "group": "Chip design",
+      "code": "1304",
+      "name": "FORTIOR",
+      "role": "Motor and fan control chips",
+      "turnover": 25100345,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0630/2025063000015.pdf"
+    },
+    {
+      "group": "Foundry & packaging",
+      "code": "0981",
+      "name": "SMIC",
+      "role": "Logic wafer fabrication",
+      "turnover": 5103649641,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032601294.pdf#page=23"
+    },
+    {
+      "group": "Foundry & packaging",
+      "code": "1347",
+      "name": "Hua Hong",
+      "role": "Specialty wafer processes",
+      "turnover": 1684325464,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032602730.pdf"
+    },
+    {
+      "group": "Foundry & packaging",
+      "code": "2249",
+      "name": "Nexchip",
+      "role": "Display and imaging foundry",
+      "turnover": 3457736,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000123.pdf"
+    },
+    {
+      "group": "Foundry & packaging",
+      "code": "0522",
+      "name": "ASMPT",
+      "role": "Die bonding and packaging equipment",
+      "turnover": 265740675,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=522"
+    },
+    {
+      "group": "Foundry & packaging",
+      "code": "0537",
+      "name": "RIGOL",
+      "role": "Test instruments and oscilloscopes",
+      "turnover": 5015114,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000023.pdf"
+    },
+    {
+      "group": "Memory & storage",
+      "code": "6809",
+      "name": "Montage",
+      "role": "Server memory interface chips",
+      "turnover": 402536318,
+      "source": "https://www.montage-tech.com/Memory_Interface/DDR5_Server"
+    },
+    {
+      "group": "Memory & storage",
+      "code": "3986",
+      "name": "GigaDevice",
+      "role": "Flash memory and controllers",
+      "turnover": 320320803,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100035.pdf"
+    },
+    {
+      "group": "Memory & storage",
+      "code": "9976",
+      "name": "LONGSYS",
+      "role": "Storage modules and SSDs",
+      "turnover": 39637908,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083100047.pdf"
+    },
+    {
+      "group": "Memory & storage",
+      "code": "3223",
+      "name": "Ingenic",
+      "role": "Automotive processors and memory",
+      "turnover": 3680750,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0817/2026081700003.pdf"
+    },
+    {
+      "group": "Memory & storage",
+      "code": "2701",
+      "name": "NSING TECH",
+      "role": "Memory chips and controllers",
+      "turnover": 65574280,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300049.pdf"
+    },
+    {
+      "group": "PCB equipment & materials",
+      "code": "9630",
+      "name": "CFMEE · 芯碁微装",
+      "role": "Direct imaging for PCB and chip patterning",
+      "turnover": 208912740,
+      "source": "https://www.cfmee.cn/about.html"
+    },
+    {
+      "group": "PCB equipment & materials",
+      "code": "3200",
+      "name": "Han’s CNC",
+      "role": "PCB drilling and routing machines",
+      "turnover": 64493596,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0129/2026012900019.pdf"
+    },
+    {
+      "group": "PCB equipment & materials",
+      "code": "1377",
+      "name": "DTECH",
+      "role": "Precision drills for circuit boards",
+      "turnover": 33777270,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081901497_c.pdf#page=7"
+    },
+    {
+      "group": "PCB equipment & materials",
+      "code": "0148",
+      "name": "KINGBOARD HLDG",
+      "role": "Laminates and circuit boards",
+      "turnover": 351477970,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=148"
+    },
+    {
+      "group": "PCB equipment & materials",
+      "code": "1888",
+      "name": "KB LAMINATES",
+      "role": "Copper-clad laminates",
+      "turnover": 751052192,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=1888"
+    },
+    {
+      "group": "Circuit boards",
+      "code": "2476",
+      "name": "Victory Giant",
+      "role": "Accelerator and switch boards",
+      "turnover": 295812790,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0413/2026041300005.pdf"
+    },
+    {
+      "group": "Circuit boards",
+      "code": "1989",
+      "name": "Delton",
+      "role": "Server and network boards",
+      "turnover": 46361224,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0312/2026031200003.pdf"
+    },
+    {
+      "group": "Circuit boards",
+      "code": "2384",
+      "name": "DSBJ",
+      "role": "Flexible circuits and auto components",
+      "turnover": 48238355,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1020/2026102000017.pdf"
+    },
+    {
+      "group": "Circuit boards",
+      "code": "3228",
+      "name": "Kinwong",
+      "role": "Automotive and communications boards",
+      "turnover": 48979782,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0921/2026092100035.pdf"
+    },
+    {
+      "group": "Circuit boards",
+      "code": "6951",
+      "name": "CCTC",
+      "role": "Multilayer boards and IC substrates",
+      "turnover": 93141103,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000323.pdf"
+    },
+    {
+      "group": "Optics & interconnect",
+      "code": "3308",
+      "name": "ZJ InnoLight",
+      "role": "High-speed data centre transceivers",
+      "turnover": 1370686942,
+      "source": "https://www.innolight.com/en/goods/solution/30.html"
+    },
+    {
+      "group": "Optics & interconnect",
+      "code": "9856",
+      "name": "Ligent",
+      "role": "Optical access and data links",
+      "turnover": 64523738,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400007.pdf"
+    },
+    {
+      "group": "Optics & interconnect",
+      "code": "6166",
+      "name": "CIG",
+      "role": "Optical modules and broadband gateways",
+      "turnover": 437527446,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1020/2025102000019.pdf"
+    },
+    {
+      "group": "Optics & interconnect",
+      "code": "1191",
+      "name": "Crealights",
+      "role": "Optical transceivers",
+      "turnover": 146856203,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800079.pdf"
+    },
+    {
+      "group": "Optics & interconnect",
+      "code": "6869",
+      "name": "YOFC",
+      "role": "Optical fibre and cable",
+      "turnover": 2368070922,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=6869"
+    },
+    {
+      "group": "Optics & interconnect",
+      "code": "3355",
+      "name": "FS.COM",
+      "role": "Optical networking and switches",
+      "turnover": 3372734,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031300015.pdf"
+    },
+    {
+      "group": "Optics & interconnect",
+      "code": "9981",
+      "name": "WOER",
+      "role": "High-speed copper cables",
+      "turnover": 6242104,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500092.htm"
+    },
+    {
+      "group": "Optics & interconnect",
+      "code": "2475",
+      "name": "Luxshare ICT",
+      "role": "Connectors, cables and assembly",
+      "turnover": 169251129,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000097.pdf"
+    },
+    {
+      "group": "Optics & interconnect",
+      "code": "1879",
+      "name": "Xizhi",
+      "role": "Photonic interconnect and computing",
+      "turnover": 82151142,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042000021.pdf"
+    },
+    {
+      "group": "Servers & cooling",
+      "code": "1688",
+      "name": "Lingyi iTech · 领益智造",
+      "role": "Precision parts and thermal modules",
+      "turnover": 95346615,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0617/2026061700029.pdf"
+    },
+    {
+      "group": "Servers & cooling",
+      "code": "3296",
+      "name": "Huaqin",
+      "role": "Server and device manufacturing",
+      "turnover": 55772087,
+      "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500744.pdf#page=22"
+    },
+    {
+      "group": "Servers & cooling",
+      "code": "0992",
+      "name": "Lenovo",
+      "role": "Servers and rack integration",
+      "turnover": 706450218,
+      "source": "https://lenovopress.lenovo.com/lp2226.pdf"
+    },
+    {
+      "group": "Servers & cooling",
+      "code": "0763",
+      "name": "ZTE",
+      "role": "Servers and telecom networks",
+      "turnover": 89997651,
+      "source": "https://www.zte.com.cn/global/about/magazine/zte-technologies/2024/3-en/special-topic--intelligent-computing/1.html"
+    },
+    {
+      "group": "Servers & cooling",
+      "code": "0285",
+      "name": "BYD ELECTRONIC",
+      "role": "Electronics and server assembly",
+      "turnover": 64064426,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=285"
+    },
+    {
+      "group": "Servers & cooling",
+      "code": "2050",
+      "name": "SANHUA",
+      "role": "Thermal management components",
+      "turnover": 166602398,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0613/2025061300017.pdf"
+    },
+    {
+      "group": "Servers & cooling",
+      "code": "0300",
+      "name": "MIDEA GROUP",
+      "role": "Cooling equipment and HVAC",
+      "turnover": 246302619,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0909/2024090900012.htm"
+    },
+    {
+      "group": "Power & backup",
+      "code": "2577",
+      "name": "INNOSCIENCE",
+      "role": "Gallium nitride power chips",
+      "turnover": 144464761,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1218/2024121800031.pdf"
+    },
+    {
+      "group": "Power & backup",
+      "code": "2631",
+      "name": "SICC",
+      "role": "Silicon carbide substrates",
+      "turnover": 33336874,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0811/2025081100005.pdf"
+    },
+    {
+      "group": "Power & backup",
+      "code": "2658",
+      "name": "TIANYU SEMI",
+      "role": "Silicon carbide epitaxy",
+      "turnover": 508278,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1127/2025112700013.pdf"
+    },
+    {
+      "group": "Power & backup",
+      "code": "9971",
+      "name": "BASICSEMI",
+      "role": "Silicon carbide power devices",
+      "turnover": 2604452,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062900049.pdf"
+    },
+    {
+      "group": "Power & backup",
+      "code": "2338",
+      "name": "WEICHAI POWER",
+      "role": "Backup generator engines",
+      "turnover": 85761532,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=2338"
+    },
+    {
+      "group": "Power & backup",
+      "code": "3750",
+      "name": "CATL",
+      "role": "Stationary battery storage",
+      "turnover": 574054203,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0512/2025051200005.pdf"
+    },
+    {
+      "group": "Data centres & carriers",
+      "code": "9698",
+      "name": "GDS",
+      "role": "Mainland data centre operator",
+      "turnover": 40907332,
+      "source": "https://investors.gds-services.com/static-files/bc95b3ba-8717-4a48-8f63-af293aa224b6#page=97"
+    },
+    {
+      "group": "Data centres & carriers",
+      "code": "1686",
+      "name": "SUNeVision",
+      "role": "Hong Kong data centres",
+      "turnover": 7418015,
+      "source": "https://www.newdc.sunevision.com/sunevision-data-centres/mega-idc"
+    },
+    {
+      "group": "Data centres & carriers",
+      "code": "0728",
+      "name": "China Telecom",
+      "role": "Carrier cloud and compute",
+      "turnover": 288714560,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=728"
+    },
+    {
+      "group": "Data centres & carriers",
+      "code": "0941",
+      "name": "CHINA MOBILE",
+      "role": "Telecom network and cloud",
+      "turnover": 1073110712,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=941"
+    },
+    {
+      "group": "Data centres & carriers",
+      "code": "0762",
+      "name": "CHINA UNICOM",
+      "role": "Carrier data centres",
+      "turnover": 381819562,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=762"
+    },
+    {
+      "group": "Data centres & carriers",
+      "code": "1883",
+      "name": "CITIC TELECOM",
+      "role": "Enterprise networks and hosting",
+      "turnover": 6008890,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=1883"
+    },
+    {
+      "group": "Data centres & carriers",
+      "code": "2512",
+      "name": "CLOUD FACTORY",
+      "role": "Cloud infrastructure services",
+      "turnover": null,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0605/2024060500041.pdf"
+    },
+    {
+      "group": "Cloud & platforms",
+      "code": "9988",
+      "name": "Alibaba",
+      "role": "Cloud compute and Qwen",
+      "turnover": 4075273638,
+      "source": "https://www.alibabacloud.com/en/product/pai-lingjun"
+    },
+    {
+      "group": "Cloud & platforms",
+      "code": "0700",
+      "name": "TENCENT",
+      "role": "Cloud services and Hunyuan",
+      "turnover": 5533784527,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=700"
+    },
+    {
+      "group": "Cloud & platforms",
+      "code": "9888",
+      "name": "Baidu",
+      "role": "AI Cloud and ERNIE",
+      "turnover": 577596707,
+      "source": "https://intl.cloud.baidu.com/en/product/qianfan.html"
+    },
+    {
+      "group": "Cloud & platforms",
+      "code": "3896",
+      "name": "KINGSOFT CLOUD",
+      "role": "Public and enterprise cloud",
+      "turnover": 176671954,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=3896"
+    },
+    {
+      "group": "Cloud & platforms",
+      "code": "9618",
+      "name": "JD-SW",
+      "role": "JD Cloud and retail AI",
+      "turnover": 947563146,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=9618"
+    },
+    {
+      "group": "Models & applications",
+      "code": "2513",
+      "name": "Z.ai · Zhipu",
+      "role": "GLM models and enterprise deployment",
+      "turnover": 6563598998,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=169"
+    },
+    {
+      "group": "Models & applications",
+      "code": "0100",
+      "name": "MiniMax",
+      "role": "Multimodal models and consumer apps",
+      "turnover": 9789655101,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf#page=19"
+    },
+    {
+      "group": "Models & applications",
+      "code": "0020",
+      "name": "SENSETIME-W",
+      "role": "Vision models and AI compute",
+      "turnover": 386632989,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/1220/2021122000084.htm"
+    },
+    {
+      "group": "Models & applications",
+      "code": "1024",
+      "name": "KUAISHOU-W",
+      "role": "Kling video generation",
+      "turnover": 832295228,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0126/2021012600093.htm"
+    },
+    {
+      "group": "Models & applications",
+      "code": "6682",
+      "name": "Phancy · 4Paradigm",
+      "role": "Enterprise AI platforms",
+      "turnover": 94685290,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0918/2023091800009.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "9678",
+      "name": "UNISOUND",
+      "role": "Speech and language models",
+      "turnover": 81195952,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0620/2025062000023.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "2718",
+      "name": "MININGLAMP-W",
+      "role": "Enterprise data intelligence",
+      "turnover": 158927305,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1023/2025102300005.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "2121",
+      "name": "AINNOVATION",
+      "role": "Industrial computer vision",
+      "turnover": 3065598,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0117/2022011700007.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "1384",
+      "name": "DEEPEXI TECH",
+      "role": "Enterprise software and data platforms",
+      "turnover": 164502947,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1020/2025102000015.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "1956",
+      "name": "WENGE AI",
+      "role": "Language models and data analysis",
+      "turnover": 528933105,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0617/2026061700025.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "3317",
+      "name": "XUNCE",
+      "role": "Real-time financial data systems",
+      "turnover": 327344796,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800027.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "2706",
+      "name": "HAIZHI TECH GP",
+      "role": "Graph databases and analytics",
+      "turnover": 40903372,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0205/2026020500037.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "0068",
+      "name": "MANYCORE TECH",
+      "role": "Spatial design software",
+      "turnover": 226781022,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900025.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "6636",
+      "name": "EXTREME VISION",
+      "role": "Computer vision software",
+      "turnover": 15234363,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000097.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "6608",
+      "name": "BAIRONG AI-W",
+      "role": "Financial risk models",
+      "turnover": 3617117,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0319/2021031900021.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "2438",
+      "name": "MOBVOI",
+      "role": "Voice assistants and wearables",
+      "turnover": 152649,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0416/2024041600025.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "0268",
+      "name": "KINGDEE INT'L",
+      "role": "Enterprise software and assistants",
+      "turnover": 378358386,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=268"
+    },
+    {
+      "group": "Models & applications",
+      "code": "3888",
+      "name": "KINGSOFT",
+      "role": "Office software and assistants",
+      "turnover": 133301284,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=3888"
+    },
+    {
+      "group": "Models & applications",
+      "code": "2556",
+      "name": "MARKETINGFORCE",
+      "role": "Marketing automation",
+      "turnover": 161728142,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0507/2024050700011.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "6651",
+      "name": "51WORLD",
+      "role": "Digital twins and simulation",
+      "turnover": 143389910,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800029.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "2506",
+      "name": "XUNFEIHEALTH",
+      "role": "Medical decision support",
+      "turnover": 16272417,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1218/2024121800019.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "2228",
+      "name": "XTALPI",
+      "role": "Computational drug discovery",
+      "turnover": 398624839,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0604/2024060400065.pdf"
+    },
+    {
+      "group": "Models & applications",
+      "code": "3696",
+      "name": "INSILICO",
+      "role": "Drug discovery models",
+      "turnover": 469168036,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800031.pdf"
+    },
+    {
+      "group": "Edge devices",
+      "code": "1810",
+      "name": "XIAOMI-W",
+      "role": "Smartphones and on-device AI",
+      "turnover": 3707419937,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=1810"
+    },
+    {
+      "group": "Edge devices",
+      "code": "2382",
+      "name": "SUNNY OPTICAL",
+      "role": "Camera lenses and modules",
+      "turnover": 270137507,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=2382"
+    },
+    {
+      "group": "Edge devices",
+      "code": "6613",
+      "name": "Lens Technology",
+      "role": "Device enclosures and cover glass",
+      "turnover": 80641369,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0630/2025063000031.pdf"
+    },
+    {
+      "group": "Edge devices",
+      "code": "2018",
+      "name": "AAC TECH",
+      "role": "Audio and precision components",
+      "turnover": 154669868,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=2018"
+    },
+    {
+      "group": "Edge devices",
+      "code": "1478",
+      "name": "Q TECH",
+      "role": "Camera modules",
+      "turnover": 28038726,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=1478"
+    },
+    {
+      "group": "Edge devices",
+      "code": "9611",
+      "name": "LONGCHEER",
+      "role": "Smartphone design and assembly",
+      "turnover": 2127395,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0114/2026011400011.pdf"
+    },
+    {
+      "group": "Edge devices",
+      "code": "2636",
+      "name": "TRANSSION",
+      "role": "Smartphones for emerging markets",
+      "turnover": 7892662,
+      "source": "https://iis.aastocks.com/20261007/12364441-0.PDF"
+    },
+    {
+      "group": "Edge devices",
+      "code": "0638",
+      "name": "FIBOCOM",
+      "role": "Wireless and smart modules",
+      "turnover": 8201183,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1014/2025101400007.pdf"
+    },
+    {
+      "group": "Edge devices",
+      "code": "3268",
+      "name": "MEIG",
+      "role": "Cellular smart modules",
+      "turnover": 3672217,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700019.pdf"
+    },
+    {
+      "group": "Edge devices",
+      "code": "2391",
+      "name": "TUYA-W",
+      "role": "Connected-device platform",
+      "turnover": 50600,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0622/2022062200189.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "9660",
+      "name": "Horizon Robotics",
+      "role": "Driver-assistance processors",
+      "turnover": 781994681,
+      "source": "https://www.horizon.auto/en/solutions/horizon-journey"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "2533",
+      "name": "Black Sesame",
+      "role": "Automotive computing chips",
+      "turnover": 23811896,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0731/2024073100015.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "6880",
+      "name": "Momenta",
+      "role": "Driving software",
+      "turnover": 5566941,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062900057.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "2026",
+      "name": "PONY-W",
+      "role": "Robotaxis and autonomous trucks",
+      "turnover": 25716585,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1028/2025102800087.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "2525",
+      "name": "HESAI-W",
+      "role": "Automotive lidar",
+      "turnover": 402442069,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0908/2025090800017.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "2498",
+      "name": "ROBOSENSE",
+      "role": "Lidar and perception",
+      "turnover": 46977768,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1227/2023122700027.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "1274",
+      "name": "IMOTIONTECH",
+      "role": "Driving controllers",
+      "turnover": 42589,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1212/2023121200019.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "2431",
+      "name": "MINIEYE",
+      "role": "Driver-assistance systems",
+      "turnover": 557807,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1217/2024121700015.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "1511",
+      "name": "UISEE TECH",
+      "role": "Autonomous vehicle systems",
+      "turnover": 1271617,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0512/2026051200147.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "7687",
+      "name": "EACON",
+      "role": "Autonomous mining trucks",
+      "turnover": 5518040,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0629/2026062900135.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "3881",
+      "name": "CIDI",
+      "role": "Autonomous commercial vehicles",
+      "turnover": 20602559,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1211/2025121100007.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "9868",
+      "name": "XPENG-W",
+      "role": "Driver assistance and electric cars",
+      "turnover": 474217707,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0625/2021062500039.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "2015",
+      "name": "LI AUTO-W",
+      "role": "In-car AI and driver assistance",
+      "turnover": 296482455,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0803/2021080300011.pdf"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "9866",
+      "name": "NIO-SW",
+      "role": "Electric cars and driving software",
+      "turnover": 76032639,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=9866"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "1211",
+      "name": "BYD COMPANY",
+      "role": "Electric cars and driver assistance",
+      "turnover": 1016069951,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=1211"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "0175",
+      "name": "GEELY AUTO",
+      "role": "Vehicle platforms and driver assistance",
+      "turnover": 425967319,
+      "source": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sc_lang=en&sym=175"
+    },
+    {
+      "group": "Autonomous driving",
+      "code": "9863",
+      "name": "LEAPMOTOR",
+      "role": "Electric cars and vehicle electronics",
+      "turnover": 146879146,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0920/2022092000023.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "9880",
+      "name": "UBTECH ROBOTICS",
+      "role": "Humanoid robots",
+      "turnover": 716679767,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1219/2023121900021.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "9615",
+      "name": "MECH-MIND ROBOT",
+      "role": "3D vision for robots",
+      "turnover": 9937248,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400017.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "2715",
+      "name": "ESTUN",
+      "role": "Industrial robots and motion control",
+      "turnover": 43564214,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700017.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "2432",
+      "name": "DOBOT-100",
+      "role": "Collaborative robots",
+      "turnover": 56672429,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1213/2024121300029.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "3752",
+      "name": "ROKAE ROBOTICS",
+      "role": "Industrial robots",
+      "turnover": 9624644,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000033.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "1021",
+      "name": "HUAYAN ROBOTICS",
+      "role": "Collaborative robots",
+      "turnover": 30157985,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0320/2026032000035.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "6871",
+      "name": "ROBOTPHOENIX",
+      "role": "Parallel robots",
+      "turnover": 972205,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0508/2026050800015.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "2590",
+      "name": "GEEKPLUS-W",
+      "role": "Warehouse robots",
+      "turnover": 113969878,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0630/2025063000025.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "6106",
+      "name": "SEER TECH",
+      "role": "Mobile robot controllers",
+      "turnover": 59945042,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500013.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "1236",
+      "name": "LDROBOT",
+      "role": "Robotics sensors",
+      "turnover": 2386860,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043000099.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "2692",
+      "name": "ZHAOWEI",
+      "role": "Miniature drives and gearing",
+      "turnover": 150988472,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700015.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "2729",
+      "name": "GALAXIS TECH",
+      "role": "Warehouse automation",
+      "turnover": 217172951,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0316/2026031600013.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "6600",
+      "name": "ONEROBOTICS",
+      "role": "Consumer robotics",
+      "turnover": 28451674,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800167.pdf"
+    },
+    {
+      "group": "Robotics",
+      "code": "2618",
+      "name": "JD LOGISTICS",
+      "role": "Warehouse automation operator",
+      "turnover": 135962949,
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0517/2021051700091.pdf"
+    }
+  ],
+  "pairTurnover": {
+    "6127": 124722835,
+    "6821": 158609364,
+    "6680": 138953353,
+    "9696": 53597320,
+    "1880": 39655999,
+    "2315": 216248319,
+    "2402": 4311846,
+    "0300": 246302619,
+    "2465": 229619828,
+    "6936": 13779652,
+    "6693": 90186776,
+    "2865": 20920832,
+    "3750": 574054203,
+    "1276": 125334918,
+    "2603": 8364540,
+    "3288": 36310087,
+    "2050": 166602398,
+    "2648": 29605407,
+    "1304": 25100345,
+    "6613": 80641369,
+    "2631": 33336874,
+    "0638": 8201183,
+    "6031": 51293268,
+    "6166": 437527446,
+    "9927": 24776694,
+    "0699": 30264298,
+    "2579": 11420082,
+    "2676": 7808255,
+    "2691": 35797802,
+    "0501": 9122810,
+    "3986": 320320803,
+    "9611": 2127395,
+    "9980": 18438041,
+    "2768": 5847764,
+    "3200": 64493596,
+    "2714": 132039447,
+    "6809": 402536318,
+    "0470": 25586605,
+    "9981": 6242104,
+    "2715": 43564214,
+    "2692": 150988472,
+    "3268": 3672217,
+    "1989": 46361224,
+    "2701": 65574280,
+    "2476": 295812790,
+    "3296": 55772087,
+    "2493": 2491542,
+    "1187": 1218948,
+    "1081": 99695076,
+    "6067": 15824252,
+    "3661": 151932492,
+    "1688": 95346615,
+    "9630": 208912740,
+    "0668": 33203676,
+    "0537": 5015114,
+    "2475": 169251129,
+    "6951": 93141103,
+    "1377": 33777270,
+    "6745": 27917065,
+    "2249": 3457736,
+    "3308": 1370686942,
+    "3223": 3680750,
+    "9976": 39637908,
+    "9607": 6392640,
+    "2636": 7892662,
+    "2384": 48238355,
+    "3228": 48979782,
+    "6727": 14075008,
+    "3757": 21204617,
+    "9969": 34497468,
+    "3347": 45673665,
+    "9989": 2412430,
+    "3759": 234672946,
+    "9995": 122047927,
+    "6690": 171182922,
+    "0038": 14268600,
+    "0107": 8594805,
+    "0168": 113819914,
+    "0177": 52896351,
+    "0187": 4107090,
+    "0317": 29729940,
+    "0323": 4064228,
+    "0338": 6435080,
+    "0347": 3009916,
+    "0358": 121466009,
+    "0386": 250368290,
+    "0390": 42195546,
+    "0525": 8468880,
+    "0548": 6521380,
+    "0553": 2588992,
+    "0564": 18500170,
+    "0568": 314555464,
+    "0588": 1447330,
+    "0598": 28573092,
+    "0670": 23831954,
+    "0719": 3352150,
+    "0728": 288714560,
+    "0753": 37736657,
+    "0763": 89997651,
+    "0811": 5873000,
+    "0857": 483578072,
+    "0874": 12932600,
+    "0883": 1108494608,
+    "0895": 660325,
+    "0902": 103691595,
+    "0914": 55546122,
+    "0916": 45643914,
+    "0921": 21767140,
+    "0939": 1468544881,
+    "0941": 1073110712,
+    "0956": 62465580,
+    "0981": 5103649641,
+    "0991": 52939878,
+    "0995": 43150556,
+    "0998": 231598852,
+    "1033": 10154310,
+    "1053": 9204750,
+    "1055": 41784550,
+    "1057": 6129220,
+    "1065": 3572330,
+    "1071": 71232743,
+    "1072": 23597204,
+    "1088": 472339155,
+    "1108": 458470,
+    "1138": 162684727,
+    "1157": 28405996,
+    "1171": 213480591,
+    "1186": 55677848,
+    "1211": 1016069951,
+    "1288": 1292996359,
+    "1330": 7954420,
+    "1336": 172430862,
+    "1339": 206685870,
+    "1347": 1684325464,
+    "1349": 3525445,
+    "1375": 5486600,
+    "1385": 47982900,
+    "1398": 1120395575,
+    "1456": 5332070,
+    "1513": 15518030,
+    "1528": 1002011,
+    "1618": 5418215,
+    "1635": 13617710,
+    "1658": 211222385,
+    "1766": 322408759,
+    "1772": 180454772,
+    "1776": 47239173,
+    "1787": 138860246,
+    "1800": 36898065,
+    "1812": 1012607,
+    "1816": 272680544,
+    "1858": 4620253,
+    "1877": 18600321,
+    "1898": 170003359,
+    "1919": 261785389,
+    "1963": 12870920,
+    "1988": 54175235,
+    "2009": 3317635,
+    "2016": 10892069,
+    "2039": 22786758,
+    "2068": 550195,
+    "2196": 24350674,
+    "2202": 137590522,
+    "2208": 25150317,
+    "2218": 887050,
+    "2238": 7751707,
+    "2318": 1092333961,
+    "2333": 68256525,
+    "2338": 85761532,
+    "2359": 555652788,
+    "2600": 145965601,
+    "2601": 206775278,
+    "2607": 14074284,
+    "2611": 62762950,
+    "2628": 563801340,
+    "2727": 19570000,
+    "2866": 17069609,
+    "2880": 3490553,
+    "2883": 42960191,
+    "2899": 624512738,
+    "3328": 690424711,
+    "3369": 8120725,
+    "3606": 132485997,
+    "3618": 118054625,
+    "3678": 2612165,
+    "3866": 21442230,
+    "3898": 314122138,
+    "3908": 65541746,
+    "3958": 14074936,
+    "3968": 480339668,
+    "3969": 83128590,
+    "3988": 917754150,
+    "3993": 132247932,
+    "3996": 12967567,
+    "6030": 193607093,
+    "6066": 19843508,
+    "6099": 19186762,
+    "6160": 448019143,
+    "6178": 12127355,
+    "6185": 34057855,
+    "6196": 5035745,
+    "6198": 56608905,
+    "6655": 72978683,
+    "6806": 9461556,
+    "6818": 17725650,
+    "6826": 583571,
+    "6865": 6198280,
+    "6869": 2368070922,
+    "6881": 84910842,
+    "6886": 36908310
+  }
+}

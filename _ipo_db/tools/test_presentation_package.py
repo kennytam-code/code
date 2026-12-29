@@ -86,7 +86,7 @@ with zipfile.ZipFile(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'out/HK_IPO_
     assert value(db['BJ'+str(i)])=='Unavailable' and value(db['BL'+str(i)])=='Unavailable'
     assert db['BJ'+str(i)].find(q('f')).text==f"'Valuation Data'!L{8+(i-5)*8}"
   if name=='Lock-up':lock=cells(doc)
-  if name=='AH':assert value(cells(doc)['E4'])=='Stored'
+  if name=='AH':assert all(value(cells(doc)[pos])=='Bloomberg' for pos in ['E4','H4'])
   if name=='Valuation Data':
    requests=[n.find(q('f')).text for n in doc.iter(q('c')) if n.find(q('f')) is not None and 'BQL(' in n.find(q('f')).text]
    assert len(requests)==5*len(deals)+7

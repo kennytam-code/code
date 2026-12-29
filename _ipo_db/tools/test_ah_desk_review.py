@@ -81,23 +81,19 @@ with zipfile.ZipFile(book) as z:
  assert distinct=={'2315':'2025-12-10','9969':'2022-09-21','9995':'2022-03-31'},distinct
  print('PASS 210 shared benchmark bases and end dates.',distinct)
  chart=E.fromstring(next(z.read(p) for p in z.namelist() if p.startswith('xl/charts/') and b'!AHCompare1Dates' in z.read(p)))
- count=0
- for ser,src in zip(chart.iter(c('ser')),['B4','N28','N29','N30']):
-  code=value(ah[src]);r=rec[code];rows=r['h_history'];rv=review_for(code,root)
-  expected={p[0]:adjusted_premium(rv,p) for p in r['history']}
-  def pts(tag):
-   return {int(n.get('idx')):float(n.findtext(c('v'))) for n in ser.find(c(tag)).iter(c('pt'))}
-  x=pts('xVal');y=pts('yVal');assert len(x)==len(rows) and len(y)==len(expected),(code,len(y),len(expected))
-  for i,(dt,_) in enumerate(rows):
-   assert x[i]==serial(dt)
-   if dt in expected:near(y[i],expected[dt]);count+=1
-   else:assert i not in y
- print('PASS four named chart series and',count,'dated premiums.')
+ assert len(list(chart.iter(c('ser'))))==4
+ for idx,ser in enumerate(chart.iter(c('ser')),1):
+  for part,label in [('xVal','Dates'),('yVal','Premium')]:
+   child=ser.find(c(part))
+   assert ('!AHCompare'+str(idx)+label) in next(child.iter(c('f'))).text
+   assert not list(child.iter(c('numCache')))
+ print('PASS four named Bloomberg chart series, no saved price points.')
  for row,start,n,cat in [(222,223,8,'D'),(235,236,28,'E')]:
   for r in range(start,start+n):
    members=[i for i in range(8,218) if value(ah[cat+str(i)])==value(ah['A'+str(r)])]
    assert len(members)==typed(ah['H'+str(r)])
    for col in 'IJKL':
-    vs=[typed(ah[col+str(i)]) for i in members];vs=[v for v in vs if isinstance(v,(int,float))]
-    near(sum(vs)/len(vs),typed(ah[col+str(r)]))
- print('PASS all 36 sector and subsector summaries. No live terminal used.')
+    cell=ah[col+str(r)]
+    assert not value(cell)
+    assert 'AVERAGEIF(' in cell.findtext(q('f')) and f'${cat}$8:${cat}$217' in cell.findtext(q('f')) and f'${col}$8:${col}$217' in cell.findtext(q('f'))
+ print('PASS all 36 sector and subsector summary ranges. No live terminal used.')

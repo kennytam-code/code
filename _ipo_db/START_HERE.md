@@ -4,25 +4,33 @@ Read this file, then `data/release_state.json`. The latest instruction wins over
 older dated entries in `MAINTENANCE.md`. This file is intended for the next AI or
 analyst, including a session with no conversation history.
 
-## 29 December 2026 · Desk release
+## 29 December 2026 · Bloomberg-only A/H monitor
 
-The GitHub main root and TO_NOMURA copies must agree with data/release_state.json.
-Price snapshot 23 December. Pipeline review 24 December. See
-data/desk_review_20261229.json for price checks and coverage limits.
+The latest correction supersedes the source switches and column M return.
+Use the main root or TO_NOMURA release. E4 and H4 are fixed Bloomberg
+indicators. Never repopulate the current quote cells or chart caches with
+historical values. Column F is H 1D, G is A 1D and H is F minus G. Each leg
+uses LAST_PRICE, PX_CLOSE_1D and its own LAST_UPDATE_DT against TODAY().
+A missing or stale leg leaves the trade unpriced. No FX or costs in the
+trade. I is the live A premium, J:L are its changes in percentage points.
+Only M retains a fixed premium at offer. Preserve N60, the selected-pair
+share-class caps in Q7:R7, Database BT links and both chart sources.
 
-AH column M is a gross equal-notional return, long H and short A. Each leg uses
-its own local previous close. No currency change, financing or borrow. Do not
-substitute the premium delta in J. Keep the H input at N60 and the ticker match
-when sorting. Market Data BX:CB supplies stored closes, Bloomberg PX_CLOSE_1D
-and the spread. Reuse IPO Live only when both selectors are live.
+The last staged pass is ipo_lib/ah_pair_day.py after desk_performance.py.
+Run tools/test_ah_pair_day_20261229.py and tools/test_release_20261229.py
+plus the presentation, sort, desk, chart, dependency and browser checks below.
+data/ah_live_test_quotes.json is a dated offline replay only. It must never
+populate the workbook. The terminal is needed for live testing. See
+data/desk_live_review_20261229.json for the release scope.
 
-The final staged pass is ipo_lib/ah_pair_day.py after desk_performance.py.
-Run tools/test_ah_pair_day_20261229.py and tools/test_release_20261229.py in
-addition to the 27 December checks. Check A, H and HKD per CNY on all four
-comparison dates. Retain the same ECB basis when adding history. Restore any
-missing ignored batches from the prior standalone updater before building.
-Run the standalone parity check and compare its input count to the prior
-release. Do not ship a smaller history by accident.
+HTML premium history remains dated 23 December. The AI chain in
+data/ai_chain.json uses single-session HKEX turnover, dated independently.
+Review listing identities and product exposure at refresh. Update membership
+manually. peer_groups.refresh_ai_turnover updates trading values from a new
+HKEX sheet. The 20-session peer trade filter remains separate.
+
+Restore missing ignored batches from the prior verified standalone updater
+before rebuilding a fresh checkout. Verify the release hashes in both paths.
 
 ## 27 December 2026 · Prior desk review
 
@@ -30,7 +38,7 @@ Prices still end on 23 December and the dated pipeline review remains 24 Decembe
 See data/desk_review_20261227.json for tests, price sources and known limits.
 
 Run ipo_lib/desk_performance.py after ah_desk_review.
-Preserve independent AH E4 quotes and H4 history, ticker lookup after sorting,
+Preserve ticker lookup after sorting,
 the shared first comparison series and the dated Peer Chart window. Leave
 Database B2 on All by default and BBG Verify B2 Off. No terminal was connected.
 If a user sees a circular warning again, record Excel's first indicated cell,

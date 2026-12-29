@@ -1,0 +1,102 @@
+{
+  "previous": "data/desk_review_20261229.json",
+  "date": "2026-12-29",
+  "scope": "Replaces the stored-mode Excel A/H release with live sources. Does not restate the IPO database, other monitors or the offline A/H history.",
+  "excel": {
+    "columns": "F H move, G A move, H long H minus A, I live A premium, J:L changes in premium in pp, M fixed at IPO",
+    "source": "Bloomberg BDP for live prices, previous closes, quote dates, FX and selected caps. BDH for historical comparisons. Bloomberg required. No quotes copied from test files.",
+    "rules": "Session price return on H less session price return on A, equal notionals. LAST_PRICE and PX_CLOSE_1D. Both LAST_UPDATE_DT fields must be today. Holidays, suspended lines or missing permissions can leave a dash. No FX, dividend, financing or trading cost adjustment.",
+    "example": {
+      "h": "3308 HK",
+      "a": "300308 CH",
+      "H": [
+        418.2,
+        446.4
+      ],
+      "A": [
+        369.02,
+        382.32
+      ],
+      "result_pct": 3.139044381928402
+    },
+    "replay": "data/ah_live_test_quotes.json",
+    "exceptions": "Reference prices differed from actual unadjusted prior HKEX closes for 2476 and 3618. The offline check uses the raw HKEX close. Bloomberg corporate-action handling has not been observed on a terminal.",
+    "coverage": "210 offline replays and equity code joins. Derived daily returns and premium arithmetic evaluated from workbook formulas. The live add-in and timing are untested. Prior stored-mode results are superseded."
+  },
+  "html": {
+    "roster": "data/ai_chain.json",
+    "session": "2026-12-28",
+    "source": "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261228e.htm",
+    "coverage": "Research universe of 128 HK lines. HKEX daily traded value for 28 December is a one-session screen, separate from 20-session peer liquidity. Not an exhaustive index. Only dual listings with matching H and A codes carry premium charts.",
+    "screen": "Exact H or A code clears conflicting filters. No A-share price is assigned to an unpaired HK company. A/H table and comparison retain the selected stage, ticker and turnover criteria.",
+    "method": "Operating exposure assigned from issuer material and product descriptions. Diversified companies are classified by the relevant product. No claim of AI revenue share or pure-play status. No reported on-market turnover for 2512 in the session."
+  },
+  "validation": {
+    "date": "2026-12-29",
+    "checks_passed": [
+      "staged_native_build",
+      "release_cross_checks",
+      "presentation_package",
+      "native_desk",
+      "market_sort",
+      "artifact_mark_recalculation",
+      "artifact_visual_projections",
+      "ah_detail",
+      "browser_navigation",
+      "browser_peer_spreads_and_filters",
+      "bundle_parity",
+      "standalone_status",
+      "ah_desk_review",
+      "saved_error_scan",
+      "ambiguous_code_browser_cases",
+      "dependency_scan_with_reserved_output_ranges",
+      "peer_profile_sources_and_filters",
+      "daily_pair_formulas",
+      "live_session_price_replay",
+      "current_date_controls",
+      "ai_universe_filter",
+      "ai_chart_jump",
+      "ai_filtered_comparison",
+      "html_liquid_pairs"
+    ],
+    "formula_inventory": 164884,
+    "historical_numeric_parity": 20673,
+    "price_legs_matched": 420,
+    "premium_change_checks": "630 dated HTML changes checked against source observations, Excel live history references inspected separately",
+    "sort_checks": {
+      "bloomberg_terminal_tested": false,
+      "numeric_checks": 10293,
+      "live_rows": 732,
+      "sort_orders": 4,
+      "ah_pairs": 210
+    },
+    "detail_chart_renders": 17640,
+    "two_panel_controls": 630,
+    "standalone": {
+      "data_files": 282,
+      "modules": 119,
+      "standalone_builders": 2,
+      "compiles": true,
+      "parity": true
+    },
+    "delivery_hashes_verified": true,
+    "html_zip_parity": true,
+    "bloomberg_terminal_tested": false,
+    "desktop_excel_interactive_sort_tested": false,
+    "desktop_scope": "Final workbook offline tests only, no live terminal or interactive Excel validation.",
+    "ah_selector_cases": 1712,
+    "common_benchmark_bases": 210,
+    "chart_comparison_premiums": null,
+    "group_averages": 36,
+    "visible_saved_errors": 0,
+    "broken_references": 0,
+    "hidden_na": "No saved errors. Live series use NA() for unavailable points after recalculation.",
+    "hkex_peer_close_comparisons": 1760,
+    "dependency_cycles": 0,
+    "modeled_bloomberg_output_blocks": 3153,
+    "long_h_short_a": 210,
+    "ipo_premiums_rebuilt": 71,
+    "ah_daily_live_replays": 210,
+    "chart_cache": "No stale numeric chart points. Live BDH source bindings checked for all four comparison lines."
+  }
+}
