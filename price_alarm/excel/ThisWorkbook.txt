@@ -1,0 +1,13 @@
+Option Explicit
+
+Private Sub Workbook_Open()
+    PriceAlarmVBA.OnOpenDesk
+End Sub
+
+Private Sub Workbook_BeforeClose(Cancel As Boolean)
+    PriceAlarmVBA.StopAlarm
+End Sub
+
+Private Sub Workbook_AfterSave(ByVal Success As Boolean)
+    If Success Then PriceAlarmVBA.AfterDeskSave
+End Sub
