@@ -600,6 +600,16 @@ table.labtbl thead th .dot { vertical-align: 1px; }
 .ah-panel-heading>span { color:#626E7B; font-size:11px; }
 .ah-linked-panel .ah-market-legend { margin:0 0 4px; font-size:11px; gap:10px 20px; }
 .ah-linked-panel svg { display:block; width:100%; height:auto; }
+.deal-leaders {display:flex;flex-wrap:wrap;gap:6px 24px;padding:2px 0 12px;margin-bottom:6px;border-bottom:1px solid var(--line);color:var(--text-secondary);font-size:12px;font-variant-numeric:tabular-nums}
+.deal-leaders b {color:var(--text-primary)}
+@media(min-width:1100px){
+  .ah-linked-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .ah-linked-panel{padding:14px 13px 8px}
+  .ah-linked-panel .ah-market-legend{min-height:40px;gap:5px 14px;align-content:start}
+  .ah-linked-panel .ah-market-base{flex-basis:100%;margin-left:0}
+}
+[data-theme="dark"] .ah-linked-panel{background:#fafbfc;color:#283748}
+[data-theme="dark"] .ah-linked-panel svg text,[data-theme="dark"] .ah-linked-panel .ah-market-base{fill:#506174;color:#506174}
 @media(max-width:650px){.ah-linked-panel{padding:12px 8px 4px}.ah-linked-panels{gap:12px}}
 .ah-market-base { margin-left:auto; color:var(--text-secondary); font-size:11px; }
 @media(max-width:760px){.ahpane.ah-market{padding:14px 10px 8px}.ah-market-base{margin-left:0}}
@@ -839,10 +849,24 @@ function stackedBar(container, cats, seriesNames, matrix, opts) {
 }
 
 function histogram(container, values, labelled, opts) {
-  const W = fitW(container, 560), H = 300, M = { l: 46, r: 10, t: 62, b: 40 };
+  const leaders = document.createElement('div');
+  leaders.className='deal-leaders';
+  const header=document.createElement('b');header.textContent='Largest offers';leaders.append(header);
+  labelled.forEach(d=>{
+    const item=document.createElement('span');
+    item.title=d.name+' · '+d.code;
+    item.textContent=d.name.replace(/[-–][A-Z]+$/, '')+'  '+(d.deal_size_hkdm/1000).toFixed(1)+'bn';
+    leaders.append(item);
+  });
+  container.append(leaders);
+  const W = fitW(container, 560), H = 265, M = { l: 46, r: 20, t: 15, b: 40 };
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}` }, container);
-  const lo = 50, hi = Math.max(...values) * 1.4;
-  const edges = []; for (let e = Math.log10(lo); e <= Math.log10(hi) + 1e-9; e += 0.25) edges.push(Math.pow(10, e));
+  // Preserve familiar quarter-decade buckets and extend in either direction.
+  // Every interval is half-open, including the last one.
+  const step=Math.pow(10,.25),edges=[50],minimum=Math.min(...values),maximum=Math.max(...values);
+  while(edges[0]>minimum&&minimum>0)edges.unshift(edges[0]/step);
+  while(edges.at(-1)<=maximum)edges.push(edges.at(-1)*step);
+  const lo=edges[0];
   const x = logs(lo, edges[edges.length - 1], M.l, W - M.r);
   const bins = edges.slice(0, -1).map((e, i) => values.filter(v => v >= e && v < edges[i + 1]).length);
   const ymax = Math.max(...bins) * 1.12 || 1;
@@ -853,35 +877,16 @@ function histogram(container, values, labelled, opts) {
     const x0 = x(edges[i]), x1 = x(edges[i + 1]);
     const r = el("rect", { x: x0 + 1, y: y(n), width: x1 - x0 - 2, height: (H - M.b) - y(n),
       rx: 2, fill: css("--s1") }, svg);
+    r.dataset.deals=String(n);
     hover(r, () => `<b>${fmt.hkd(edges[i])} – ${fmt.hkd(edges[i + 1])}</b>${n} deals`);
   });
-  [100, 1000, 5000, 20000, 50000].forEach(v => {
+  const ticks=W<520?[10,100,1000,10000,50000]:[10,50,100,500,1000,5000,20000,50000];
+  ticks.filter(v=>v>=lo&&v<=edges.at(-1)).forEach(v => {
     const tx = el("text", { x: x(v), y: H - 22, "text-anchor": "middle" }, svg);
     tx.textContent = fmt.m(v);
   });
   const cap = el("text", { x: (M.l + W - M.r) / 2, y: H - 6, "text-anchor": "middle" }, svg);
   cap.textContent = "gross proceeds, HK$ (log scale)";
-  // Annotate mega-deals. They cluster in the same log decade, so labels are
-  // dropped into the first vertical lane that is clear at this x rather than
-  // being skipped (skipping hid 4 of 5).
-  const laneX = [-1e9, -1e9, -1e9, -1e9, -1e9], LANE_H = 11;
-  labelled.slice().sort((a, b) => a.deal_size_hkdm - b.deal_size_hkdm).forEach(d => {
-    const xx = Math.min(Math.max(x(d.deal_size_hkdm), M.l + 24), W - 34);
-    el("line", { x1: xx, x2: xx, y1: 8, y2: H - M.b, class: "gridline" }, svg);
-    const words = d.name.replace(/[-–][A-Z]+$/, "").trim().split(/\s+/);
-    // a very short first word ("ZJ", "SF") is a prefix, not the name
-    const label = (words[0].length <= 3 && words[1] ? words[0] + " " + words[1] : words[0])
-      .slice(0, 13);
-    const half = label.length * 3.6;          // half the rendered 11px bold label
-    // a lane is free when this label's LEFT edge clears that lane's right edge
-    // with a readable gap — too tight and the mega-deal names run together
-    let lane = laneX.findIndex(right => xx - half > right + 16);
-    if (lane < 0) return;          // no clear lane: skip rather than overprint
-    laneX[lane] = xx + half;
-    const tx = el("text", { x: xx, y: 12 + lane * LANE_H, "text-anchor": "middle",
-                            class: "lbl" }, svg);
-    tx.textContent = label;
-  });
   return svg;
 }
 
@@ -1142,13 +1147,15 @@ const chainInfo=DATA.aiChain,chainCodes=new Set(chainInfo.rows.map(r=>r.code));
 const dualMap=new Map(ahDeals.map(d=>[d.code,d]));
 let chainSelected=new Set();
 const cleanTicker=t=>t.toLowerCase().trim().replace(/\s*(hk|ch|ss|sz)(\s+equity)?$/,'').trim();
+const hkNumber=q=>/^\d{1,5}$/.test(q)?String(+q).padStart(4,'0'):'';
+const exactChainCode=q=>/^\d{6}$/.test(q)||chainCodes.has(hkNumber(q));
 function ahMatches(d){
   const q=cleanTicker($('#ah-find').value),u=$('#ah-universe').value;
   if(u==='custom'&&!chainSelected.has(d.code))return false;
   if((u==='ai'||u==='liquidai')&&!chainCodes.has(d.code))return false;
   if((u==='liquid'||u==='liquidai')&&!(chainInfo.pairTurnover[d.code]>=2e7))return false;
   if(/^\d{6}$/.test(q))return d.a_share_code.split('.')[0]===q;
-  if(/^\d{4,5}$/.test(q)&&ahDeals.some(x=>Number(x.code)===Number(q)))return Number(d.code)===Number(q);
+  if(dualMap.has(hkNumber(q)))return d.code===hkNumber(q);
   return !q||[d.code,d.a_share_code,d.name].some(t=>String(t).toLowerCase().includes(q));
 }
 function unfilterAH(){
@@ -1157,7 +1164,7 @@ function unfilterAH(){
 }
 function pairSearch(){
   const q=cleanTicker($('#ah-find').value);
-  if(/^\d{4,6}$/.test(q)&&ahDeals.some(d=>q.length===6?d.a_share_code.split('.')[0]===q:+d.code===+q))unfilterAH();
+  if(dualMap.has(hkNumber(q))||(/^\d{6}$/.test(q)&&ahDeals.some(d=>d.a_share_code.split('.')[0]===q)))unfilterAH();
   redrawAHTab();comparisonPages.ah=0;renderAHComparison();
 }
 $('#ah-find').addEventListener('input',pairSearch);
@@ -1167,7 +1174,7 @@ function chainRows(){
   const q=cleanTicker($('#ai-find').value),stage=$('#ai-stage').value,kind=$('#ai-kind').value,min=+$('#ai-min').value;
   const rows=chainInfo.rows.filter(s=>{
     const d=dualMap.get(s.code);
-    if(/^\d{4,6}$/.test(q))return q.length===6?d?.a_share_code.split('.')[0]===q:+s.code===+q;
+    if(exactChainCode(q))return q.length===6?d?.a_share_code.split('.')[0]===q:+s.code===+q;
     return (!stage||stage===s.group)&&(!kind||(kind==='dual')===!!d)&&(!min||s.turnover>=min)&&(!q||[s.name,s.code,s.role,s.group,d?.a_share_code,d?.name].join(' ').toLowerCase().includes(q));
   });
   const mode=$('#ai-sort').value;
@@ -1213,10 +1220,10 @@ function drawChain(){
 $('#ah-pairs-view').onclick=()=>showMarketScreen(false);
 $('#ah-chain-view').onclick=()=>showMarketScreen(true);
 $('#ai-find').oninput=()=>{
-  if(/^\d{4,6}$/.test(cleanTicker($('#ai-find').value))){$('#ai-stage').value='';$('#ai-min').value='0';$('#ai-kind').value='';}
+  if(exactChainCode(cleanTicker($('#ai-find').value))){$('#ai-stage').value='';$('#ai-min').value='0';$('#ai-kind').value='';}
   drawChain();
 };
-for(const id of ['stage','min','kind','sort'])$('#ai-'+id).onchange=()=>{if(/^\d{4,6}$/.test(cleanTicker($('#ai-find').value)))$('#ai-find').value='';drawChain();};
+for(const id of ['stage','min','kind','sort'])$('#ai-'+id).onchange=()=>{if(exactChainCode(cleanTicker($('#ai-find').value)))$('#ai-find').value='';drawChain();};
 $('#ai-reset').onclick=()=>{$('#ai-stage').value=$('#ai-kind').value=$('#ai-find').value='';$('#ai-min').value='20000000';$('#ai-sort').value='stage';drawChain();};
 $('#ai-compare').onclick=()=>{
   chainSelected=new Set(chainRows().map(s=>s.code).filter(c=>dualMap.has(c)));
@@ -1254,7 +1261,7 @@ function redrawAHTab() {
   $("#chart-ah").innerHTML = "";
   if (ah.length) divergingBars($("#chart-ah"), ah, {});
   else $("#chart-ah").innerHTML = "<p class='note'>no A+H pairs in this slice</p>";
-  $("#ah-note").textContent = `${rows.length} pairs · ${ahAll.length} with premium data`+(['liquid','liquidai','custom'].includes($('#ah-universe').value)?' · HK turnover '+DATA.aiChain.session:'');
+  $("#ah-note").textContent = `${rows.length} ${rows.length===1?'pair':'pairs'} · ${ahAll.length} with premium data`+(['liquid','liquidai','custom'].includes($('#ah-universe').value)?' · HK turnover '+DATA.aiChain.session:'');
   $("#ah-stock").innerHTML = rows.map(d => `<option value="${d.code}">${d.name} (${d.code})</option>`).join("");
   if (!rows.some(d => d.code === selectedAhCode)) selectedAhCode = rows.length ? rows[0].code : "";
   $("#ah-tbl").innerHTML = `<table class="tbl"><thead><tr><th>Compare</th><th>Name</th><th>H</th><th>A</th>
@@ -1322,7 +1329,8 @@ function renderSelectedLockup() {
   $("#lockup-date-basis").textContent = "IPO "+e.ipo_date;
   $("#lockup-date-basis").title=e.date_basis;
   const source = e.url ? ` <a href="${safeText(e.url)}" target="_blank" rel="noopener">HKEX filing${e.page ? ` · PDF page ${e.page}` : ""}</a>` : "";
-  $("#lockup-history-note").innerHTML = `${safeText(lockupStatus(e))}${source}`;
+  const status=lockupStatus(e);
+  $("#lockup-history-note").innerHTML = (status==='Complete'?'':safeText(status)) + source;
   $("#lockup-history-note").title = "Day 0 is the last HK trading session on or before expiry. Split-neutral price return; dividends and rights value excluded.";
   for(const id of ["lockup-before","lockup-after"]){const v=id==="lockup-before"?w.before_pct:w.after_pct;$("#"+id).className="v "+(v>0?"up":v<0?"down":"");}
   if (!w.anchor_close || !w.path || !w.path.some(p => Number.isFinite(p[2]))) {
@@ -1616,7 +1624,7 @@ drawPipeline();
 (function calendar() {
   const next=DATA.pipe.filter(p=>activeDeal(p) && /^\d{4}-\d\d-\d\d$/.test(p.expected_timing||'') && p.expected_timing>=(DATA.pipeline_asof||DATA.as_of)).sort((a,b)=>a.expected_timing.localeCompare(b.expected_timing));
   const dates=[...new Set(next.map(p=>p.expected_timing))];
-  $("#calendar").innerHTML=dates.length ? '<strong>Expected listings</strong>'+dates.map(d=>{
+  $("#calendar").innerHTML=dates.length ? `<strong>Expected listings · ${DATA.pipeline_asof}</strong>`+dates.map(d=>{
     const label=new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
     return '<span><b>'+label+'</b>'+next.filter(p=>p.expected_timing===d).map(p=>'<button type="button" data-pipeline-pick="'+safeText(p.name)+'" title="'+safeText(p.name)+'">'+safeText(p.expected_code||p.name)+'</button>').join('')+'</span>';
   }).join(''):'';
@@ -2500,7 +2508,7 @@ function renderAHDetail(d,horizon,mode) {
   for(const [title,series,unit,base] of [[view.title,view.prices,view.unit,view.base],['A/H premium',view.prem,'%', '']]){
     const card=document.createElement('div');card.className='ah-linked-panel';
     card.innerHTML=`<div class="ah-panel-heading"><h4>${title}</h4><span>${unit==='HKD'?'HKD':unit==='idx'?'Indexed price':'%'}</span></div><div class="ah-market-legend">${series.map(s=>`<span><i style="border-color:${s.color};${s.dash?'border-top-style:dashed':''}"></i>${s.name}</span>`).join('')}<span class="ah-market-base">${base}</span></div>`;
-    host.appendChild(card);const W=fitW(card,1080),H=W<650?260:270,M={l:58,r:22,t:22,b:35};
+    host.appendChild(card);const W=Math.max(320,fitW(card,1080)-28),H=W<650?246:270,M={l:58,r:22,t:22,b:35};
     const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':title},card);
     drawAHDetailPanel(svg,W,H,M,series,view,unit);
   }
@@ -3493,7 +3501,7 @@ h2,#ah h2{padding-left:0;letter-spacing:-.015em;font-size:19px;margin-bottom:7px
 <section id="lockup">
   <h2>Historical cornerstone expiries</h2>
   <p class="sub">±30 trading sessions · %%LOCKUPSNAPSHOT%%</p>
-  <div class="filters"><label>Search <input id="lockup-q" type="search" placeholder="H code or company name"></label><label>Sector <select id="lockup-sec"></select></label><label>Company <select id="lockup-stock"></select></label><label>Expiry <select id="lockup-event"></select></label></div>
+  <div class="filters"><label>Search <input id="lockup-q" type="search" placeholder="Code or name"></label><label>Sector <select id="lockup-sec"></select></label><label>Company <select id="lockup-stock"></select></label><label>Expiry <select id="lockup-event"></select></label></div>
   <h3 id="lockup-history-title"></h3>
   <div class="monitor-metrics">
     <div class="tile"><div class="v" id="lockup-before"></div><div class="l">30 trading sessions before</div><p class="note" id="lockup-before-dates"></p></div>
@@ -3567,7 +3575,7 @@ h2,#ah h2{padding-left:0;letter-spacing:-.015em;font-size:19px;margin-bottom:7px
 <section id="pipeline">
   <h2>Active pipeline</h2>
 
-  <div class="filters"><label>Search <input id="pipe-q" type="search" placeholder="H code or company name"></label><label>Stage <select id="pipe-stage"><option>Active</option><option value="">All stages</option><option>Offering</option><option>Awaiting listing</option><option>Introduction</option><option>Hearing cleared</option><option>Filed / reported</option><option>Watchlist</option><option>Withdrawn / postponed</option></select></label><span class="note" id="pipe-count"></span></div>
+  <div class="filters"><label>Search <input id="pipe-q" type="search" placeholder="Code or name"></label><label>Stage <select id="pipe-stage"><option>Active</option><option value="">All stages</option><option>Offering</option><option>Awaiting listing</option><option>Introduction</option><option>Hearing cleared</option><option>Filed / reported</option><option>Watchlist</option><option>Withdrawn / postponed</option></select></label><span class="note" id="pipe-count"></span></div>
   <div class="pipeline-head"><span>Company</span><span>Stage</span><span>Listing / timing</span><span>Subsector</span><span class="num">Expected size</span><span class="num">Price range</span></div>
   <div class="cards" id="cards"></div>
 </section>

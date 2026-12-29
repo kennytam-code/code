@@ -50,7 +50,7 @@ def main():
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from sessions import closed_days, real_sessions
     CLOSED = closed_days(path_recs)
-    from corp_actions import load_actions
+    from corp_actions import load_actions, price_factor
     splits = load_actions(ROOT)
 
     benchmarks = load("benchmark_prices").get("benchmarks", {})
@@ -163,8 +163,11 @@ def main():
                         fail["benchmark_dates"].append(f"{c}: {h} index/alpha must use {ds} pre-close to {end}, index {actual}")
         if fp and pr.get("last_close") is not None and x.get("since_ipo_pct") is not None:
             checked["latest_identity"] += 1
-            actual = 100 * (pr["last_close"] / fp - 1)
-            if abs(actual - x["since_ipo_pct"]) > max(.065, abs(actual) * .0006) or x.get("price_asof") != pr.get("last_date"):
+            # The tape is quoted per current share. Reinvest splits and
+            # consolidations only, using information available on the quote date.
+            factor = price_factor(c, splits, pr.get("last_date")) / price_factor(c, splits, ds)
+            actual = 100 * (pr["last_close"] * factor / fp - 1)
+            if abs(actual - x["since_ipo_pct"]) > .0051 or x.get("price_asof") != pr.get("last_date"):
                 fail["latest_identity"].append(f"{c}: latest return/date disagree with latest-price source")
 
         # ---- 4. TWO SOURCES on the same debut session ---------------------

@@ -21,7 +21,8 @@ O60 and Q60 override the A code and H offer price.
 F and G show today’s H and A returns against each previous close.
 H subtracts G from F. Long H +6.74% and short A +3.60% give +3.14%
 on equal notionals, before FX, financing, fees and borrow.
-The two quotes must be from today. A dash means no current value.
+Both legs must have today's quote date. Missing previous closes leave
+the daily trade blank or dashed without blocking a valid spot premium.
 
 I shows the A premium, calculated as A × HKD per CNY ÷ H − 1.
 J to L show changes in premium in percentage points. M is fixed at IPO.
@@ -40,8 +41,11 @@ Database B2 controls Bloomberg valuations. All is the default. Selected
 and Off are available to reduce terminal traffic. BBG Verify starts Off.
 Rayson (6800) moved into Database on 18 December. The 24 December pipeline covers
 six dated offers, six hearing-stage issuers and eight other records.
-3917 and 9875 expect to list on 29 December. 3671, 6155, 3257 and 6678
-expect to list on 30 December. Check filings for changes.
+The timetable is dated 24 December. HKEX scheduled 3917 and 9875 for
+29 December, after the cutoff. Their trading results are outside this file.
+3671, 6155, 3257 and 6678 were scheduled for 30 December.
+The recorded 5-, 21- and 63-session IPO returns now have matching
+benchmark returns on all 1,593 completed windows.
 
 HTML Peer trades
 Choose from 12 groups, then select a pair and a period. Company names

@@ -4,6 +4,31 @@ Read this file, then `data/release_state.json`. The latest instruction wins over
 older dated entries in `MAINTENANCE.md`. This file is intended for the next AI or
 analyst, including a session with no conversation history.
 
+## 29 December 2026 · Final calculation and layout checks
+
+This follow-up keeps the 23 December market snapshot, 24 December pipeline
+and 28 December AI turnover screen. HKEX scheduled 9875 and 3917 on
+29 December. Check their final allotment notices and trading records first
+when advancing the snapshot. A calendar date alone is insufficient.
+
+The live A/H premium requires today's two share prices and positive CNYHKD.
+Both previous closes are needed for the long H / short A trade only. The
+manual offer check needs today's A quote and a valid H offer. The stored
+offer premium remains the only fixed premium on the Excel desk. The HTML
+price and premium panels share a date range and stack on small screens.
+
+Run tools/test_ah_live_windows.py after the staged build, alongside the
+checks below. It tests 630 changes using saved data in place of BDH output.
+Run ipo_lib/audit_prices.py and ipo_lib/audit_numbers.py. Since-IPO price
+returns use share-count changes in the holding period. For the latest
+filings use exact allocation counts to verify float and check the resulting
+rounded percentage. Do not infer allocations from rounded percentages.
+
+The offline 3033.HK series now includes the nine omitted October sessions.
+Recheck all completed benchmark windows, the two endpoint bins in Market,
+and the HTML / Excel data against the canonical records before releasing.
+Details and sources are in data/desk_final_review_20261229.json.
+
 ## 29 December 2026 · Bloomberg-only A/H monitor
 
 The latest correction supersedes the source switches and column M return.

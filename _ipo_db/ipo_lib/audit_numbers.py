@@ -10,6 +10,10 @@ RETURN_FIELDS={'first_day_return_pct','since_ipo_pct','first_close','last_close'
 def main():
  p=argparse.ArgumentParser();p.add_argument('--baseline',type=Path);a=p.parse_args()
  doc=json.loads((ROOT/'data/deals.json').read_text());deals=doc['deals'];ledger=[];fail=[];warnings=[]
+ # For the latest cohort the accepted allocation is an actual share count.
+ # Multiplying a rounded cornerstone percentage back by the offer is lossy.
+ allocations=json.loads((ROOT/'data/batches/latest_listed_review_20261215.json').read_text())['deals']
+ floats={r['code']:r['eff_free_float_shares'] for r in allocations if r.get('eff_free_float_shares') is not None}
  def check(d,f,expected,tol=.051):
   actual=d.get(f)
   if isinstance(actual,(int,float)) and expected is not None and abs(actual-expected)>tol:
@@ -22,9 +26,18 @@ def main():
   elif rev==0 and d.get('ps_ipo') is not None:fail.append({'code':d['code'],'field':'ps_ipo','issue':'Zero revenue denominator'})
   if d.get('price_range_hi'):check(d,'pct_of_cap',100*fp/d['price_range_hi'])
   if size is not None and cs is not None:
-   check(d,'eff_free_float_hkdm',size*(1-cs/100),.011)
-   if mc:check(d,'eff_free_float_pct',100*size*(1-cs/100)/mc,.011)
-   if sh:check(d,'eff_free_float_shares',sh*(1-cs/100),1)
+   shares=floats.get(d['code'])
+   if shares is not None and sh and fp:
+    amount=shares*fp/1e6
+    check(d,'eff_free_float_shares',shares,0)
+    check(d,'cornerstone_pct',100*(sh-shares)/sh,.00501)
+    if d.get('cornerstone_amt_ccy')=='HKD':
+     check(d,'cornerstone_amt_m',(sh-shares)*fp/1e6,.000051)
+   else:
+    amount=size*(1-cs/100)
+    if sh:check(d,'eff_free_float_shares',sh*(1-cs/100),1)
+   check(d,'eff_free_float_hkdm',amount,.011)
+   if mc:check(d,'eff_free_float_pct',100*amount/mc,.011)
   if sh and d.get('day1_volume'):check(d,'day1_vol_x_offer',d['day1_volume']/sh,.011)
   if d.get('grey_close'):
    check(d,'grey_pct',100*(d['grey_close']/fp-1))
@@ -77,7 +90,7 @@ def main():
   for r in corners:
    for n in r['name_checks']:w.writerow({'code':r['code'],'investor_group':n['name'],'review_status':n['status'],'page':n.get('page',''),'source':n.get('url','')})
  accepted=json.loads((ROOT/'data/batches/latest_listed_review_20261015.json').read_text())
- for row in accepted['deals']:
+ for row in accepted['deals']+allocations:
   if row['code'] not in {r['code'] for r in subs}:subs.append(row)
  counts=Counter(x['review_status'] for x in ledger)
  snapshot=max(d.get('price_asof','') for d in deals)
@@ -92,7 +105,7 @@ Reviewed all {len(deals)} listed stocks and {len(ledger):,} scalar numeric entri
 
 Public subscription: {summary['subscriptions']['oversub_public_mult']}/{len(deals)} reviewed readings. Institutional subscription: {summary['subscriptions']['oversub_intl_mult']}/{len(deals)}; JBM Healthcare was public-offer-only, UJU's placing was under-subscribed without a numeric multiple, and Prudential's filing did not establish a numeric book multiple. These display N/A or Not disclosed rather than invented values.
 
-Annual financials use the latest full fiscal year disclosed in the IPO filing. Owner-attributable earnings take priority for P/E; a consolidated-profit proxy is labelled. Native annual units and years survive in cell comments and the CSV. Legacy HKD conversions use fixed approximations (RMB×1.10; USD×7.80); newly reviewed rows retain their explicit prospectus conversion and source. They are not current spot conversions. Tian Tu retains its documented total-income proxy.
+Annual financials use the latest full fiscal year disclosed in the IPO filing. Owner-attributable earnings take priority for P/E; a consolidated-profit proxy is labelled. The review ledger records native annual units and years where available. Legacy HKD conversions use fixed approximations (RMB×1.10; USD×7.80); newly reviewed rows retain their explicit prospectus conversion and source. They are not current spot conversions. Tian Tu retains its documented total-income proxy.
 
 {len(warnings)} existing revenue/profit cells still need manual primary-row confirmation: these are listed in the JSON and retain their researched source. Investor group aliases also remain labelled as unresolved where exact legal names do not match filing text. A printed cornerstone total cannot establish every investor alias. The Excel and HTML use the same canonical names and percentages.
 

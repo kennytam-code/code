@@ -49,6 +49,13 @@ with zipfile.ZipFile(root/'out/HK_IPO_Database_v1.xlsx')as z:
             assert test(*inp)=='',(inp,test(*inp))
     assert diff('—',.02)=='—' and diff(.04,'—')=='—'
     same(diff(.0674,.036),.0314);same(diff(.02,-.02),.04);same(diff(-.02,.02),-.04);same(diff(.02,.02),0)
+    base={'BY3':46385,"'AH DELTA'!W3":46385,'AH!X2':46385,'AC3':12,'AD3':11,'AK3':1.1,'Z3':0}
+    same(calc(premium,base),.2)
+    for bad in [{'BY3':46384},{"'AH DELTA'!W3":46384},{'AK3':0},{'AC3':''},{'AD3':0},{'Z3':1}]:
+        assert calc(premium,{**base,**bad})=='',bad
+    assert 'ISNUMBER(INDEX($I$8:' in fx(a,'S12')
+    assert b'MIN(TODAY()-8,' not in z.read(sm['AH Compare'])
+    assert {'F8:H217','J8:L217'}<={n.get('sqref') for n in sh.iter(q('conditionalFormatting'))}
     accepted=0;hs=[];aa=[]
     for j,key in enumerate(ids,3):
         r=j+5;rec=recs[key];mark=quotes[key];s=str(j)
@@ -63,7 +70,7 @@ with zipfile.ZipFile(root/'out/HK_IPO_Database_v1.xlsx')as z:
         assert f'F{r}-G{r}'in fx(a,'H'+str(r))and value(a['H'+str(r)])=='—'
         h,h0,b,b0=mark['prices']
         x=hf(h,h0);y=af(b,b0);same(x,h/h0-1);same(y,b/b0-1);same(diff(x,y),h/h0-b/b0)
-        p=calc(premium,{'Z3':0,'AC3':b,'AD3':h,'AK3':1.1,'CB3':x,'CC3':y})
+        p=calc(premium,{'Z3':0,'AC3':b,'AD3':h,'AK3':1.1,'BY3':46385,"'AH DELTA'!W3":46385,'AH!X2':46385})
         same(p,1.1*b/h-1)
         hs.append(x);aa.append(y)
         if key=='3308':

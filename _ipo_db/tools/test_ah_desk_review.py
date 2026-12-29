@@ -51,7 +51,10 @@ with zipfile.ZipFile(book) as z:
  assert 'QUOTE' not in text(ah,'S12') and 'TODAY()' in text(ah,'S12')
  for a,caseset in [('P65',[({'Q60':'','S80':0},''),({'Q60':19,'S80':20},19),({'Q60':'','S80':15},15)]),('P69',[({'P67':12,'P68':1.15},13.8)]),('P72',[({'P69':13.8,'P70':12},.15),({'P69':13.8,'P70':0},'Awaiting prices')]),('P73',[({'P69':13.8,'P65':10},.38),({'P69':13.8,'P65':''},'Enter IPO price')])]:
   fn=compile_f(text(ah,a))
+  if a=='P72':caseset.extend([({'P69':13.8,'P70':12,k:46384},'Awaiting prices') for k in ['P75','P76']])
+  if a=='P73':caseset.extend([({'P69':13.8,'P65':10,'P75':46384},'Awaiting prices'),({'P69':13.8,'P65':10,'P76':46384},.38)])
   for fixture,want in caseset:
+   if a in ['P72','P73']:fixture={'P75':46385,'P76':46385,'X2':46385,**fixture}
    got=calc(fn,fixture)
    if isinstance(want,str):assert got==want,(a,got,want)
    else:near(got,want)

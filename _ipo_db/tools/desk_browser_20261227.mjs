@@ -12,6 +12,12 @@ try{
  for(const name of tabs){
    await page.locator('[data-tab="'+name+'"]').first().click();
    if(['screener','market','cs','sm','table','pipeline','lockup'].includes(name)){
+     if(name==='market'){
+       const bins=await page.locator('#chart-hist rect[data-deals]').evaluateAll(ns=>ns.map(n=>+n.dataset.deals));
+       assert.equal(bins.reduce((a,b)=>a+b,0),542);
+       assert.equal(await page.locator('.deal-leaders span').count(),5);
+       console.log('PASS 542 deal-size observations, including both end bins');
+     }
      await page.screenshot({path:'out/ui-'+name+'.png'});
 
    }
@@ -45,6 +51,11 @@ try{
  assert.equal(await page.locator('#ai-table tr[data-code]').count(),95);
  for(const code of ['9630','1688'])assert.equal(await page.locator('#ai-table tr[data-code="'+code+'"]').count(),1);
  await page.screenshot({path:'out/ai-chain.png'});
+ for(const [raw,want] of [['700','0700'],['20','0020'],['981 HK','0981']]){
+   await page.fill('#ai-find',raw);
+   assert.deepEqual(await page.locator('#ai-table tr[data-code]').evaluateAll(ns=>ns.map(n=>n.dataset.code)),[want]);
+ }
+ await page.click('#ai-reset');
  await page.selectOption('#ai-min','0');
  assert.equal(await page.locator('#ai-table tr[data-code]').count(),128);
  assert.equal(await page.locator('#ai-table tr[data-code="0700"] button').count(),0);
@@ -64,7 +75,7 @@ try{
  assert.equal(await page.locator('#ah-tbl tr[data-code]').count(),135);
  await page.click('#ah-reset');
  console.log('PASS 128 AI stocks, 45 pairs, 95 liquid names, 135 liquid pairs, subset comparison, 9630 and 1688');
- for(const [key,h] of [['002600','1688'],['2600','2600'],['002202','2208'],['2202','2202'],['000338','2338'],['0338','0338'],['2315','2315'],['9969','9969'],['9995','9995']]){
+ for(const [key,h] of [['981','0981'],['002600','1688'],['2600','2600'],['002202','2208'],['2202','2202'],['000338','2338'],['0338','0338'],['2315','2315'],['9969','9969'],['9995','9995']]){
    await page.fill('#ah-find',key);
    assert.equal(await page.locator('#ah-tbl tr[data-code]').count(),1,key);
    assert.equal(await page.locator('#ah-stock').inputValue(),h,key);
@@ -82,7 +93,15 @@ try{
  await page.selectOption('#ah-stock','1812');await page.selectOption('#ah-detail-mode','performance');
  assert.equal(await page.locator('#ah-history svg').count(),2);
  console.log('1812',await page.locator('#ah-selected-metrics').innerText());
+ const panels=await page.locator('#ah-history svg').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().toJSON()));
+ assert(panels[0].right<panels[1].left&&Math.abs(panels[0].top-panels[1].top)<2&&panels[1].bottom<950);
  await page.screenshot({path:'out/browser-ah.png'});
+ await page.setViewportSize({width:930,height:950});
+ await page.selectOption('#ah-horizon','1M');
+ const narrow=await page.locator('#ah-history svg').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().toJSON()));
+ assert(narrow[0].bottom<narrow[1].top);
+ await page.setViewportSize({width:1440,height:950});
+ await page.selectOption('#ah-horizon','Max');
  await page.fill('#ah-find','');await page.selectOption('#ah-sec','Technology');
  await page.click('#ah-select-sector');console.log(await page.locator('#ah-compare-count').innerText());
  await page.selectOption('#ah-compare-mode','average');await page.selectOption('#ah-compare-horizon','1M');

@@ -26,6 +26,13 @@ def uncache(raw,db):
         return re.sub(rb' t="[^"]*"',b'',start)[:-1]+b' t="str">'+m[2]+b'<ns0:v /></ns0:c>'
     return re.sub(rb'<ns0:c r="([A-Z]+)\d+"[^>]*>(<ns0:f(?: [^>]*)?>[^<]*</ns0:f>)(?:<ns0:v(?: />|>[^<]*</ns0:v>))?</ns0:c>',clean,raw)
 
+def quote_date(ref):
+    # Eight-character local dates such as 12/29/26 aren't YYYYMMDD integers.
+    ymd=f'DATE(INT({ref}/10000),MOD(INT({ref}/100),100),MOD({ref},100))'
+    return (f'IFERROR(IF(ISNUMBER({ref}),IF({ref}>=10000000,{ymd},INT({ref})),'
+            f'IF(AND(LEN(TRIM({ref}))=8,IFERROR(VALUE(TRIM({ref})),0)>=10000000),'
+            f'{ymd},DATEVALUE(LEFT(TRIM({ref}),10)))),"")')
+
 def quotes(md,delta):
     ns=nodes(md);dc=nodes(delta)
     last=max(int(a[1:]) for a in ns if re.fullmatch('P[0-9]+',a))
@@ -47,13 +54,13 @@ def quotes(md,delta):
         setf('AC',f'BDP(R{j},"LAST_PRICE")');setf('AD',hk('LAST_PRICE','BV'))
         setf('BZ',f'BDP(R{j},"PX_CLOSE_1D")');setf('CA',hk('PX_CLOSE_1D','B'))
         setf('BX',f'BDP(R{j},"LAST_UPDATE_DT")')
-        day=dc['W'+str(j)].findtext(q('f'))
-        setf('BY',day.replace('V'+str(j),'BX'+str(j)))
+        put(delta,'W'+str(j),v='',f=quote_date('V'+str(j)))
+        put(md,'BY'+str(j),v='',f=quote_date('BX'+str(j)))
         setf('AK','$E$2')
         hdate=f"'AH Delta'!W{j}"
         for c,current,prior,dt in [('CB','AD','CA',hdate),('CC','AC','BZ',f'BY{j}')]:
             setf(c,f'IF(AND({dt}=AH!$X$2,COUNT({current}{j},{prior}{j})=2,MIN({current}{j},{prior}{j})>0),{current}{j}/{prior}{j}-1,"")')
-        setf('AE',f'IF(AND($Z{j}<>1,COUNT(AC{j},AD{j},AK{j})=3,MIN(AC{j},AD{j},AK{j})>0,ISNUMBER(CB{j}),ISNUMBER(CC{j})),AC{j}*AK{j}/AD{j}-1,"")')
+        setf('AE',f'IF(AND($Z{j}<>1,COUNT(AC{j},AD{j},AK{j})=3,MIN(AC{j},AD{j},AK{j})>0,{hdate}=AH!$X$2,BY{j}=AH!$X$2),AC{j}*AK{j}/AD{j}-1,"")')
         put(delta,'V'+str(j),v='',f=f'IFERROR(BDP(\'Market Data\'!$Q{j},"LAST_UPDATE_DT"),"")')
         for c in ('D','E','AD','AE','AF','AG','AI','AL','AO','AS','AV','AY'):
             cell=dc[c+str(j)];fn=cell.find(q('f'))
@@ -88,11 +95,14 @@ def extend_sheet(sh,styles,size):
         elif ref.startswith('M') and int(re.search(r'\d+',ref)[0])>=58:el.set('ref','N'+ref[1:])
     merges.set('count',str(len(merges)))
     # Keep the conditional colours on the new location of the selected changes.
-    for el in sh.iter(q('conditionalFormatting')):
+    for el in list(sh.iter(q('conditionalFormatting'))):
         if el.get('sqref')=='O7:Q7':
             el.set('sqref','N7:P7')
             for f in el.iter(q('formula')):f.text=f.text.replace('O7','N7')
         elif el.get('sqref')==f'J8:L{stop}':
+            premium=deepcopy(el)
+            for n,rule in enumerate(premium.iter(q('cfRule')),3):rule.set('priority',str(n))
+            sh.append(premium)
             el.set('sqref',f'F8:H{stop}')
             for f in el.iter(q('formula')):f.text=f.text.replace('J8','F8')
     for col in sh.iter(q('col')):
@@ -128,9 +138,14 @@ def extend_sheet(sh,styles,size):
         return cache[old,num]
     def putc(key,src,v='',f=None,num=None):
         put(sh,key,v=v,f=f,style=fmt(src,num))
-    putc('D4','D4','Quotes');putc('F4','F4','Charts')
-    for k in ('E4','H4'):putc(k,'I4','Bloomberg','"Bloomberg"')
-    putc('A5','A5','Waiting for Bloomberg',f'IF(COUNT(H8:H{stop})=0,"No current pairs · "&TEXT($X$2,"dd mmm"),COUNT(H8:H{stop})&" / {size} live · "&TEXT($X$2,"dd mmm"))')
+    putc('D4','D4','Source')
+    putc('E4','F4','Bloomberg','"Bloomberg"')
+    putc('F4','F4','', 'IFERROR(TEXT($X$2,"ddd  dd mmm yyyy"),"")')
+    # Keep the chart engine's linked mode switch but show the feed only once.
+    putc('H4','F4','Bloomberg','"Bloomberg"',number(';;;'))
+    putc('I4','I4',value(ns['I4']).split('   ·')[0],
+         f'IF(S3=0,"Check code",INDEX(\'Market Data\'!$S$3:$S${last},S3))')
+    putc('A5','A5','Waiting for Bloomberg',f'IF(COUNT(H8:H{stop})=0,"No live trades · "&TEXT($X$2,"dd mmm"),COUNT(H8:H{stop})&" / {size} trades · "&TEXT($X$2,"dd mmm"))')
     putc('F6','J6','Today   ·   Long H / short A')
     putc('I6','H6','A/H premium    ·    changes in percentage points')
     for key in ['G6','H6','J6','K6','L6','M6']:putc(key,'I6')
@@ -154,6 +169,16 @@ def extend_sheet(sh,styles,size):
         putc(c+'7','N7',MISSING,f'IF($X$3=0,"—",INDEX(${b}$8:${b}${stop},$X$3))',pct)
     for c in 'QR':
         putc(c+'7','N7',MISSING,f'IFERROR(IF($S$3=0,"—",BDP(INDEX(\'Market Data\'!${c}$3:${c}${last},$S$3),"CURRENT_MARKET_CAP_SHARE_CLASS")),"—")',cap)
+    # Reuse dates for matched pairs and support manual pre-listing A overrides.
+    put(sh,'S86',v='',f=f'IFERROR(IF($S$81="","",IF($S$83,INDEX(\'Market Data\'!$BX$3:$BX${last},$S$82),BDP($S$81,"LAST_UPDATE_DT"))),"")')
+    put(sh,'S87',v='',f=ns['P76'].findtext(q('f')))
+    for date,raw in [('P75','S86'),('P76','S87')]:
+        putc(date,date,'',quote_date(raw))
+    for ref,session in [('P67','P75'),('P70','P76')]:
+        initial=ns[ref].findtext(q('f'))
+        putc(ref,ref,'Awaiting Bloomberg',f'IF({session}=$X$2,{initial},"Awaiting Bloomberg")')
+    putc('P72','P72','Awaiting prices','IF(AND(P75=$X$2,P76=$X$2,COUNT(P69,P70)=2,MIN(P69,P70)>0),P69/P70-1,"Awaiting prices")')
+    putc('P73','P73','Awaiting prices','IF(P65="","Enter IPO price",IF(AND(P75=$X$2,COUNT(P69,P65)=2,MIN(P69,P65)>0),P69/P65-1,"Awaiting prices"))')
     xfs.set('count',str(len(xfs)))
     for k in ['X2','S18','S19','S20','S11','S17','O5','R27','R28','R29','R30']:
         if k in ns:invalidate(ns[k])
@@ -161,7 +186,7 @@ def extend_sheet(sh,styles,size):
         for c in 'IJKL':
             if c+str(r) in ns:invalidate(ns[c+str(r)])
     ns['S10'].find(q('f')).text=ns['S10'].findtext(q('f')).replace('MIN(TODAY()-8,$S$17)','TODAY()-8')
-    ns['S12'].find(q('f')).text=ns['S12'].findtext(q('f')).replace('COUNT($S$18:$S$20)=3','COUNT($S$18:$S$20)=3,ISNUMBER(INDEX($H$8:$H$'+str(stop)+',$X$3))')
+    ns['S12'].find(q('f')).text=ns['S12'].findtext(q('f')).replace('COUNT($S$18:$S$20)=3','COUNT($S$18:$S$20)=3,$X$3>0,ISNUMBER(INDEX($I$8:$I$'+str(stop)+',$X$3))')
     sort(sh)
 def update(source,dest,root):
     root=Path(root)
@@ -195,7 +220,12 @@ def update(source,dest,root):
                 assert n==2*size,n
                 out.writestr(p,raw)
             elif p in (sm['Chart Data'],sm['AH Compare'],sm['AH Reference'],sm['Database']):
-                out.writestr(p,uncache(z.read(p),p==sm['Database']))
+                raw=uncache(z.read(p),p==sm['Database'])
+                if p==sm['AH Compare']:
+                    # Reject stale histories even when the offline file is old.
+                    raw,count=re.subn(rb"MIN\(TODAY\(\)-8,INDEX\('AH Delta'!\$N\$3:\$N\$\d+,\$[A-Z]+\$2\)\)",b'TODAY()-8',raw)
+                    assert count==4,count
+                out.writestr(p,raw)
             elif p.startswith('xl/charts/') and p.endswith('.xml') and any(k in z.read(p) for k in (b'!AHMarket',b'!AHCompare',b'!AHChart')):
                 chart=ET.fromstring(z.read(p))
                 for series in chart.iter('{http://schemas.openxmlformats.org/drawingml/2006/chart}numRef'):
