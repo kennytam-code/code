@@ -7,7 +7,9 @@ Private due As Date, callback As String
 Private stateDay As Long, used As Long
 Private keys() As String, armed() As Boolean, hits() As Long
 Private poll As Long, defaultCap As Long, pullback As Double
-Private startSec As Long, endSec As Long, silent As Boolean
+Private startSec As Long, endSec As Long, startSec2 As Long, endSec2 As Long
+Private silent As Boolean, spokenThisPoll As String, anyOpen As Boolean
+Private nextReading As Date
 Private visited() As Long, priorSide() As Long, cycleId As Long
 Private Const FirstRule As Long = 5
 Private Const LastADR As Long = 40
@@ -21,6 +23,10 @@ End Function
 
 Private Function Settings() As Worksheet
     Set Settings = ThisWorkbook.Worksheets("Config")
+End Function
+
+Private Function AlarmData() As Worksheet
+    Set AlarmData = ThisWorkbook.Worksheets("AlarmState")
 End Function
 
 Private Function NumericCell(ByVal v As Variant) As Boolean
@@ -43,6 +49,7 @@ Private Function ClockSeconds(ByVal v As Variant) As Long
 End Function
 
 Private Function InWindow(ByVal t As Long, ByVal lo As Long, ByVal hi As Long) As Boolean
+    If lo < 0 Or hi < 0 Then Exit Function
     If lo = hi Then
         InWindow = True
     ElseIf lo < hi Then
@@ -52,10 +59,89 @@ Private Function InWindow(ByVal t As Long, ByVal lo As Long, ByVal hi As Long) A
     End If
 End Function
 
-Private Function MarketHours() As Boolean
-    MarketHours = InWindow(ClockSeconds(CDbl(Time)), startSec, endSec)
+Private Function SessionTime(ByVal v As Variant) As Long
+    If IsEmpty(v) Then
+        SessionTime = -1
+    ElseIf VarType(v) = vbString And Len(Trim$(CStr(v))) = 0 Then
+        SessionTime = -1
+    Else
+        SessionTime = ClockSeconds(v)
+    End If
 End Function
 
+Private Function WindowTime(ByVal v As Variant) As Long
+    ' A malformed pair must not disable unrelated all-day rows.
+    On Error GoTo Invalid
+    WindowTime = SessionTime(v)
+    Exit Function
+Invalid:
+    WindowTime = -1
+End Function
+
+Private Function ActiveAt(ByVal t As Long, ByVal lo1 As Long, ByVal hi1 As Long, _
+                          ByVal lo2 As Long, ByVal hi2 As Long) As Boolean
+    ActiveAt = InWindow(t, lo1, hi1) Or InWindow(t, lo2, hi2)
+End Function
+
+Private Function CurrentSec() As Long
+    CurrentSec = ClockSeconds(CDbl(Time))
+End Function
+
+Private Function WithinHours(ByVal t As Long, ByVal pick As String) As Boolean
+    Select Case pick
+        Case "BOTH": WithinHours = ActiveAt(t, startSec, endSec, startSec2, endSec2)
+        Case "WINDOW 1": WithinHours = InWindow(t, startSec, endSec)
+        Case "WINDOW 2": WithinHours = InWindow(t, startSec2, endSec2)
+        Case "ALL DAY": WithinHours = True
+        Case Else: Err.Raise 5
+    End Select
+End Function
+
+' A saved date and minute prevent repeated readings after Stop, Reset or a reopen.
+Private Function LastReading(ByVal r As Long) As Long
+    LastReading = CLng(AlarmData.Cells(r, 5).Value2)
+End Function
+
+Private Sub MarkReading(ByVal r As Long, ByVal stamp As Long)
+    AlarmData.Cells(r, 5).Value2 = stamp
+End Sub
+
+Private Function BoundaryWait(ByVal t As Long, ByVal periodSec As Long, _
+        ByVal lo1 As Long, ByVal hi1 As Long, ByVal lo2 As Long, ByVal hi2 As Long) As Long
+    Dim edge As Variant, remaining As Long
+    BoundaryWait = periodSec
+    For Each edge In Array(lo1, hi1, lo2, hi2)
+        If edge >= 0 Then
+            remaining = (CLng(edge) - t + 86400) Mod 86400
+            If remaining > 0 And remaining < BoundaryWait Then BoundaryWait = remaining
+        End If
+    Next edge
+End Function
+
+Private Sub PlanReading(ByVal readSec As Long, ByVal t As Long)
+    Dim target As Date, minuteStart As Long
+    minuteStart = (readSec \ 60) * 60
+    target = DateAdd("s", minuteStart, Date)
+    If minuteStart <= t Then
+        If t - minuteStart < 60 Then
+            ' Retry short quote gaps during the requested minute.
+            target = DateAdd("s", t + 5, Date)
+        Else
+            target = DateAdd("d", 1, target)
+        End If
+    End If
+    If nextReading = 0 Or target < nextReading Then nextReading = target
+End Sub
+
+Private Function RowGap(ByVal v As Variant, ByVal fallback As Double) As Double
+    If Len(Trim$(CStr(v))) = 0 Then
+        RowGap = fallback
+    Else
+        If Not NumericCell(v) Then Err.Raise 5
+        If CDbl(v) < 0 Then Err.Raise 5
+        RowGap = CDbl(v)
+    End If
+End Function
 
 Private Function IsMuted() As Boolean
     Select Case UCase$(Trim$(CStr(Settings.Range("D4").Value2)))
@@ -74,8 +160,10 @@ Private Sub ReadSettings()
     pullback = CDbl(v)
     If pullback < 0 Then Err.Raise 5
     silent = IsMuted()
-    startSec = ClockSeconds(Desk.Range("G2").Value2)
-    endSec = ClockSeconds(Desk.Range("H2").Value2)
+    startSec = WindowTime(Desk.Range("G2").Value2)
+    endSec = WindowTime(Desk.Range("H2").Value2)
+    startSec2 = WindowTime(Desk.Range("I2").Value2)
+    endSec2 = WindowTime(Desk.Range("J2").Value2)
 End Sub
 
 Private Sub InitState(ByVal clearAll As Boolean)
@@ -88,16 +176,17 @@ Private Sub InitState(ByVal clearAll As Boolean)
     ReDim hits(1 To MaxKeys)
     ReDim visited(1 To MaxKeys)
     ReDim priorSide(1 To MaxKeys)
-    With Desk
-        If clearAll Or .Range("AC1").Value2 <> CLng(Date) Then
-            .Range("AC2:AE5001").ClearContents
-            .Range("AC1").Value2 = CLng(Date)
-            Desk.Range("H5:H40,H43:H75,AB5:AB40,AB43:AB75").ClearContents
+    With AlarmData
+        If clearAll Or .Range("A1").Value2 <> CLng(Date) Then
+            .Range("A2:C5001").ClearContents
+            .Range("A1").Value2 = CLng(Date)
+            Desk.Range("K5:K40,K43:K75").ClearContents
+            .Range("D5:D75").ClearContents
         Else
-            n = .Cells(.Rows.Count, 29).End(xlUp).Row
+            n = .Cells(.Rows.Count, 1).End(xlUp).Row
             If n > MaxKeys + 1 Then Err.Raise 6
             If n > 1 Then
-                data = .Range("AC2:AE" & n).Value2
+                data = .Range("A2:C" & n).Value2
                 For i = 1 To n - 1
                     keys(i) = CStr(data(i, 1))
                     armed(i) = CBool(data(i, 2))
@@ -115,7 +204,7 @@ Private Sub SaveSlot(ByVal idx As Long)
     a(1, 1) = keys(idx)
     a(1, 2) = armed(idx)
     a(1, 3) = hits(idx)
-    Desk.Cells(idx + 1, 29).Resize(1, 3).Value2 = a
+    AlarmData.Cells(idx + 1, 1).Resize(1, 3).Value2 = a
 End Sub
 
 Private Function Slot(ByVal id As String, ByVal addIfNew As Boolean) As Long
@@ -143,23 +232,23 @@ Private Function StepRule(ByVal side As String, ByVal x As Double, ByVal level A
     Select Case side
         Case "AT OR BELOW"
             crossed = x <= level
-            recovered = x >= level + gap
+            recovered = Round(x - level, 10) >= gap
         Case "AT OR ABOVE"
             crossed = x >= level
-            recovered = x <= level - gap
+            recovered = Round(level - x, 10) >= gap
         Case "BELOW"
             crossed = x < level
-            recovered = x >= level + gap
+            recovered = Round(x - level, 10) >= gap
         Case "ABOVE"
             crossed = x > level
-            recovered = x <= level - gap
+            recovered = Round(level - x, 10) >= gap
         Case "BOTH"
             If level > 0 Then
                 crossed = x >= level
-                recovered = x <= level - gap
+                recovered = Round(level - x, 10) >= gap
             ElseIf level < 0 Then
                 crossed = x <= level
-                recovered = x >= level + gap
+                recovered = Round(x - level, 10) >= gap
             Else
                 Err.Raise 5
             End If
@@ -184,7 +273,7 @@ Private Function CrossedLevel(ByVal x As Double, ByVal level As Double, ByVal ga
                               ByRef timesHit As Long, ByRef lastSide As Long) As Boolean
     Dim direction As Long, farEnough As Boolean
     direction = Sgn(x - level)
-    farEnough = (direction <> 0 And Abs(x - level) >= gap)
+    farEnough = (direction <> 0 And Round(Abs(x - level), 10) >= gap)
     If ready Then
         If direction = 0 Or (lastSide <> 0 And lastSide <> direction) Then
             If timesHit < cap Then
@@ -253,7 +342,8 @@ Private Function EventRow(ByVal detail As String, Optional ByVal symbol As Strin
 End Function
 
 Private Function Announce(ByVal nick As String, ByVal symbol As String, ByVal measure As String, _
-                          ByVal rule As String, ByVal x As Double, ByVal premium As Boolean) As String
+                          ByVal rule As String, ByVal x As Double, ByVal premium As Boolean, _
+                          ByVal pick As String, ByVal timedAt As String) As String
     Dim msg As String, n As Long, unit As String
     If measure = "Day %" Or premium Then unit = " percent"
     If premium Then
@@ -261,7 +351,7 @@ Private Function Announce(ByVal nick As String, ByVal symbol As String, ByVal me
     End If
     If measure = "Price level" Or premium Then
         msg = nick & " at " & Format$(x, "0.00##") & unit
-        If premium Then
+        If premium And Len(rule) > 0 Then
             If Left$(UCase$(rule), 7) = "CROSSES" Then
                 msg = nick & " crossed " & Replace(Mid$(rule, 9), ", ", " and ") & _
                       " percent. Now " & Format$(x, "0.00##") & " percent."
@@ -272,9 +362,10 @@ Private Function Announce(ByVal nick As String, ByVal symbol As String, ByVal me
     Else
         msg = nick & IIf(x >= 0, " up ", " down ") & Format$(Abs(x), "0.00##") & unit
     End If
+    If Len(timedAt) > 0 Then rule = Trim$(rule & " Read at " & timedAt)
     Announce = "Logged"
     n = EventRow(msg, symbol, measure, rule, x, IIf(silent, "Muted", "Logged"))
-    If silent Or Not running Or Not MarketHours() Then Exit Function
+    If silent Or Not running Or Not WithinHours(CurrentSec(), pick) Then Exit Function
     On Error GoTo SpeechFailed
     SayText msg
     On Error GoTo 0
@@ -307,7 +398,7 @@ Public Sub TestVoice()
         MsgBox "This alert is off.", vbInformation, "Price Alarm"
         Exit Sub
     End If
-    voiceName = Trim$(CStr(Desk.Cells(r, 13).Value2))
+    voiceName = Trim$(CStr(Desk.Cells(r, 16).Value2))
     If voiceName = "" Then voiceName = Trim$(CStr(Desk.Cells(r, 2).Value2))
     levelText = Replace(Desk.Cells(r, 6).Text, ";", " and ")
     If levelText <> "" And voiceName <> "" Then
@@ -328,22 +419,22 @@ End Function
 Private Function SourceKey(ByVal ws As Worksheet, ByVal r As Long, ByVal ticker As String) As String
     SourceKey = KeyPart(ticker)
     If Right$(UCase$(Trim$(CStr(ws.Cells(r, 3).Value2))), 8) = " PREMIUM" Then
-        SourceKey = SourceKey & KeyPart(CStr(ws.Cells(r, 10).Value2)) & _
-                    KeyPart(CStr(ws.Cells(r, 11).Value2)) & KeyPart(CStr(ws.Cells(r, 12).Value2))
+        SourceKey = SourceKey & KeyPart(CStr(ws.Cells(r, 13).Value2)) & _
+                    KeyPart(CStr(ws.Cells(r, 14).Value2)) & KeyPart(CStr(ws.Cells(r, 15).Value2))
     End If
 End Function
 
 Private Sub ShowRow(ByVal ws As Worksheet, ByVal r As Long, ByVal amount As Long, ByVal info As String)
     Dim v As Variant
-    v = ws.Cells(r, 8).Value2
+    v = ws.Cells(r, 11).Value2
     If amount < 0 Then
-        If Not IsEmpty(v) Then ws.Cells(r, 8).ClearContents
+        If Not IsEmpty(v) Then ws.Cells(r, 11).ClearContents
     ElseIf Not NumericCell(v) Then
-        ws.Cells(r, 8).Value2 = amount
+        ws.Cells(r, 11).Value2 = amount
     ElseIf v <> amount Then
-        ws.Cells(r, 8).Value2 = amount
+        ws.Cells(r, 11).Value2 = amount
     End If
-    If ws.Cells(r, 28).Value2 <> info Then ws.Cells(r, 28).Value2 = info
+    If AlarmData.Cells(r, 4).Value2 <> info Then AlarmData.Cells(r, 4).Value2 = info
 End Sub
 
 Private Sub ReadRule(ByVal ws As Worksheet, ByVal r As Long, ByVal evaluateNow As Boolean)
@@ -353,6 +444,8 @@ Private Sub ReadRule(ByVal ws As Worksheet, ByVal r As Long, ByVal evaluateNow A
     Dim hitList As String, info As String, available As Boolean, waiting As Boolean
     Dim bad As String, prefix As String, seen As String, key As String, premium As Boolean
     Dim usable As Boolean, originalSide As String, fired As Boolean
+    Dim pick As String, t As Long, rowOpen As Boolean, readSec As Long
+    Dim stamp As Long, timedAt As String, eventRule As String, readOnlyRow As Boolean
     On Error GoTo BadInput
     bad = "Check inputs"
     symbol = Trim$(CStr(ws.Cells(r, 2).Value2))
@@ -394,9 +487,26 @@ Private Sub ReadRule(ByVal ws As Worksheet, ByVal r As Long, ByVal evaluateNow A
         Case Else: GoTo BadInput
     End Select
     If side = "BOTH" And (measure = "Price level" Or premium) Then GoTo BadInput
+    bad = "Check hours"
+    pick = UCase$(Trim$(CStr(ws.Cells(r, 9).Value2)))
+    If pick = "" Then pick = IIf(premium, "BOTH", "ALL DAY")
+    t = CurrentSec()
+    rowOpen = evaluateNow And WithinHours(t, pick)
+    bad = "Check read time"
+    readSec = SessionTime(ws.Cells(r, 10).Value2)
+    If evaluateNow And readSec >= 0 Then PlanReading readSec, t
+    Dim gap As Double
+    bad = "Check pullback"
+    v = ws.Cells(r, 7).Value2
+    gap = RowGap(v, pullback)
+    If premium Or measure = "Day %" Then
+        If NumericCell(v) Then
+            If InStr(CStr(ws.Cells(r, 7).NumberFormat), "%") > 0 Then gap = gap * 100#
+        End If
+    End If
     bad = "Check max/day"
     cap = defaultCap
-    v = ws.Cells(r, 7).Value2
+    v = ws.Cells(r, 8).Value2
     If Len(Trim$(CStr(v))) > 0 Then cap = Whole(v, 999)
     bad = "Check threshold"
     v = ws.Cells(r, 6).Value2
@@ -409,11 +519,16 @@ Private Sub ReadRule(ByVal ws As Worksheet, ByVal r As Long, ByVal evaluateNow A
         If side = "BOTH" And CDbl(v) = 0 Then GoTo BadInput
     Else
         raw = Trim$(CStr(v))
-        If Len(raw) = 0 Then GoTo BadInput
-        If Not premium And measure <> "Day %" And InStr(raw, "%") > 0 Then GoTo BadInput
-        levels = ParseLevels(raw, side)
+        If Len(raw) = 0 Then
+            If readSec < 0 Then GoTo BadInput
+            readOnlyRow = True
+            levels = Array()
+        Else
+            If Not premium And measure <> "Day %" And InStr(raw, "%") > 0 Then GoTo BadInput
+            levels = ParseLevels(raw, side)
+        End If
     End If
-    nick = Trim$(CStr(ws.Cells(r, 13).Value2))
+    nick = Trim$(CStr(ws.Cells(r, 16).Value2))
     If nick = "" Then
         If premium Then
             nick = Split(symbol, " ")(0) & " " & LCase$(measure)
@@ -422,7 +537,8 @@ Private Sub ReadRule(ByVal ws As Worksheet, ByVal r As Long, ByVal evaluateNow A
         End If
     End If
     v = ws.Cells(r, 4).Value2
-    usable = evaluateNow And NumericCell(v)
+    If rowOpen Then anyOpen = True
+    usable = rowOpen And NumericCell(v)
     If usable Then
         x = CDbl(v)
         If measure = "Price level" And Not premium And x <= 0 Then usable = False
@@ -433,19 +549,24 @@ Private Sub ReadRule(ByVal ws As Worksheet, ByVal r As Long, ByVal evaluateNow A
         key = Trim$(Str$(CDbl(item)))
         If InStr(seen, "|" & key & "|") = 0 Then
             seen = seen & "|" & key & "|"
-            idx = Slot(prefix & key, usable)
+            idx = Slot(CStr(r) & "|" & prefix & key, usable)
             If idx > 0 Then
+                If evaluateNow And Not rowOpen Then priorSide(idx) = 0
                 If usable And visited(idx) <> cycleId Then
                     visited(idx) = cycleId
                     oldReady = armed(idx)
                     If side = "CROSSES" Then
-                        fired = CrossedLevel(x, CDbl(item), pullback, cap, armed(idx), hits(idx), priorSide(idx))
+                        fired = CrossedLevel(x, CDbl(item), gap, cap, armed(idx), hits(idx), priorSide(idx))
                     Else
-                        fired = StepRule(side, x, CDbl(item), pullback, cap, armed(idx), hits(idx))
+                        fired = StepRule(side, x, CDbl(item), gap, cap, armed(idx), hits(idx))
                     End If
                     If fired Then
-                        If Len(hitList) > 0 Then hitList = hitList & ", "
-                        hitList = hitList & key
+                        ' Keep row-specific counts while suppressing a duplicate spoken event.
+                        If InStr(1, spokenThisPoll, vbLf & prefix & key & vbLf, vbBinaryCompare) = 0 Then
+                            spokenThisPoll = spokenThisPoll & vbLf & prefix & key & vbLf
+                            If Len(hitList) > 0 Then hitList = hitList & ", "
+                            hitList = hitList & key
+                        End If
                     End If
                     If fired Or oldReady <> armed(idx) Then SaveSlot idx
                 End If
@@ -457,13 +578,26 @@ Private Sub ReadRule(ByVal ws As Worksheet, ByVal r As Long, ByVal evaluateNow A
         End If
     Next item
     info = ""
+    If evaluateNow And Not rowOpen Then info = "Scheduled"
     If usable Then
+        ' The first usable reading in the requested minute is independent of hits.
+        If readSec >= 0 Then
+            If (t \ 60) = (readSec \ 60) Then
+                stamp = CLng(Date) * 1440& + (t \ 60)
+                If LastReading(r) <> stamp Then
+                    MarkReading r, stamp
+                    timedAt = Format$(readSec \ 3600, "00") & ":" & Format$((readSec \ 60) Mod 60, "00")
+                End If
+            End If
+        End If
         info = "Daily limit"
+        If readOnlyRow Then info = "Read only"
         If waiting Then info = "Rearming"
         If available Then info = "Armed"
-        If Len(hitList) > 0 Then
-            info = Announce(nick, symbol, measure, originalSide & " " & hitList, x, premium)
-        ElseIf ws.Cells(r, 28).Value2 = "Voice error" And total > 0 Then
+        If Len(hitList) > 0 Then eventRule = originalSide & " " & hitList
+        If Len(eventRule) > 0 Or Len(timedAt) > 0 Then
+            info = Announce(nick, symbol, measure, eventRule, x, premium, pick, timedAt)
+        ElseIf AlarmData.Cells(r, 4).Value2 = "Voice error" And total > 0 Then
             info = "Voice error"
         End If
     End If
@@ -477,17 +611,20 @@ Private Sub ReadAll(ByVal evaluateNow As Boolean)
     Dim r As Long, ws As Worksheet, symbols As Variant
     Set ws = Desk
     cycleId = cycleId + 1
+    spokenThisPoll = ""
+    anyOpen = False
+    nextReading = 0
     symbols = ws.Range("B5:B75").Value2
     For r = FirstRule To LastRule
         If r > LastADR And r < FirstStock Then GoTo NextRule
         If evaluateNow Then
-            If Not running Or Not MarketHours() Then Exit For
+            If Not running Then Exit For
         End If
         If Not IsEmpty(symbols(r - FirstRule + 1, 1)) Then
             ReadRule ws, r, evaluateNow
-        ElseIf Not IsEmpty(ws.Cells(r, 8).Value2) Then
+        ElseIf Not IsEmpty(ws.Cells(r, 11).Value2) Then
             ShowRow ws, r, -1, ""
-        ElseIf Not IsEmpty(ws.Cells(r, 28).Value2) Then
+        ElseIf Not IsEmpty(AlarmData.Cells(r, 4).Value2) Then
             ShowRow ws, r, -1, ""
         End If
 NextRule:
@@ -503,8 +640,8 @@ Public Sub NewADR()
             ws.Activate
             ActiveWindow.ScrollColumn = 3
             Application.Goto ws.Cells(r, 2), False
-            MsgBox "Enter the ADR in B" & r & ", the local ticker in J" & r & _
-                   ", FX in K" & r & " and shares per ADR in L" & r & "." & vbCrLf & _
+            MsgBox "Enter the ADR in B" & r & ", the local ticker in M" & r & _
+                   ", FX in N" & r & " and shares per ADR in O" & r & "." & vbCrLf & _
                    "Use local currency per ADR currency. Set each alert in E and F.", _
                    vbInformation, "New ADR"
             Exit Sub
@@ -517,10 +654,10 @@ Public Sub QuoteFields()
     Dim ws As Worksheet, opening As Boolean
     Set ws = Desk
     ws.Activate
-    opening = ws.Columns("N").Hidden
-    ws.Columns("N:U").Hidden = Not opening
+    opening = ws.Columns("Q").Hidden
+    ws.Columns("Q:W").Hidden = Not opening
     If opening Then
-        ActiveWindow.ScrollColumn = 10
+        ActiveWindow.ScrollColumn = 13
     Else
         ActiveWindow.ScrollColumn = 3
     End If
@@ -534,15 +671,17 @@ Private Sub CancelTick()
 End Sub
 
 Private Sub NextTick()
-    Dim waitSec As Long, leftSec As Long
+    Dim waitSec As Long, t As Long, nowAt As Date
     If Not running Then Exit Sub
-    waitSec = poll
-    If startSec <> endSec Then
-        leftSec = (IIf(MarketHours(), endSec, startSec) - ClockSeconds(CDbl(Time)) + 86400) Mod 86400
-        If leftSec > 0 And leftSec < waitSec Then waitSec = leftSec
-    End If
+    nowAt = Now
+    t = ClockSeconds(CDbl(TimeValue(nowAt)))
+    waitSec = BoundaryWait(t, poll, startSec, endSec, startSec2, endSec2)
     callback = "'" & Replace(ThisWorkbook.Name, "'", "''") & "'!PriceAlarmVBA.PollTick"
-    due = DateAdd("s", waitSec, Now)
+    due = DateAdd("s", waitSec, nowAt)
+    If nextReading <> 0 And nextReading < due Then
+        due = nextReading
+        If due <= nowAt Then due = DateAdd("s", 1, nowAt)
+    End If
     Application.OnTime EarliestTime:=due, Procedure:=callback
 End Sub
 
@@ -565,7 +704,7 @@ Failed:
 End Sub
 
 Public Sub PollTick()
-    Dim ws As Worksheet, why As String, rollover As Boolean
+    Dim ws As Worksheet, why As String
     If Not running Or busy Then Exit Sub
     If due <> 0 Then
         If Now < due Then Exit Sub
@@ -575,25 +714,19 @@ Public Sub PollTick()
     On Error GoTo Failed
     Set ws = Desk
     ReadSettings
-    rollover = stateDay <> CLng(Date)
     InitState False
-    If MarketHours() Then
-        If ws.Range("B2").Value2 <> "Monitoring" Then ws.Range("B2").Value2 = "Monitoring"
-        If Application.Calculation = xlCalculationManual Then
-            Settings.Calculate
-            ws.Calculate
-        End If
-        ws.Range("J2").Value2 = CDbl(Time)
-        ReadAll True
-    Else
-        If ws.Range("B2").Value2 <> "Scheduled" Or rollover Then
-            ReDim priorSide(1 To MaxKeys)
-            ws.Range("B2").Value2 = "Scheduled"
-            ws.Range("AB5:AB40,AB43:AB75").ClearContents
-            ReadAll False
-        End If
+    If Application.Calculation = xlCalculationManual Then
+        Settings.Calculate
+        ws.Calculate
     End If
-    If Application.Calculation = xlCalculationManual Then ws.Range("I5:I40,I43:I75").Calculate
+    ReadAll True
+    If anyOpen Then
+        If ws.Range("B2").Value2 <> "Monitoring" Then ws.Range("B2").Value2 = "Monitoring"
+        ws.Range("L2").Value2 = CDbl(Time)
+    Else
+        If ws.Range("B2").Value2 <> "Scheduled" Then ws.Range("B2").Value2 = "Scheduled"
+    End If
+    If Application.Calculation = xlCalculationManual Then ws.Range("L5:L40,L43:L75").Calculate
     NextTick
     busy = False
     Exit Sub
@@ -615,7 +748,7 @@ Public Sub StopAlarm()
     CancelTick
     If wasRunning Then
         ReDim priorSide(1 To MaxKeys)
-        Desk.Range("AB5:AB40,AB43:AB75").ClearContents
+        AlarmData.Range("D5:D75").ClearContents
         Desk.Range("B2").Value2 = "Stopped"
         EventRow "Stopped"
     End If
@@ -623,7 +756,7 @@ End Sub
 
 Public Sub ToggleMute()
     Settings.Range("D4").Value2 = IIf(IsMuted(), "On", "Muted")
-    Desk.Range("I2").Calculate
+    Desk.Range("K2").Calculate
     EventRow IIf(IsMuted(), "Muted", "Voice on")
 End Sub
 
@@ -643,8 +776,8 @@ Public Sub OnOpenDesk()
     stateDay = 0
     On Error GoTo Failed
     Desk.Range("B2").Value2 = "Stopped"
-    Desk.Range("J2").Value2 = "No checks yet"
-    Desk.Range("AB5:AB40,AB43:AB75").ClearContents
+    Desk.Range("L2").Value2 = "No checks yet"
+    AlarmData.Range("D5:D75").ClearContents
     ReadSettings
     InitState False
     ReadAll False
@@ -715,6 +848,21 @@ Public Function RuleTests() As String
     If Not StepRule("AT OR ABOVE", 7, 7, 0.5, 3, a, n) Then Err.Raise 5
     a = True
     If Not StepRule("AT OR BELOW", 6, 6, 0.5, 3, a, n) Then Err.Raise 5
+    If Not ActiveAt(36000, 36000, 49500, 55500, 57600) Then Err.Raise 5
+    If ActiveAt(49500, 36000, 49500, 55500, 57600) Then Err.Raise 5
+    If ActiveAt(55499, 36000, 49500, 55500, 57600) Then Err.Raise 5
+    If Not ActiveAt(55500, 36000, 49500, 55500, 57600) Then Err.Raise 5
+    If ActiveAt(57600, 36000, 49500, 55500, 57600) Then Err.Raise 5
+    If ActiveAt(56000, 36000, 49500, 55500, -1) Then Err.Raise 5
+    If ActiveAt(0, -1, -1, -1, -1) Then Err.Raise 5
+    If Not ActiveAt(1800, -1, -1, 82800, 3600) Then Err.Raise 5
+    If BoundaryWait(55498, 10, 36000, 49500, 55500, 57600) <> 2 Then Err.Raise 5
+    If RowGap(0, 0.5) <> 0 Or RowGap("", 0.5) <> 0.5 Then Err.Raise 5
+    If RowGap(0.25, 0.5) <> 0.25 Then Err.Raise 5
+    If Not ActiveAt(17999, 36000, 49500, 55500, 18000) Then Err.Raise 5
+    If ActiveAt(18000, 36000, 49500, 55500, 18000) Then Err.Raise 5
+    If Not ActiveAt(62760, 36000, 49500, 55500, 18000) Then Err.Raise 5
+    If Not WithinHours(51100, "ALL DAY") Then Err.Raise 5
     RuleTests = "Alarm rule tests passed."
 End Function
 
