@@ -180,7 +180,7 @@ Private Sub InitState(ByVal clearAll As Boolean)
         If clearAll Or .Range("A1").Value2 <> CLng(Date) Then
             .Range("A2:C5001").ClearContents
             .Range("A1").Value2 = CLng(Date)
-            Desk.Range("K5:K40,K43:K75").ClearContents
+            Desk.Range("O5:O40,O43:O75").ClearContents
             .Range("D5:D75").ClearContents
         Else
             n = .Cells(.Rows.Count, 1).End(xlUp).Row
@@ -394,13 +394,23 @@ Public Sub TestVoice()
     r = ActiveCell.Row
     If r < FirstRule Or r > LastRule Then r = FirstRule
     If r > LastADR And r < FirstStock Then Exit Sub
-    If UCase$(Trim$(CStr(Desk.Cells(r, 5).Value2))) = "OFF" Then
-        MsgBox "This alert is off.", vbInformation, "Price Alarm"
-        Exit Sub
+    Dim testSide As String
+    testSide = UCase$(Trim$(CStr(Desk.Cells(r, 8).Value2)))
+    If testSide = "OFF" Or testSide = "" Then
+        If UCase$(Trim$(CStr(Desk.Cells(r, 13).Value2))) <> "ON" Then
+            MsgBox "Both alerts are off for this row.", vbInformation, "Price Alarm"
+            Exit Sub
+        End If
     End If
-    voiceName = Trim$(CStr(Desk.Cells(r, 16).Value2))
+    If r <= LastADR Then
+        voiceName = Trim$(CStr(Desk.Cells(r, 20).Value2))
+    Else
+        voiceName = Trim$(CStr(Desk.Cells(r, 17).Value2))
+    End If
     If voiceName = "" Then voiceName = Trim$(CStr(Desk.Cells(r, 2).Value2))
-    levelText = Replace(Desk.Cells(r, 6).Text, ";", " and ")
+    If testSide <> "OFF" And testSide <> "" Then
+        levelText = Replace(Desk.Cells(r, 9).Text, ";", " and ")
+    End If
     If levelText <> "" And voiceName <> "" Then
         voiceName = voiceName & ". Alert levels " & Replace(levelText, "%", " percent")
     End If
@@ -419,20 +429,20 @@ End Function
 Private Function SourceKey(ByVal ws As Worksheet, ByVal r As Long, ByVal ticker As String) As String
     SourceKey = KeyPart(ticker)
     If Right$(UCase$(Trim$(CStr(ws.Cells(r, 3).Value2))), 8) = " PREMIUM" Then
-        SourceKey = SourceKey & KeyPart(CStr(ws.Cells(r, 13).Value2)) & _
-                    KeyPart(CStr(ws.Cells(r, 14).Value2)) & KeyPart(CStr(ws.Cells(r, 15).Value2))
+        SourceKey = SourceKey & KeyPart(CStr(ws.Cells(r, 17).Value2)) & _
+                    KeyPart(CStr(ws.Cells(r, 18).Value2)) & KeyPart(CStr(ws.Cells(r, 19).Value2))
     End If
 End Function
 
 Private Sub ShowRow(ByVal ws As Worksheet, ByVal r As Long, ByVal amount As Long, ByVal info As String)
     Dim v As Variant
-    v = ws.Cells(r, 11).Value2
+    v = ws.Cells(r, 15).Value2
     If amount < 0 Then
-        If Not IsEmpty(v) Then ws.Cells(r, 11).ClearContents
+        If Not IsEmpty(v) Then ws.Cells(r, 15).ClearContents
     ElseIf Not NumericCell(v) Then
-        ws.Cells(r, 11).Value2 = amount
+        ws.Cells(r, 15).Value2 = amount
     ElseIf v <> amount Then
-        ws.Cells(r, 11).Value2 = amount
+        ws.Cells(r, 15).Value2 = amount
     End If
     If AlarmData.Cells(r, 4).Value2 <> info Then AlarmData.Cells(r, 4).Value2 = info
 End Sub
@@ -446,6 +456,7 @@ Private Sub ReadRule(ByVal ws As Worksheet, ByVal r As Long, ByVal evaluateNow A
     Dim usable As Boolean, originalSide As String, fired As Boolean
     Dim pick As String, t As Long, rowOpen As Boolean, readSec As Long
     Dim stamp As Long, timedAt As String, eventRule As String, readOnlyRow As Boolean
+    Dim readSwitch As String, timeWarning As String
     On Error GoTo BadInput
     bad = "Check inputs"
     symbol = Trim$(CStr(ws.Cells(r, 2).Value2))
@@ -454,10 +465,23 @@ Private Sub ReadRule(ByVal ws As Worksheet, ByVal r As Long, ByVal evaluateNow A
         Exit Sub
     End If
     measure = Trim$(CStr(ws.Cells(r, 3).Value2))
-    originalSide = Trim$(CStr(ws.Cells(r, 5).Value2))
+    originalSide = Trim$(CStr(ws.Cells(r, 8).Value2))
     side = UCase$(originalSide)
-    If side = "OFF" Then
-        ShowRow ws, r, -1, ""
+    ' H controls thresholds. M enables the time in N independently of H.
+    readSwitch = UCase$(Trim$(CStr(ws.Cells(r, 13).Value2)))
+    readSec = -1
+    Select Case readSwitch
+        Case "ON"
+            readSec = WindowTime(ws.Cells(r, 14).Value2)
+            If readSec < 0 Then timeWarning = "Set read time"
+        Case "OFF", ""
+            ' Keep the saved time, even when it is switched off.
+        Case Else
+            timeWarning = "Check timed read"
+    End Select
+    readOnlyRow = (side = "OFF" Or side = "")
+    If readOnlyRow And readSec < 0 Then
+        ShowRow ws, r, -1, timeWarning
         Exit Sub
     End If
     bad = "Check watch"
@@ -481,54 +505,58 @@ Private Sub ReadRule(ByVal ws As Worksheet, ByVal r As Long, ByVal evaluateNow A
         cellFmt = "#,##0.00##"
     End If
     If ws.Cells(r, 4).NumberFormat <> cellFmt Then ws.Cells(r, 4).NumberFormat = cellFmt
-    bad = "Check direction"
-    Select Case side
-        Case "ABOVE", "BELOW", "BOTH", "CROSSES", "AT OR BELOW", "AT OR ABOVE"
-        Case Else: GoTo BadInput
-    End Select
-    If side = "BOTH" And (measure = "Price level" Or premium) Then GoTo BadInput
     bad = "Check hours"
-    pick = UCase$(Trim$(CStr(ws.Cells(r, 9).Value2)))
+    pick = UCase$(Trim$(CStr(ws.Cells(r, 12).Value2)))
     If pick = "" Then pick = IIf(premium, "BOTH", "ALL DAY")
     t = CurrentSec()
     rowOpen = evaluateNow And WithinHours(t, pick)
-    bad = "Check read time"
-    readSec = SessionTime(ws.Cells(r, 10).Value2)
     If evaluateNow And readSec >= 0 Then PlanReading readSec, t
-    Dim gap As Double
-    bad = "Check pullback"
-    v = ws.Cells(r, 7).Value2
-    gap = RowGap(v, pullback)
-    If premium Or measure = "Day %" Then
-        If NumericCell(v) Then
-            If InStr(CStr(ws.Cells(r, 7).NumberFormat), "%") > 0 Then gap = gap * 100#
-        End If
+    If readSec >= 0 Then
+        If Len(Trim$(CStr(ws.Cells(r, 9).Value2))) = 0 Then readOnlyRow = True
     End If
-    bad = "Check max/day"
-    cap = defaultCap
-    v = ws.Cells(r, 8).Value2
-    If Len(Trim$(CStr(v))) > 0 Then cap = Whole(v, 999)
-    bad = "Check threshold"
-    v = ws.Cells(r, 6).Value2
-    If NumericCell(v) Then
-        If premium Or measure = "Day %" Then
-            ' Excel stores a pasted numeric percentage as a fraction.
-            If InStr(CStr(ws.Cells(r, 6).NumberFormat), "%") > 0 Then v = CDbl(v) * 100#
-        End If
-        levels = Array(CDbl(v))
-        If side = "BOTH" And CDbl(v) = 0 Then GoTo BadInput
+    If readOnlyRow Then
+        levels = Array()
     Else
-        raw = Trim$(CStr(v))
-        If Len(raw) = 0 Then
-            If readSec < 0 Then GoTo BadInput
-            readOnlyRow = True
-            levels = Array()
+        bad = "Check direction"
+        Select Case side
+            Case "ABOVE", "BELOW", "BOTH", "CROSSES", "AT OR BELOW", "AT OR ABOVE"
+            Case Else: GoTo BadInput
+        End Select
+        If side = "BOTH" And (measure = "Price level" Or premium) Then GoTo BadInput
+        Dim gap As Double
+        bad = "Check pullback"
+        v = ws.Cells(r, 10).Value2
+        gap = RowGap(v, pullback)
+        If premium Or measure = "Day %" Then
+            If NumericCell(v) Then
+                If InStr(CStr(ws.Cells(r, 10).NumberFormat), "%") > 0 Then gap = gap * 100#
+            End If
+        End If
+        bad = "Check max/day"
+        cap = defaultCap
+        v = ws.Cells(r, 11).Value2
+        If Len(Trim$(CStr(v))) > 0 Then cap = Whole(v, 999)
+        bad = "Check threshold"
+        v = ws.Cells(r, 9).Value2
+        If NumericCell(v) Then
+            If premium Or measure = "Day %" Then
+                ' Excel stores a pasted numeric percentage as a fraction.
+                If InStr(CStr(ws.Cells(r, 9).NumberFormat), "%") > 0 Then v = CDbl(v) * 100#
+            End If
+            levels = Array(CDbl(v))
+            If side = "BOTH" And CDbl(v) = 0 Then GoTo BadInput
         Else
+            raw = Trim$(CStr(v))
+            If Len(raw) = 0 Then GoTo BadInput
             If Not premium And measure <> "Day %" And InStr(raw, "%") > 0 Then GoTo BadInput
             levels = ParseLevels(raw, side)
         End If
     End If
-    nick = Trim$(CStr(ws.Cells(r, 16).Value2))
+    If premium Then
+        nick = Trim$(CStr(ws.Cells(r, 20).Value2))
+    Else
+        nick = Trim$(CStr(ws.Cells(r, 17).Value2))
+    End If
     If nick = "" Then
         If premium Then
             nick = Split(symbol, " ")(0) & " " & LCase$(measure)
@@ -591,7 +619,7 @@ Private Sub ReadRule(ByVal ws As Worksheet, ByVal r As Long, ByVal evaluateNow A
             End If
         End If
         info = "Daily limit"
-        If readOnlyRow Then info = "Read only"
+        If readOnlyRow Then info = "Timed only"
         If waiting Then info = "Rearming"
         If available Then info = "Armed"
         If Len(hitList) > 0 Then eventRule = originalSide & " " & hitList
@@ -601,6 +629,7 @@ Private Sub ReadRule(ByVal ws As Worksheet, ByVal r As Long, ByVal evaluateNow A
             info = "Voice error"
         End If
     End If
+    If Len(timeWarning) > 0 And Len(hitList) = 0 Then info = timeWarning
     ShowRow ws, r, total, info
     Exit Sub
 BadInput:
@@ -622,7 +651,7 @@ Private Sub ReadAll(ByVal evaluateNow As Boolean)
         End If
         If Not IsEmpty(symbols(r - FirstRule + 1, 1)) Then
             ReadRule ws, r, evaluateNow
-        ElseIf Not IsEmpty(ws.Cells(r, 11).Value2) Then
+        ElseIf Not IsEmpty(ws.Cells(r, 15).Value2) Then
             ShowRow ws, r, -1, ""
         ElseIf Not IsEmpty(AlarmData.Cells(r, 4).Value2) Then
             ShowRow ws, r, -1, ""
@@ -640,9 +669,9 @@ Public Sub NewADR()
             ws.Activate
             ActiveWindow.ScrollColumn = 3
             Application.Goto ws.Cells(r, 2), False
-            MsgBox "Enter the ADR in B" & r & ", the local ticker in M" & r & _
-                   ", FX in N" & r & " and shares per ADR in O" & r & "." & vbCrLf & _
-                   "Use local currency per ADR currency. Set each alert in E and F.", _
+            MsgBox "Enter the ADR in B" & r & ", the local or futures ticker in Q" & r & _
+                   ", FX in R" & r & " and shares per ADR in S" & r & "." & vbCrLf & _
+                   "Use local currency per ADR currency. Set alerts in H and I, daily readings in M and N.", _
                    vbInformation, "New ADR"
             Exit Sub
         End If
@@ -654,10 +683,10 @@ Public Sub QuoteFields()
     Dim ws As Worksheet, opening As Boolean
     Set ws = Desk
     ws.Activate
-    opening = ws.Columns("Q").Hidden
-    ws.Columns("Q:W").Hidden = Not opening
+    opening = ws.Columns("U").Hidden
+    ws.Columns("U:W").Hidden = Not opening
     If opening Then
-        ActiveWindow.ScrollColumn = 13
+        ActiveWindow.ScrollColumn = 17
     Else
         ActiveWindow.ScrollColumn = 3
     End If
@@ -726,7 +755,7 @@ Public Sub PollTick()
     Else
         If ws.Range("B2").Value2 <> "Scheduled" Then ws.Range("B2").Value2 = "Scheduled"
     End If
-    If Application.Calculation = xlCalculationManual Then ws.Range("L5:L40,L43:L75").Calculate
+    If Application.Calculation = xlCalculationManual Then ws.Range("P5:P40,P43:P75").Calculate
     NextTick
     busy = False
     Exit Sub
@@ -863,6 +892,8 @@ Public Function RuleTests() As String
     If ActiveAt(18000, 36000, 49500, 55500, 18000) Then Err.Raise 5
     If Not ActiveAt(62760, 36000, 49500, 55500, 18000) Then Err.Raise 5
     If Not WithinHours(51100, "ALL DAY") Then Err.Raise 5
+    If WindowTime(0) <> 0 Or WindowTime("") <> -1 Then Err.Raise 5
+    If WindowTime(1046# / 1440#) <> 62760 Then Err.Raise 5
     RuleTests = "Alarm rule tests passed."
 End Function
 
