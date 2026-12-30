@@ -1944,7 +1944,7 @@ def _guarded(grid):
 def _oldgrid(grid):
     return [r for r in grid if r['rule'][1] in (None,.08,.1,.12,.13,.15,.20) and r['rule'][2] in (None,.05,.08,.10,.12,.15,.20,.25) and r['rule'][3] in (None,.03,.05,.08)]
 def _rulehead(p):
-    _head(p,'Exit rule|Stop|Take / arm|Rebound|Trades|Mean|vs hold|Win rate|Worst trade|95th DD|Max DD|Gap stops')
+    _head(p,'Exit rule|Stop|Take / arm|Rebound|Trades|Mean|Δ vs hold|Win rate|Worst trade|95th DD|Max DD|Gap stops')
 def _ruleline(p,r,label=None,bold=False):
     if not r:return
     mode,s,t,u=r['rule']
@@ -1952,8 +1952,8 @@ def _ruleline(p,r,label=None,bold=False):
 def _stop_ladder(d):
     p=_page(f'Stop ladder     /     T−21 short     •     {STOPS[0]:.0%} to {STOPS[-1]:.0%}     •     No profit order',
             [15,12,12,12,12,12,11,12,12,12,12,12,11])
-    p['freeze']=(1,2)
-    keys=[]; heads=[]
+    p['freeze']=(0,2)
+    keys=[]
     def section(end):
         groups=[_grid(d,sc,end=end) for sc in ('Original','Selected')]
         h=len(p['rows'])+1
@@ -2020,47 +2020,102 @@ def _stop_ladder(d):
     return p
 
 
+def _screen_message(d):
+    def codes(items):
+        v=sorted(set(items),key=int)
+        return ', '.join(t.zfill(4) for t in v[:6])+(' and '+str(len(v)-6)+' more' if len(v)>6 else '')
+    missing=[]; disagree=[]; thin=[]; unchecked=[]
+    for e in d['sets']['Selected']:
+        t=e['ticker'].split()[0]
+        if e['offer'] is None:missing.append(t)
+        if e['state']=='Eligible' and not e['paths'][0][0]:thin.append(t)
+        if not e['documented']:unchecked.append(t)
+    for r in _filing_rows(d):
+        if r[9]=='Check price':disagree.append(r[0].split()[0])
+    for r in _spot_rows(d):
+        if r[6]=='Review basis':disagree.append(r[0])
+    if thin:yield 'Selected    /    Incomplete daily prices for '+codes(thin)+'. Excluded from T0 stop tests. See Missing bars.'
+    if missing:yield 'Selected    /    Bloomberg IPO price unavailable for '+codes(missing)+'. Public offer prices appear separately in HKEX checks.'
+    if unchecked:yield 'Selected    /    Confirm restriction dates or amendments for '+codes(unchecked)+' before treating them as releases.'
+    if disagree:yield 'Price check    /    Review differences for '+codes(disagree)+' against HKEX checks and Sources before relying on the affected results.'
+    unknown=[t.split()[0] for t in d['codes'] if t not in {e['ticker'] for e in d['sets']['Selected']}]
+    if unknown:yield 'Selected    /    No supplied event date for '+codes(unknown)+'. Add a dated filing in EXTRA_EVENTS.'
+    if d['errors']:yield f"Feed exceptions    /    {len(d['errors'])} recorded. See Feed errors for the affected fields."
+def _reconcile_grid(d):
+    """Run on every refresh, including a live terminal run. Fail before saving an inconsistent grid."""
+    expected=set(_risk_rules())
+    for (sc,key,lev,end,pool),grid in d['grid'].items():
+        if len(grid)!=len(expected) or {q['rule'] for q in grid}!=expected:
+            raise ValueError(f'Missing or repeated grid setting for {sc} {key} {_lead(end)}')
+        for a in grid:
+            if not all(_finite(a[k]) for k in ('mean','dd','p95dd','worst','win','best')):
+                raise ValueError('Incomplete risk measures for '+str(a['rule']))
+            if not (0<=a['p95dd']<=a['dd']+1.e-10 and 0<=a['win']<=1 and a['worst']-1.e-10<=a['mean']<=a['best']+1.e-10):
+                raise ValueError('Return or drawdown outside the observed range')
+            if not 0<=a['gaps']<=a['stops']<=a['n']:
+                raise ValueError('Stop and opening-gap counts do not balance')
+    for sc in d['sets']:
+        for end in HORIZONS:
+            g=_grid(d,sc,end=end)
+            pts=list(_paths(d,sc,BASE,end))
+            if not pts and not g:continue
+            control=_stat([(p['event']['id'],_price_at(p['event'],end)) for p in pts])
+            if not g or control[:2]!=[g[0]['n'],g[0]['f']] or abs(g[0]['mean']-control[2])>1.e-9:
+                raise ValueError(f'Close-to-close control does not reconcile for {sc} {_lead(end)}')
+            for a in _family(g,'Stop only'):
+                s=a['rule'][1]
+                crossed=sum(any(bar[1]>=1+s-1.e-10 for bar in p['bars']) for p in pts)
+                if crossed!=a['stops']:
+                    raise ValueError(f'Stop count differs from daily highs for {sc} {_lead(end)} at {s:.1%}')
 def _summary(d):
-    p=_page('HK IPO lock-ups     /     Short from T−21 close     •     '+d['cut'].strftime('%d %b %Y')+'     •     '+('Saved Bloomberg data' if d['mode']=='SAVED' else 'Bloomberg Desktop'))
+    p=_page('HK IPO lock-ups     /     Short from T−21 close     •     '+d['cut'].strftime('%d %b %Y')+'     •     '+('Saved Bloomberg data' if d['mode']=='SAVED' else 'Bloomberg Desktop'),
+            [26,12,12,12,10,12,12,12,12,12,12,12])
     p['links'].clear()
     _nav(p,'Stop ladder','Exit rules','Plateau','Risk limits','Selected','Checks')
-    g=_grid(d)
-    _band(p,'01    Original    /    Cover by T0 close     •     All complete paths, equal weight per issuer')
-    _rulehead(p)
-    if g:
-        top=_pick(g); best=_guarded(g); sl=_leader(g,'Stop only')
+    for j,sc in enumerate(('Original','Selected'),1):
+        g=_grid(d,sc)
+        label='Full schedule' if sc=='Original' else f"Selected   /   {len(d['codes'])} stocks requested"
+        if not g:
+            _band(p,f'0{j}    {label}    /    No complete T0 paths')
+            continue
+        _band(p,f"0{j}    {label}     •     T0 exit     /     {g[0]['n']} trades across {g[0]['f']} issuers     •     Stops from {STOPS[0]:.0%} to {STOPS[-1]:.0%}")
+        _rulehead(p)
         _ruleline(p,g[0],bold=True)
-        _ruleline(p,_fixed(g,STOPS[0]),f'{STOPS[0]:.0%} stop')
-        _ruleline(p,_fixed(g,.2),'20% stop') if STOPS[0]!=.2 else None
-        _ruleline(p,sl,'Best stop only')
-        limited=_control(g,.2,'worst')
-        if limited:_ruleline(p,limited,'Loss ≤20% • '+NAMES[limited['rule'][0]].replace('Stop + ',''))
-        _ruleline(p,_guarded(_oldgrid(g)),'v4 grid • '+NAMES[_guarded(_oldgrid(g))['rule'][0]].split('+ ')[-1] if _guarded(_oldgrid(g)) else None)
-        _ruleline(p,best,NAMES[best['rule'][0]]+' • best',True)
-        a=_control(g,.30)
-        if a:_ruleline(p,a,'DD ≤30% • '+NAMES[a['rule'][0]].replace('Stop + ',''))
-        _line(p,f"Highest mean across {len(g):,} settings   •   {NAMES[top['rule'][0]]}  {_pct(top['mean'])}     |     Best with both orders   •   {NAMES[best['rule'][0]]}  {_pct(best['mean'])}.")
-        _line(p,'Max DD measures the largest fall from a prior closing profit to a later mark or final cover. A gap can also take a realized loss beyond the stop.')
-    else:_line(p,'No complete T0 paths in this period.')
-    _band(p,'02    Holding period    /    Each exit uses its own complete paths. See Expiry study for like-for-like trades.')
-    _head(p,'Scope|Cover by|Trades|Issuers|Hold|Win rate|Worst trade|Max DD|Stop only¹|Full take¹|Half take¹|Trail¹')
+        _ruleline(p,_fixed(g,STOPS[0]),'Tightest stop')
+        if STOPS[0]!=.20:_ruleline(p,_fixed(g,.20),'20% stop')
+        used={STOPS[0],.20}
+        for cap in (.15,.20,STOPS[-1]):
+            a=_leader([r for r in g if r['rule'][1] and r['rule'][1]<=cap+1.e-10],'Stop only')
+            if not a or cap>STOPS[-1]:continue
+            s=a['rule'][1]
+            if s in used:continue
+            _ruleline(p,a,'Best stop only' if cap==STOPS[-1] else f'Best stop up to {cap:.0%}')
+            used.add(s)
+        q=_guarded(g)
+        _ruleline(p,q,{'Take all':'Stop + full cover','Take half':'Stop + half cover','Trail':'Stop + trailing exit'}[q['rule'][0]],True)
+    _line(p,'Best means the highest in-sample average. Half cover buys back 50% at the target. The rest stays open until the stop or scheduled close.')
+    _line(p,'Worst trade measures the final loss or gain. Drawdown (DD) measures the fall from a prior closing peak to a later close or cover. An opening gap can exceed a stop.')
+    _band(p,'03    Holding period    /    Each exit uses its own complete paths. Expiry study compares identical trades.')
+    _head(p,'Scope|Cover by|Trades|Issuers|Hold mean|Hold win|Hold worst|Hold DD|Stop only¹|Full take¹|Half take¹|Trail¹')
     for sc in d['sets']:
         for end in HORIZONS:
             rows=_grid(d,sc,end=end)
             if not rows:continue
             r=rows[0]
             _add(p,[sc,_lead(end),r['n'],r['f'],r['mean'],r['win'],r['worst'],r['dd'],*[_leader(rows,m)['mean'] for m in ('Stop only','Take all','Take half','Trail')]],'ttnnrprprrrr',end==0)
-    _line(p,'¹ Highest mean per rule family. Full, half and trailing exits here include a stop. All results are in-sample and gross of costs, borrow and dividends.')
-    _band(p,'03    Coverage    /    T0 is the first Hong Kong session after the last locked day')
-    _head(p,'Scope|Stocks|Dates|T0 known|On list|Closes|Mean close|Full paths|Path mean|No path²|Verified³|Flags')
+    _line(p,'¹ Highest mean by exit type, each with a stop. Each issuer has equal weight. Returns exclude fees, borrow costs and dividends.')
+    _band(p,'04    Data coverage    /    T0 is the first Hong Kong session after the last locked day')
+    _head(p,'Scope|Stocks|Dates|T0 known|On list|Closes|Close mean|Full paths|Path mean|Close only|Filed²|Flags')
     for sc,events in d['sets'].items():
         E=_eligible(d,sc); c=_means(E,lambda e:e['base']); rows=_grid(d,sc)
         n=rows[0]['n'] if rows else 0
         _add(p,[sc,len(set(e['ticker'] for e in events)),len(events),sum(bool(e['t0']) for e in events),len(E),c[0],c[2],n,rows[0]['mean'] if rows else None,c[0]-n,sum(e['documented'] and e['paths'][0][0] is not None for e in E),sum((e['blocked'] or e['flag2']) and e['paths'][0][0] is not None for e in E)],'tnnnnnrnrnnn')
-    _line(p,'² A closing return exists but at least one daily price is missing.   ³ Complete paths with date evidence and no unresolved amendment for that date.')
-    _line(p,'Selected stocks overlap Original. Counts must stay separate. HKEX designation at T−21 does not establish borrow availability.')
-    _nav(p,'Expiry study','Spike entries','Exit charts','Inputs','Exit grid','Troughs')
+    _line(p,'² Complete paths with documented dates and no unresolved amendment for that date. The full schedule also includes unverified dates. See Checks for sensitivity.')
+    _line(p,'On list means HKEX short-sale eligibility at T−21. Borrow is unverified. Only full daily paths qualify for stops. The two samples overlap.')
+    for msg in _screen_message(d):_line(p,msg)
+    _nav(p,'Expiry study','Spike entries','Exit charts','HKEX checks','Missing bars','Feed errors')
     return p
+
 def _rules_page(d):
     p=_page('Stop loss & profit taking     /     Best result by exit type and at each stop')
     _nav(p,'Summary','Stop ladder','Plateau','Risk limits','Exit grid','Fills')
@@ -2169,7 +2224,7 @@ def _timing(p,d,sc):
             z=_means(g,fn)
             if g:_add(p,[label,_lead(end),*z[:2],_means(g,lambda e:e['base'])[2],*z[2:],_trim('',[(e['id'],fn(e)) for e in g])[5]],'ttnnrrprrrrr')
     _band(p,sc+'    /    Entry and exit windows     •     Matched index spreads')
-    _head(p,'Window|Trades|Issuers|Mean|Win rate|Worst|HSI N|HSI spread|CSI 300 N|CSI spread|HSAITN N|AI spread')
+    _head(p,'Window|Trades|Issuers|Mean|Win rate|Worst|HSI N|HSI spread|CSI 300 N|CSI spread|HSAITN N|HSAITN spread')
     for s in d['windows']:
         t=lambda e:e['trades'][s.key]
         z=_means(E,lambda e:t(e)['ret']); row=[s.label,*z[:4],z[5]]
@@ -2187,11 +2242,12 @@ def _timing(p,d,sc):
         _add(p,[_lead(end),len(ps),h['f'],h['mean'],avg(1)[2],avg(4)[2],avg(4)[3],avg(7)[2],avg(0)[5],avg(3)[5],h['dd'],h['p95dd']],'tnnrrrpprrpp')
     _line(p,'¹ Average best available short mark and its giveback to the planned exit. Ever green means at least one profitable close.   ² Worst single trade mark.')
 def _scope_page(d,sc):
-    p=_page(sc+'    /    Expiry timing, IPO premium and matched index returns',[32,12,11,14,14,16,12,12,12,12,12,12])
+    p=_page(sc+'    /    Expiry timing, IPO premium and matched index returns',[29,11,11,14,14,16,12,12,12,12,12,16])
     _nav(p,'Summary','Stop ladder','Exit rules','HKEX checks' if sc=='Selected' else 'By event','IPO bands','Outliers')
     if sc=='Selected':
         _band(p,'Coverage    /    '+str(len(d['codes']))+' requested stocks     •     Full path required for stops')
-        _head(p,'Issuer|Code|Expiry|Last locked|T0|Path status|T0 return|T+7|T+21|vs IPO|HSI spread|AI spread')
+        _head(p,'Issuer|Code|Expiry|Last locked|T0|Path status|T0 return|T+7|T+21|vs IPO|HSI spread|HSAITN spread')
+        market_names={e['ticker']:_strval(e['meta'][4]).strip() for e in d['sets'][sc] if _strval(e['meta'][4]).strip()}
         for code in d['codes']:
             rows=sorted([e for e in d['sets'][sc] if e['ticker']==code],key=lambda x:x['lock'])
             if not rows:_add(p,['No supplied date',code.split()[0]],'tt');continue
@@ -2199,7 +2255,7 @@ def _scope_page(d,sc):
                 yes=e['state']=='Eligible'; status=e['paths'][0][1] if yes else e['state']
                 if status.startswith('Missing OHLC'):status='Close only' if e['base'] is not None else 'No path'
                 vals=[*[_price_at(e,end) for end in HORIZONS],e['premium'],e['trades']['pre_21_0']['spread'][0],e['trades']['pre_21_0']['spread'][2]] if yes else [None]*6
-                _add(p,[e['name'],code.split()[0].zfill(4),_seq(e['number']),e['lock'],e['t0'],status,*vals],'tttddtrrrrrr')
+                _add(p,[market_names.get(code,e['name']),code.split()[0].zfill(4),_seq(e['number']),e['lock'],e['t0'],status,*vals],'tttddtrrrrrr')
         _line(p,'Close only means a missing daily price prevents stop testing. Off-list and pending rows remain visible. See Missing bars for the dates and fields.')
         _band(p,'Selected    /    T−21 to T0 on complete paths')
         _rulehead(p)
@@ -2249,13 +2305,13 @@ def _checks(d):
     _nav(p,'Summary','HKEX checks','Missing bars','Sources','Feed errors','Outliers')
     _band(p,'01    Original    /    Same rule, different event screens     •     T−21 close through T0')
     _head(p,'Event screen|Trades|Issuers|Hold|Hold DD|20% stop|Stop DD|Best stop|Mean|Best pair¹|Pair mean|Pair DD')
-    for label,pool in [('All scheduled dates','All'),('Remove v4 flags','No flags'),('Also remove reviews','Reviewed exclusions'),('Documented dates','Documented')]:
+    for label,pool in [('All scheduled dates','All'),('Excl. amendment flags','No flags'),('Excl. all review flags','Reviewed exclusions'),('Documented dates','Documented')]:
         g=_grid(d,pool=pool)
         if not g:continue
         r=g[0];sl=_fixed(g,.20);lead=_leader(g,'Stop only');a=_guarded(g)
         _add(p,[label,r['n'],r['f'],r['mean'],r['dd'],sl and sl['mean'],sl and sl['dd'],lead['rule'][1],lead['mean'],_param(a),a['mean'],a['dd']],'tnnrprpprtrp',pool=='All')
     _line(p,'¹ Stop / take / optional rebound. The Exit grid identifies each cover method. The documented sample is separate from the two exclusion screens.')
-    _line(p,'The review screen removes v4 amendment flags plus the reviewed 9886, 6660 and 6682 events. These are hindsight checks. They were not all known at entry.')
+    _line(p,'The review screen removes original amendment flags plus the reviewed 9886, 6660 and 6682 events. These are hindsight checks. They were not all known at entry.')
     _line(p,'Documented dates require existing filing evidence or an explicit recheck and no unresolved amendment for that restriction. They do not prove shares were sold.')
     _band(p,'02    Data quality    /    Closing returns require fewer prices than intraday orders')
     _head(p,'Sample|Horizon|On list|Pending|No closes|Close only|Full paths|Check sum|Close mean|Path mean|Path win|Max DD')
@@ -2281,7 +2337,7 @@ def _checks(d):
     ok=sum(r[6] in ('Matches','Corrected') for r in checked)
     names={r[0]:r[9] for r in checked}
     _line(p,f"Selected   /   {ok} of {len(checked)} dates checked online. {sum(v=='Matches' for v in names.values())} IPO prices matched and {sum(v=='No feed value' for v in names.values())} missing in Bloomberg. See HKEX checks.")
-    _line(p,'The original schedule remains available. Revised restriction dates are applied before the HK session lookup. Reviewed news is used only in the sensitivity screen.')
+    _line(p,'The supplied schedule is preserved in Inputs. Corrected dates are applied before finding T0. News flags are used only in the sensitivity screen.')
     for e in d['sets']['Original']:
         if not e['review'] or e['review'].startswith('Schedule verified'):continue
         _source_line(p,e['ticker'].split()[0]+'    /    '+str(e['lock'].date())+'     •     '+e['review'],e['review_url'])
@@ -2493,7 +2549,7 @@ def _all_pages(d):
         page['freeze']=(1 if name in ('Prices','Indices','Sources','Feed errors') else 2,2)
         sheets[name]=page
     add('HKEX checks','Ticker|Issuer|Sequence|Supplied date|Last locked|T0|Date check|Bloomberg IPO HKD|HKEX offer HKD|Price check|PDF page|Source','tttdddtvvtnh',_filing_rows,'Selected    /    Dated restrictions and final offer prices in HKEX allotment results. Public quotes are shown separately.')
-    add('Inputs','Scope|Ticker|Issuer|Sequence|Supplied date|Last locked|T0|Status|HKEX T−21|T0 path|T0 short|T+7 path|T+7 short|T+21 path|T+21 short|Event ID|Date evidence|v4 flag|Additional flag|Documented sample|Page|Restriction filing|Review finding|Review source|Origin|Check date|Effective date|List update|HKEX list|HKEX name|List count|List SHA256|Retrieved UTC|IPO HKD|Adjusted IPO|Listing|Price anchor|IPO source',
+    add('Inputs','Scope|Ticker|Issuer|Sequence|Supplied date|Last locked|T0|Status|HKEX T−21|T0 path|T0 short|T+7 path|T+7 short|T+21 path|T+21 short|Event ID|Date evidence|Amendment flag|Additional flag|Documented sample|Page|Restriction filing|Review finding|Review source|Origin|Check date|Effective date|List update|HKEX list|HKEX name|List count|List SHA256|Retrieved UTC|IPO HKD|Adjusted IPO|Listing|Price anchor|IPO source',
         'ttttdddtt'+'tr'*3+'tttttththt'+'dddhtntt'+'vvddh',_inputs,'Inputs    /    Supplied dates, legal dates, market sessions and historical short-selling designation')
     add('By event','Scope|Ticker|Issuer|T0|Sequence|Eligibility|IPO HKD|Adjusted IPO|T−21 price|vs IPO|'+'|'.join(s.label for s in d['windows'])+'|HSI spread|CSI spread|HSAITN spread|Event ID',
         'tttdttvvvr'+'r'*len(d['windows'])+'rrrt',_event_returns,'By event    /    Includes off-list prices for audit. Only eligible stocks enter headline results.')
@@ -2657,7 +2713,7 @@ def _worksheet(wb,page,sid,name,styles):
     color='ABB2B9' if detail else {'Summary':'CB2125','Stop ladder':'167369','Plateau':'148477','Risk limits':'26649B','Exit rules':'236B7F','Selected':'267962','Checks':'AF8135','Exit charts':'197765','Spike entries':'466A99'}.get(name,'435567')
     fx,fy=page['freeze']
     pane='bottomRight' if fx else 'bottomLeft'
-    zoom='90' if name=='Summary' else '85' if not detail else '85'
+    zoom='90' if name=='Summary' else '85'
     split=(f'xSplit="{fx}" ' if fx else '')+f'ySplit="{fy}" topLeftCell="{_num(fx+1)}{fy+1}" activePane="{pane}" state="frozen"'
     with wb.open('xl/worksheets/sheet'+str(sid)+'.xml','w') as stream:
         def write(text):
@@ -2704,7 +2760,7 @@ def _worksheet(wb,page,sid,name,styles):
             write(f'<mergeCells count="{len(merges)}">'+''.join(f'<mergeCell ref="{z}"/>' for z in merges)+'</mergeCells>')
         if links:
             write('<hyperlinks>'+''.join(links)+'</hyperlinks>')
-        write('<pageMargins left="0.25" right="0.25" top="0.3" bottom="0.3" header="0" footer="0"/><pageSetup orientation="landscape" paperSize="8" fitToWidth="1" fitToHeight="0"/>')
+        write('<pageMargins left="0.25" right="0.25" top="0.25" bottom="0.25" header="0" footer="0"/><pageSetup orientation="landscape" paperSize="8" fitToWidth="1" fitToHeight="0"/>')
         if name=='Exit charts':
             write('<drawing r:id="rDraw"/>')
             rels.append(f'<Relationship Id="rDraw" Type="{_R}/drawing" Target="../drawings/drawing1.xml"/>')
@@ -2810,6 +2866,8 @@ def run_lockup_backtest():
         unknown=set(data['codes'])-{e['ticker'] for e in data['sets']['Selected']}
         if unknown:print('No event date for',', '.join(sorted(unknown)),'. Add a documented date in EXTRA_EVENTS and use live mode.',flush=True)
         _study(data)
+        _reconcile_grid(data)
+        for warning in _screen_message(data):print(warning,flush=True)
         if not _grid(data):
             print('There are no complete Original T0 paths. Check history and ticker coverage.',flush=True)
         pages=_all_pages(data)
