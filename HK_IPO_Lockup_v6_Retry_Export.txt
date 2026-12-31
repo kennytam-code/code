@@ -1,0 +1,75 @@
+# HK IPO LOCK-UPS | Retry the V6 export only.
+# Paste this entire file into ONE new cell in the same kernel, immediately after the error.
+# Only the last failed V6 export can be recovered. No Bloomberg requests are made.
+def _retry_lockup_v6_export():
+    import sys
+    import tempfile
+    from pathlib import Path
+
+    err = getattr(sys, 'last_exc', None) or getattr(sys, 'last_value', None)
+    tb = getattr(sys, 'last_traceback', None) or getattr(err, '__traceback__', None)
+    previous = None
+    matched = False
+    if (globals().get('VERSION') == '6.0' and isinstance(err, AttributeError)
+            and any(word in str(err) for word in ('covariance', 'correlation'))):
+        while tb is not None:
+            frame = tb.tb_frame
+            if frame.f_code is getattr(globals().get('run_lockup_backtest'), '__code__', None):
+                previous = frame.f_locals
+            if frame.f_code is getattr(globals().get('_pairs'), '__code__', None) and previous:
+                matched = frame.f_locals.get('d') is previous.get('data')
+            tb = tb.tb_next
+    if not (matched and previous.get('data') and 'out' in previous
+            and 'Index pairs' in previous.get('pages', {})):
+        print('No matching V6 export in this kernel. Run the full V6.1 cell instead.')
+        return
+
+    data = previous['data']
+    out = Path(previous['out'])
+    pages = previous['pages'].copy()
+    print('Retrying the export for', data['cut'].date(), '| Reusing the completed backtest.', flush=True)
+
+    def fixed_pairs(d):
+        for sc in d['sets']:
+            E=_eligible(d,sc)
+            for s in d['windows']:
+                for j,index in enumerate(BENCH_NAMES):
+                    f=lambda e:e['trades'][s.key]
+                    ready=[e for e in E if _finite(f(e)['bmk'][j])]
+                    short=_means(ready,lambda e:f(e)['ret']); b=_means(ready,lambda e:f(e)['bmk'][j]); z=_means(ready,lambda e:f(e)['spread'][j])
+                    x=defaultdict(list);y=defaultdict(list)
+                    for e in ready:
+                        x[e['ticker']].append(f(e)['bmk'][j]);y[e['ticker']].append(f(e)['ret'])
+                    X=[statistics.fmean(x[t]) for t in x];Y=[statistics.fmean(y[t]) for t in x]
+                    valid=len(X)>2 and statistics.pstdev(X)>1e-12 and statistics.pstdev(Y)>1e-12
+                    # Use the same sample denominator for covariance and variance on older kernels.
+                    if valid:
+                        cov = np.cov(X, Y, ddof=1)
+                        beta = float(cov[0, 1] / cov[0, 0])
+                        corr = float(np.corrcoef(X, Y)[0, 1])
+                    else:
+                        beta = corr = None
+                    yield [sc,s.label,index,z[0],z[1],short[2],b[2],z[2],z[3],z[4],beta,corr,_means(E,lambda e:f(e)['ret'])[0]-z[0]]
+
+    # Supply the corrected rows to the original workbook writer.
+    pages['Index pairs'] = dict(pages['Index pairs'], values=lambda: fixed_pairs(data))
+    _reconcile_grid(data)
+    with tempfile.TemporaryDirectory(dir=out, prefix='hk_lockup_retry_') as folder:
+        temp = Path(folder) / 'study.xlsx'
+        _save(pages, temp)
+        _validate_export(temp, pages)
+        stem = 'HK_Lockup_Exits_' + data['cut'].strftime('%Y%m%d') + '_v6_1'
+        dest = out / (stem + '.xlsx')
+        i = 2
+        while dest.exists():
+            dest = out / (stem + '_' + str(i) + '.xlsx')
+            i += 1
+        temp.replace(dest)
+    print('EXCEL OUTPUT PATH', flush=True)
+    print(str(dest), flush=True)
+    return str(dest)
+
+_recovered_lockup_path = _retry_lockup_v6_export()
+if _recovered_lockup_path:
+    EXCEL_PATH = _recovered_lockup_path
+# End of cell
